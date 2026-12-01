@@ -6,9 +6,9 @@ export default {
     <omarchy-toggle label="Wi-Fi" description="Basecamp" checked style="width: auto"></omarchy-toggle>
     <omarchy-separator></omarchy-separator>
     <div class="col fill">
-      <omarchy-menu-row text="Basecamp" checked></omarchy-menu-row>
-      <omarchy-menu-row text="Basecamp Guest" highlighted></omarchy-menu-row>
-      <omarchy-menu-row text="Coffee Shop"></omarchy-menu-row>
+      <sigmaos-menu-row text="Basecamp" checked></sigmaos-menu-row>
+      <sigmaos-menu-row text="Basecamp Guest" highlighted></sigmaos-menu-row>
+      <sigmaos-menu-row text="Coffee Shop"></sigmaos-menu-row>
     </div>
   </omarchy-card>
   <div class="col" style="gap: var(--omarchy-space-huge)">
@@ -22,9 +22,9 @@ export default {
   <omarchy-pane title="Layers" subtitle="3 items" divider="left" style="width: 240px">
     <omarchy-icon-button slot="actions" icon="\u{F067}"></omarchy-icon-button>
     <div class="col fill">
-      <omarchy-menu-row text="Background"></omarchy-menu-row>
-      <omarchy-menu-row text="Title" checked></omarchy-menu-row>
-      <omarchy-menu-row text="Logo"></omarchy-menu-row>
+      <sigmaos-menu-row text="Background"></sigmaos-menu-row>
+      <sigmaos-menu-row text="Title" checked></sigmaos-menu-row>
+      <sigmaos-menu-row text="Logo"></sigmaos-menu-row>
     </div>
   </omarchy-pane>
   <omarchy-pane title="Night light" subtitle="Sunset to sunrise" bordered style="width: 240px">

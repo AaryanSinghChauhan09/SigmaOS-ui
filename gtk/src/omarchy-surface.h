@@ -30,15 +30,15 @@ void omarchy_card_remove (OmarchyCard *self, GtkWidget *child);
 void omarchy_card_set_spacing (OmarchyCard *self, int spacing);
 void omarchy_card_set_padding (OmarchyCard *self, int padding);
 
-#define OMARCHY_TYPE_MENU_ROW (omarchy_menu_row_get_type ())
-G_DECLARE_FINAL_TYPE (OmarchyMenuRow, omarchy_menu_row, OMARCHY, MENU_ROW, GtkWidget)
-GtkWidget *omarchy_menu_row_new (const char *text);
-const char *omarchy_menu_row_get_text (OmarchyMenuRow *self);
-void omarchy_menu_row_set_text (OmarchyMenuRow *self, const char *text);
-gboolean omarchy_menu_row_get_checked (OmarchyMenuRow *self);
-void omarchy_menu_row_set_checked (OmarchyMenuRow *self, gboolean checked);
-gboolean omarchy_menu_row_get_highlighted (OmarchyMenuRow *self);
-void omarchy_menu_row_set_highlighted (OmarchyMenuRow *self, gboolean highlighted);
+#define OMARCHY_TYPE_MENU_ROW (sigmaos_menu_row_get_type ())
+G_DECLARE_FINAL_TYPE (OmarchyMenuRow, sigmaos_menu_row, OMARCHY, MENU_ROW, GtkWidget)
+GtkWidget *sigmaos_menu_row_new (const char *text);
+const char *sigmaos_menu_row_get_text (OmarchyMenuRow *self);
+void sigmaos_menu_row_set_text (OmarchyMenuRow *self, const char *text);
+gboolean sigmaos_menu_row_get_checked (OmarchyMenuRow *self);
+void sigmaos_menu_row_set_checked (OmarchyMenuRow *self, gboolean checked);
+gboolean sigmaos_menu_row_get_highlighted (OmarchyMenuRow *self);
+void sigmaos_menu_row_set_highlighted (OmarchyMenuRow *self, gboolean highlighted);
 
 #define OMARCHY_TYPE_TOOLTIP (omarchy_tooltip_get_type ())
 G_DECLARE_FINAL_TYPE (OmarchyTooltip, omarchy_tooltip, OMARCHY, TOOLTIP, GtkWidget)

@@ -425,7 +425,7 @@ static GParamSpec *m_props[M_N_PROPS];
 enum { M_TRIGGERED, M_N_SIGNALS };
 static guint m_signals[M_N_SIGNALS];
 
-G_DEFINE_FINAL_TYPE (OmarchyMenuRow, omarchy_menu_row, GTK_TYPE_WIDGET)
+G_DEFINE_FINAL_TYPE (OmarchyMenuRow, sigmaos_menu_row, GTK_TYPE_WIDGET)
 
 static void
 menu_row_measure (GtkWidget *w, GtkOrientation o, int for_size, int *min, int *nat, int *mb, int *nb)
@@ -483,7 +483,7 @@ menu_row_key (GtkWidget *w, guint keyval, GdkModifierType state)
 }
 
 static void
-omarchy_menu_row_init (OmarchyMenuRow *self)
+sigmaos_menu_row_init (OmarchyMenuRow *self)
 {
   GtkWidget *w = GTK_WIDGET (self);
   self->text = g_strdup ("");
@@ -498,7 +498,7 @@ static void
 menu_row_finalize (GObject *o)
 {
   g_free (OMARCHY_MENU_ROW (o)->text);
-  G_OBJECT_CLASS (omarchy_menu_row_parent_class)->finalize (o);
+  G_OBJECT_CLASS (sigmaos_menu_row_parent_class)->finalize (o);
 }
 
 static void
@@ -506,9 +506,9 @@ menu_row_set_property (GObject *o, guint id, const GValue *v, GParamSpec *pspec)
 {
   OmarchyMenuRow *self = OMARCHY_MENU_ROW (o);
   switch (id) {
-  case M_PROP_TEXT: omarchy_menu_row_set_text (self, g_value_get_string (v)); break;
-  case M_PROP_CHECKED: omarchy_menu_row_set_checked (self, g_value_get_boolean (v)); break;
-  case M_PROP_HIGHLIGHTED: omarchy_menu_row_set_highlighted (self, g_value_get_boolean (v)); break;
+  case M_PROP_TEXT: sigmaos_menu_row_set_text (self, g_value_get_string (v)); break;
+  case M_PROP_CHECKED: sigmaos_menu_row_set_checked (self, g_value_get_boolean (v)); break;
+  case M_PROP_HIGHLIGHTED: sigmaos_menu_row_set_highlighted (self, g_value_get_boolean (v)); break;
   default: G_OBJECT_WARN_INVALID_PROPERTY_ID (o, id, pspec);
   }
 }
@@ -526,7 +526,7 @@ menu_row_get_property (GObject *o, guint id, GValue *v, GParamSpec *pspec)
 }
 
 static void
-omarchy_menu_row_class_init (OmarchyMenuRowClass *klass)
+sigmaos_menu_row_class_init (OmarchyMenuRowClass *klass)
 {
   GObjectClass *oc = G_OBJECT_CLASS (klass);
   GtkWidgetClass *wc = GTK_WIDGET_CLASS (klass);
@@ -543,18 +543,18 @@ omarchy_menu_row_class_init (OmarchyMenuRowClass *klass)
   m_signals[M_TRIGGERED] = g_signal_new ("triggered", G_TYPE_FROM_CLASS (klass), G_SIGNAL_RUN_LAST | G_SIGNAL_ACTION, 0,
                                          NULL, NULL, NULL, G_TYPE_NONE, 0);
   gtk_widget_class_set_activate_signal (wc, m_signals[M_TRIGGERED]);
-  gtk_widget_class_set_css_name (wc, "omarchy-menu-row");
+  gtk_widget_class_set_css_name (wc, "sigmaos-menu-row");
   gtk_widget_class_set_accessible_role (wc, GTK_ACCESSIBLE_ROLE_MENU_ITEM);
 }
 
 /**
- * omarchy_menu_row_new:
+ * sigmaos_menu_row_new:
  * @text: (nullable): the label
  *
  * Returns: (transfer floating): a menu row
  */
 GtkWidget *
-omarchy_menu_row_new (const char *text)
+sigmaos_menu_row_new (const char *text)
 {
   return g_object_new (OMARCHY_TYPE_MENU_ROW, "text", text ? text : "", NULL);
 }

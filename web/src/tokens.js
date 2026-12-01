@@ -8,7 +8,7 @@
 //   controls.normal.border         --omarchy-control-normal-border (color), -border-width
 //                                  ("1px 1px 1px 1px"), -border-top|right|bottom|left, -border-image
 //                                  (a gradient or none), -border-solid (transparent under a gradient)
-//   surfaces.menu.selectedText     --omarchy-menu-selected-text
+//   surfaces.menu.selectedText     --sigmaos-menu-selected-text
 //   radius                         --omarchy-radius, --omarchy-radius-small (min(4, radius))
 //   spacing.controlPaddingX        --omarchy-space-control-padding-x; spacing.scale --omarchy-space-scale
 //   font.caption                   --omarchy-font-caption; font.resolvedFamily --omarchy-font-family

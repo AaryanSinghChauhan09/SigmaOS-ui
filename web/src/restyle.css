@@ -177,7 +177,7 @@
   box-sizing: border-box; max-width: min(calc(100vw - max(1px, round(calc(32px * var(--omarchy-space-scale, 1)), 1px))), max(1px, round(calc(370px * var(--omarchy-space-scale, 1)), 1px)));
   padding: max(1px, round(calc(18px * var(--omarchy-space-scale, 1)), 1px));
   background: var(--omarchy-background); color: var(--omarchy-foreground);
-  border: var(--omarchy-control-normal-border-top) solid var(--omarchy-menu-selected-text);
+  border: var(--omarchy-control-normal-border-top) solid var(--sigmaos-menu-selected-text);
   border-radius: var(--omarchy-radius); box-shadow: none;
 }
 :where(dialog)::backdrop { background: var(--omarchy-scrim); }

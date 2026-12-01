@@ -14,8 +14,8 @@
  * the menu surface (`surfaces.menu` background and border, Hyprland's rounding), `sm` inside its
  * border, at least #OmarchyMenu:minimum-width wide.
  *
- * Give it a #OmarchyMenu:trigger and omarchy_menu_open() opens it `gap` below the trigger, in a
- * popover the trigger owns; omarchy_menu_popup() opens it at a point. #OmarchyMenu:held draws it
+ * Give it a #OmarchyMenu:trigger and sigmaos_menu_open() opens it `gap` below the trigger, in a
+ * popover the trigger owns; sigmaos_menu_popup() opens it at a point. #OmarchyMenu:held draws it
  * open in place (put it in a layout) with no positioning or dismissal, for galleries and stills.
  *
  * Keyboard (while open it holds the focus): Up/Down or k/j move the cursor over enabled rows and
@@ -41,11 +41,11 @@ enum { MN_TRIGGERED, MN_CLOSED, MN_N_SIGNALS };
 static guint mn_signals[MN_N_SIGNALS];
 
 static void menu_buildable_init (GtkBuildableIface *iface);
-G_DEFINE_TYPE_WITH_CODE (OmarchyMenu, omarchy_menu, GTK_TYPE_WIDGET,
+G_DEFINE_TYPE_WITH_CODE (OmarchyMenu, sigmaos_menu, GTK_TYPE_WIDGET,
                          G_ADD_PRIVATE (OmarchyMenu)
                          G_IMPLEMENT_INTERFACE (GTK_TYPE_BUILDABLE, menu_buildable_init))
 
-#define MENU_PRIV(m) ((OmarchyMenuPrivate *) omarchy_menu_get_instance_private (OMARCHY_MENU (m)))
+#define MENU_PRIV(m) ((OmarchyMenuPrivate *) sigmaos_menu_get_instance_private (OMARCHY_MENU (m)))
 
 /* ============================================================================== MenuItem === */
 
@@ -77,7 +77,7 @@ enum { MI_TRIGGERED, MI_N_SIGNALS };
 static guint mi_signals[MI_N_SIGNALS];
 
 static void item_buildable_init (GtkBuildableIface *iface);
-G_DEFINE_FINAL_TYPE_WITH_CODE (OmarchyMenuItem, omarchy_menu_item, GTK_TYPE_WIDGET,
+G_DEFINE_FINAL_TYPE_WITH_CODE (OmarchyMenuItem, sigmaos_menu_item, GTK_TYPE_WIDGET,
                                G_IMPLEMENT_INTERFACE (GTK_TYPE_BUILDABLE, item_buildable_init))
 
 /* ---- the menu's rows --------------------------------------------------------------------- */
@@ -198,7 +198,7 @@ menu_move (OmarchyMenu *self, int step)
   for (int tries = 0; tries < n; tries++) {
     i = ((i + step) % n + n) % n;
     if (gtk_widget_get_sensitive (g_ptr_array_index (rows, i))) {
-      omarchy_menu_set_current_index (self, i);
+      sigmaos_menu_set_current_index (self, i);
       return;
     }
   }
@@ -218,7 +218,7 @@ menu_close_submenus (OmarchyMenu *self)
   for (guint i = 0; i < rows->len; i++) {
     OmarchyMenuItem *item = g_ptr_array_index (rows, i);
     if (item->submenu && MENU_PRIV (item->submenu)->opened)
-      omarchy_menu_close (item->submenu);
+      sigmaos_menu_close (item->submenu);
   }
 }
 
@@ -236,7 +236,7 @@ menu_close_all (OmarchyMenu *self)
 {
   OmarchyMenu *m = menu_root (self);
   if (!MENU_PRIV (m)->held) {
-    omarchy_menu_close (m);
+    sigmaos_menu_close (m);
   } else {
     /* A held menu stays: the keys come back to it from the submenu that just closed. */
     menu_close_submenus (m);
@@ -259,7 +259,7 @@ menu_popover_closed (GtkPopover *pop, OmarchyMenu *self)
 {
   /* Dismissed from outside (a press outside the popup): the menu closes too. */
   if (MENU_PRIV (self)->opened)
-    omarchy_menu_close (self);
+    sigmaos_menu_close (self);
 }
 
 static void menu_anchor_destroyed (GtkWidget *anchor, OmarchyMenu *self);
@@ -325,7 +325,7 @@ static void
 menu_show (OmarchyMenu *self)
 {
   OmarchyMenuPrivate *priv = MENU_PRIV (self);
-  omarchy_menu_set_current_index (self, -1);
+  sigmaos_menu_set_current_index (self, -1);
   if (!priv->opened) {
     priv->opened = TRUE;
     g_object_notify_by_pspec (G_OBJECT (self), mn_props[MN_PROP_OPENED]);
@@ -339,7 +339,7 @@ menu_open_submenu (OmarchyMenu *self, OmarchyMenuItem *item)
   if (!sub)
     return;
   menu_close_submenus (self);
-  omarchy_menu_set_current_index (self, menu_row_index (self, item));
+  sigmaos_menu_set_current_index (self, menu_row_index (self, item));
   MENU_PRIV (sub)->parent_menu = self;
   menu_show (sub);
   GtkPopover *pop = menu_popover_on (sub, GTK_WIDGET (item));
@@ -360,7 +360,7 @@ menu_open_submenu (OmarchyMenu *self, OmarchyMenuItem *item)
 }
 
 /**
- * omarchy_menu_handle_key:
+ * sigmaos_menu_handle_key:
  * @self: the menu
  * @keyval: the key
  * @state: its modifiers
@@ -371,7 +371,7 @@ menu_open_submenu (OmarchyMenu *self, OmarchyMenuItem *item)
  * Returns: %TRUE when the key was the menu's
  */
 gboolean
-omarchy_menu_handle_key (OmarchyMenu *self, guint keyval, GdkModifierType state)
+sigmaos_menu_handle_key (OmarchyMenu *self, guint keyval, GdkModifierType state)
 {
   OmarchyMenuPrivate *priv = MENU_PRIV (self);
   if (state & (GDK_CONTROL_MASK | GDK_ALT_MASK | GDK_SUPER_MASK))
@@ -385,27 +385,27 @@ omarchy_menu_handle_key (OmarchyMenu *self, guint keyval, GdkModifierType state)
   } else if (keyval == GDK_KEY_End || keyval == GDK_KEY_KP_End) {
     menu_jump (self, TRUE);
   } else if (omarchy_key_is_activate (keyval)) {
-    OmarchyMenuItem *item = omarchy_menu_get_current_item (self);
+    OmarchyMenuItem *item = sigmaos_menu_get_current_item (self);
     if (item)
-      omarchy_menu_item_activate (item);
+      sigmaos_menu_item_activate (item);
   } else if (keyval == GDK_KEY_Escape) {
     if (priv->parent_menu) {
       OmarchyMenu *back = priv->parent_menu;
-      omarchy_menu_close (self);
+      sigmaos_menu_close (self);
       gtk_widget_grab_focus (GTK_WIDGET (back));
     } else {
-      omarchy_menu_close (self);
+      sigmaos_menu_close (self);
     }
   } else {
     guint k = omarchy_reading_key (GTK_WIDGET (self), keyval, TRUE);
     if (k == GDK_KEY_Right || k == GDK_KEY_KP_Right) {
-      OmarchyMenuItem *item = omarchy_menu_get_current_item (self);
-      if (item && omarchy_menu_item_get_has_submenu (item))
+      OmarchyMenuItem *item = sigmaos_menu_get_current_item (self);
+      if (item && sigmaos_menu_item_get_has_submenu (item))
         menu_open_submenu (self, item);
     } else if (k == GDK_KEY_Left || k == GDK_KEY_KP_Left) {
       if (priv->parent_menu) {
         OmarchyMenu *back = priv->parent_menu;
-        omarchy_menu_close (self);
+        sigmaos_menu_close (self);
         gtk_widget_grab_focus (GTK_WIDGET (back));
       }
     } else {
@@ -418,7 +418,7 @@ omarchy_menu_handle_key (OmarchyMenu *self, guint keyval, GdkModifierType state)
 static gboolean
 menu_key (GtkWidget *w, guint keyval, GdkModifierType state)
 {
-  return omarchy_menu_handle_key (OMARCHY_MENU (w), keyval, state);
+  return sigmaos_menu_handle_key (OMARCHY_MENU (w), keyval, state);
 }
 
 static void
@@ -428,7 +428,7 @@ menu_child_visible (GtkWidget *child, GParamSpec *pspec, OmarchyMenu *self)
 }
 
 static void
-omarchy_menu_init (OmarchyMenu *self)
+sigmaos_menu_init (OmarchyMenu *self)
 {
   OmarchyMenuPrivate *priv = MENU_PRIV (self);
   GtkWidget *w = GTK_WIDGET (self);
@@ -457,7 +457,7 @@ menu_dispose (GObject *o)
     priv->popover = NULL;
   }
   g_clear_pointer (&priv->box, gtk_widget_unparent);
-  G_OBJECT_CLASS (omarchy_menu_parent_class)->dispose (o);
+  G_OBJECT_CLASS (sigmaos_menu_parent_class)->dispose (o);
 }
 
 static void
@@ -465,11 +465,11 @@ menu_set_property (GObject *o, guint id, const GValue *v, GParamSpec *pspec)
 {
   OmarchyMenu *self = OMARCHY_MENU (o);
   switch (id) {
-  case MN_PROP_HELD: omarchy_menu_set_held (self, g_value_get_boolean (v)); break;
-  case MN_PROP_TRIGGER: omarchy_menu_set_trigger (self, g_value_get_object (v)); break;
-  case MN_PROP_GAP: omarchy_menu_set_gap (self, g_value_get_int (v)); break;
-  case MN_PROP_MINIMUM_WIDTH: omarchy_menu_set_minimum_width (self, g_value_get_int (v)); break;
-  case MN_PROP_CURRENT_INDEX: omarchy_menu_set_current_index (self, g_value_get_int (v)); break;
+  case MN_PROP_HELD: sigmaos_menu_set_held (self, g_value_get_boolean (v)); break;
+  case MN_PROP_TRIGGER: sigmaos_menu_set_trigger (self, g_value_get_object (v)); break;
+  case MN_PROP_GAP: sigmaos_menu_set_gap (self, g_value_get_int (v)); break;
+  case MN_PROP_MINIMUM_WIDTH: sigmaos_menu_set_minimum_width (self, g_value_get_int (v)); break;
+  case MN_PROP_CURRENT_INDEX: sigmaos_menu_set_current_index (self, g_value_get_int (v)); break;
   default: G_OBJECT_WARN_INVALID_PROPERTY_ID (o, id, pspec);
   }
 }
@@ -486,8 +486,8 @@ menu_get_property (GObject *o, guint id, GValue *v, GParamSpec *pspec)
   case MN_PROP_GAP: g_value_set_int (v, priv->gap); break;
   case MN_PROP_MINIMUM_WIDTH: g_value_set_int (v, priv->minimum_width); break;
   case MN_PROP_CURRENT_INDEX: g_value_set_int (v, priv->current_index); break;
-  case MN_PROP_HAS_ICONS: g_value_set_boolean (v, omarchy_menu_get_has_icons (self)); break;
-  case MN_PROP_HAS_MARKS: g_value_set_boolean (v, omarchy_menu_get_has_marks (self)); break;
+  case MN_PROP_HAS_ICONS: g_value_set_boolean (v, sigmaos_menu_get_has_icons (self)); break;
+  case MN_PROP_HAS_MARKS: g_value_set_boolean (v, sigmaos_menu_get_has_marks (self)); break;
   default: G_OBJECT_WARN_INVALID_PROPERTY_ID (o, id, pspec);
   }
 }
@@ -498,7 +498,7 @@ static void
 menu_add_child (GtkBuildable *b, GtkBuilder *builder, GObject *child, const char *type)
 {
   if (GTK_IS_WIDGET (child))
-    omarchy_menu_append (OMARCHY_MENU (b), GTK_WIDGET (child));
+    sigmaos_menu_append (OMARCHY_MENU (b), GTK_WIDGET (child));
   else
     menu_parent_buildable->add_child (b, builder, child, type);
 }
@@ -511,7 +511,7 @@ menu_buildable_init (GtkBuildableIface *iface)
 }
 
 static void
-omarchy_menu_class_init (OmarchyMenuClass *klass)
+sigmaos_menu_class_init (OmarchyMenuClass *klass)
 {
   GObjectClass *oc = G_OBJECT_CLASS (klass);
   GtkWidgetClass *wc = GTK_WIDGET_CLASS (klass);
@@ -526,7 +526,7 @@ omarchy_menu_class_init (OmarchyMenuClass *klass)
   /**
    * OmarchyMenu:opened:
    *
-   * Open: by omarchy_menu_open(), omarchy_menu_popup() or as a submenu, until it closes.
+   * Open: by sigmaos_menu_open(), sigmaos_menu_popup() or as a submenu, until it closes.
    */
   mn_props[MN_PROP_OPENED] = g_param_spec_boolean ("opened", NULL, NULL, FALSE, ro);
   /**
@@ -538,7 +538,7 @@ omarchy_menu_class_init (OmarchyMenuClass *klass)
   /**
    * OmarchyMenu:trigger:
    *
-   * The widget omarchy_menu_open() opens the menu below. It owns the menu from then on.
+   * The widget sigmaos_menu_open() opens the menu below. It owns the menu from then on.
    */
   mn_props[MN_PROP_TRIGGER] = g_param_spec_object ("trigger", NULL, NULL, GTK_TYPE_WIDGET, f);
   /**
@@ -584,32 +584,32 @@ omarchy_menu_class_init (OmarchyMenuClass *klass)
   /**
    * OmarchyMenu::closed:
    *
-   * The open menu closed: Escape, a press outside, a row ran, or omarchy_menu_close().
+   * The open menu closed: Escape, a press outside, a row ran, or sigmaos_menu_close().
    */
   mn_signals[MN_CLOSED] = g_signal_new ("closed", G_TYPE_FROM_CLASS (klass), G_SIGNAL_RUN_LAST, 0, NULL, NULL, NULL,
                                         G_TYPE_NONE, 0);
-  gtk_widget_class_set_css_name (wc, "omarchy-menu");
+  gtk_widget_class_set_css_name (wc, "sigmaos-menu");
   gtk_widget_class_set_accessible_role (wc, GTK_ACCESSIBLE_ROLE_MENU);
 }
 
 /**
- * omarchy_menu_new:
+ * sigmaos_menu_new:
  *
- * Returns: (transfer floating): an empty menu; add rows with omarchy_menu_append()
+ * Returns: (transfer floating): an empty menu; add rows with sigmaos_menu_append()
  */
 GtkWidget *
-omarchy_menu_new (void)
+sigmaos_menu_new (void)
 {
   return g_object_new (OMARCHY_TYPE_MENU, NULL);
 }
 
 /**
- * omarchy_menu_append:
+ * sigmaos_menu_append:
  * @self: the menu
  * @row: (transfer floating): an #OmarchyMenuItem, #OmarchyMenuSeparator or #OmarchyMenuSection
  */
 void
-omarchy_menu_append (OmarchyMenu *self, GtkWidget *row)
+sigmaos_menu_append (OmarchyMenu *self, GtkWidget *row)
 {
   gtk_box_append (GTK_BOX (MENU_PRIV (self)->box), row);
   g_signal_connect_object (row, "notify::visible", G_CALLBACK (menu_child_visible), self, 0);
@@ -617,94 +617,94 @@ omarchy_menu_append (OmarchyMenu *self, GtkWidget *row)
 }
 
 /**
- * omarchy_menu_remove:
+ * sigmaos_menu_remove:
  * @self: the menu
  * @row: a row of the menu
  */
 void
-omarchy_menu_remove (OmarchyMenu *self, GtkWidget *row)
+sigmaos_menu_remove (OmarchyMenu *self, GtkWidget *row)
 {
   g_signal_handlers_disconnect_by_data (row, self);
   gtk_box_remove (GTK_BOX (MENU_PRIV (self)->box), row);
-  omarchy_menu_set_current_index (self, -1);
+  sigmaos_menu_set_current_index (self, -1);
   menu_reflow (self);
 }
 
 /**
- * omarchy_menu_append_item:
+ * sigmaos_menu_append_item:
  * @self: the menu
  * @text: the label
  *
  * Returns: (transfer none): the new row, to set up further
  */
 OmarchyMenuItem *
-omarchy_menu_append_item (OmarchyMenu *self, const char *text)
+sigmaos_menu_append_item (OmarchyMenu *self, const char *text)
 {
-  GtkWidget *item = omarchy_menu_item_new (text);
-  omarchy_menu_append (self, item);
+  GtkWidget *item = sigmaos_menu_item_new (text);
+  sigmaos_menu_append (self, item);
   return OMARCHY_MENU_ITEM (item);
 }
 
 void
-omarchy_menu_append_separator (OmarchyMenu *self)
+sigmaos_menu_append_separator (OmarchyMenu *self)
 {
-  omarchy_menu_append (self, omarchy_menu_separator_new ());
+  sigmaos_menu_append (self, sigmaos_menu_separator_new ());
 }
 
 void
-omarchy_menu_append_section (OmarchyMenu *self, const char *text)
+sigmaos_menu_append_section (OmarchyMenu *self, const char *text)
 {
-  omarchy_menu_append (self, omarchy_menu_section_new (text));
+  sigmaos_menu_append (self, sigmaos_menu_section_new (text));
 }
 
 /**
- * omarchy_menu_get_n_rows:
+ * sigmaos_menu_get_n_rows:
  * @self: the menu
  *
  * Returns: how many visible #OmarchyMenuItem rows the cursor walks
  */
 guint
-omarchy_menu_get_n_rows (OmarchyMenu *self)
+sigmaos_menu_get_n_rows (OmarchyMenu *self)
 {
   g_autoptr (GPtrArray) rows = menu_rows (self);
   return rows->len;
 }
 
 /**
- * omarchy_menu_get_row:
+ * sigmaos_menu_get_row:
  * @self: the menu
  * @index: an index into the visible rows
  *
  * Returns: (transfer none) (nullable): the row
  */
 OmarchyMenuItem *
-omarchy_menu_get_row (OmarchyMenu *self, guint index)
+sigmaos_menu_get_row (OmarchyMenu *self, guint index)
 {
   g_autoptr (GPtrArray) rows = menu_rows (self);
   return index < rows->len ? g_ptr_array_index (rows, index) : NULL;
 }
 
 /**
- * omarchy_menu_get_current_item:
+ * sigmaos_menu_get_current_item:
  * @self: the menu
  *
  * Returns: (transfer none) (nullable): the row under the keyboard cursor
  */
 OmarchyMenuItem *
-omarchy_menu_get_current_item (OmarchyMenu *self)
+sigmaos_menu_get_current_item (OmarchyMenu *self)
 {
   int i = MENU_PRIV (self)->current_index;
-  return i >= 0 ? omarchy_menu_get_row (self, (guint) i) : NULL;
+  return i >= 0 ? sigmaos_menu_get_row (self, (guint) i) : NULL;
 }
 
 int
-omarchy_menu_get_current_index (OmarchyMenu *self)
+sigmaos_menu_get_current_index (OmarchyMenu *self)
 {
   return MENU_PRIV (self)->current_index;
 }
 
 void
-omarchy_menu_set_current_index (OmarchyMenu *self, int index)
+sigmaos_menu_set_current_index (OmarchyMenu *self, int index)
 {
   OmarchyMenuPrivate *priv = MENU_PRIV (self);
   index = MAX (-1, index);
@@ -716,19 +716,19 @@ omarchy_menu_set_current_index (OmarchyMenu *self, int index)
 }
 
 gboolean
-omarchy_menu_get_opened (OmarchyMenu *self)
+sigmaos_menu_get_opened (OmarchyMenu *self)
 {
   return MENU_PRIV (self)->opened;
 }
 
 gboolean
-omarchy_menu_get_held (OmarchyMenu *self)
+sigmaos_menu_get_held (OmarchyMenu *self)
 {
   return MENU_PRIV (self)->held;
 }
 
 void
-omarchy_menu_set_held (OmarchyMenu *self, gboolean held)
+sigmaos_menu_set_held (OmarchyMenu *self, gboolean held)
 {
   OmarchyMenuPrivate *priv = MENU_PRIV (self);
   if (priv->held == !!held)
@@ -738,27 +738,27 @@ omarchy_menu_set_held (OmarchyMenu *self, gboolean held)
 }
 
 /**
- * omarchy_menu_get_trigger:
+ * sigmaos_menu_get_trigger:
  * @self: the menu
  *
  * Returns: (transfer none) (nullable): the widget it opens below
  */
 GtkWidget *
-omarchy_menu_get_trigger (OmarchyMenu *self)
+sigmaos_menu_get_trigger (OmarchyMenu *self)
 {
   return MENU_PRIV (self)->trigger;
 }
 
 /**
- * omarchy_menu_set_trigger:
+ * sigmaos_menu_set_trigger:
  * @self: the menu
- * @trigger: (nullable): the widget omarchy_menu_open() opens it below
+ * @trigger: (nullable): the widget sigmaos_menu_open() opens it below
  *
  * Unless the menu is in a layout (held), the trigger takes it: the menu floats in a popover the
  * trigger owns.
  */
 void
-omarchy_menu_set_trigger (OmarchyMenu *self, GtkWidget *trigger)
+sigmaos_menu_set_trigger (OmarchyMenu *self, GtkWidget *trigger)
 {
   OmarchyMenuPrivate *priv = MENU_PRIV (self);
   if (priv->trigger == trigger)
@@ -775,13 +775,13 @@ omarchy_menu_set_trigger (OmarchyMenu *self, GtkWidget *trigger)
 }
 
 int
-omarchy_menu_get_gap (OmarchyMenu *self)
+sigmaos_menu_get_gap (OmarchyMenu *self)
 {
   return MENU_PRIV (self)->gap;
 }
 
 void
-omarchy_menu_set_gap (OmarchyMenu *self, int gap)
+sigmaos_menu_set_gap (OmarchyMenu *self, int gap)
 {
   OmarchyMenuPrivate *priv = MENU_PRIV (self);
   if (priv->gap == gap)
@@ -791,13 +791,13 @@ omarchy_menu_set_gap (OmarchyMenu *self, int gap)
 }
 
 int
-omarchy_menu_get_minimum_width (OmarchyMenu *self)
+sigmaos_menu_get_minimum_width (OmarchyMenu *self)
 {
   return MENU_PRIV (self)->minimum_width;
 }
 
 void
-omarchy_menu_set_minimum_width (OmarchyMenu *self, int width)
+sigmaos_menu_set_minimum_width (OmarchyMenu *self, int width)
 {
   OmarchyMenuPrivate *priv = MENU_PRIV (self);
   if (priv->minimum_width == width)
@@ -808,7 +808,7 @@ omarchy_menu_set_minimum_width (OmarchyMenu *self, int width)
 }
 
 gboolean
-omarchy_menu_get_has_icons (OmarchyMenu *self)
+sigmaos_menu_get_has_icons (OmarchyMenu *self)
 {
   g_autoptr (GPtrArray) rows = menu_rows (self);
   for (guint i = 0; i < rows->len; i++) {
@@ -820,37 +820,37 @@ omarchy_menu_get_has_icons (OmarchyMenu *self)
 }
 
 gboolean
-omarchy_menu_get_has_marks (OmarchyMenu *self)
+sigmaos_menu_get_has_marks (OmarchyMenu *self)
 {
   g_autoptr (GPtrArray) rows = menu_rows (self);
   for (guint i = 0; i < rows->len; i++) {
     OmarchyMenuItem *r = g_ptr_array_index (rows, i);
-    if (r->checkable || omarchy_menu_item_get_has_submenu (r))
+    if (r->checkable || sigmaos_menu_item_get_has_submenu (r))
       return TRUE;
   }
   return FALSE;
 }
 
 /**
- * omarchy_menu_get_parent_menu:
+ * sigmaos_menu_get_parent_menu:
  * @self: the menu
  *
  * Returns: (transfer none) (nullable): the menu this one last opened from as a submenu
  */
 OmarchyMenu *
-omarchy_menu_get_parent_menu (OmarchyMenu *self)
+sigmaos_menu_get_parent_menu (OmarchyMenu *self)
 {
   return MENU_PRIV (self)->parent_menu;
 }
 
 /**
- * omarchy_menu_open:
+ * sigmaos_menu_open:
  * @self: the menu
  *
  * Opens the menu `gap` below its #OmarchyMenu:trigger, its left edges lined up, with the focus.
  */
 void
-omarchy_menu_open (OmarchyMenu *self)
+sigmaos_menu_open (OmarchyMenu *self)
 {
   OmarchyMenuPrivate *priv = MENU_PRIV (self);
   menu_show (self);
@@ -868,7 +868,7 @@ omarchy_menu_open (OmarchyMenu *self)
 }
 
 /**
- * omarchy_menu_popup:
+ * sigmaos_menu_popup:
  * @self: the menu
  * @parent: (nullable): the widget the point is in (and that then owns the menu), or %NULL for
  *   the trigger
@@ -878,7 +878,7 @@ omarchy_menu_open (OmarchyMenu *self)
  * Opens the menu with its top-left corner at a point, kept on screen, with the focus.
  */
 void
-omarchy_menu_popup (OmarchyMenu *self, GtkWidget *parent, double x, double y)
+sigmaos_menu_popup (OmarchyMenu *self, GtkWidget *parent, double x, double y)
 {
   OmarchyMenuPrivate *priv = MENU_PRIV (self);
   menu_show (self);
@@ -894,20 +894,20 @@ omarchy_menu_popup (OmarchyMenu *self, GtkWidget *parent, double x, double y)
 }
 
 /**
- * omarchy_menu_close:
+ * sigmaos_menu_close:
  * @self: the menu
  *
  * Closes the menu and its open submenus; ::closed when it was open.
  */
 void
-omarchy_menu_close (OmarchyMenu *self)
+sigmaos_menu_close (OmarchyMenu *self)
 {
   OmarchyMenuPrivate *priv = MENU_PRIV (self);
   menu_close_submenus (self);
   if (!priv->opened)
     return;
   priv->opened = FALSE;
-  omarchy_menu_set_current_index (self, -1);
+  sigmaos_menu_set_current_index (self, -1);
   if (priv->popover && gtk_widget_get_visible (GTK_WIDGET (priv->popover)))
     gtk_popover_popdown (priv->popover);
   g_object_notify_by_pspec (G_OBJECT (self), mn_props[MN_PROP_OPENED]);
@@ -917,13 +917,13 @@ omarchy_menu_close (OmarchyMenu *self)
 /* ---- MenuItem widget --------------------------------------------------------------------- */
 
 /**
- * omarchy_menu_item_get_menu:
+ * sigmaos_menu_item_get_menu:
  * @self: the row
  *
  * Returns: (transfer none) (nullable): the menu the row is in
  */
 OmarchyMenu *
-omarchy_menu_item_get_menu (OmarchyMenuItem *self)
+sigmaos_menu_item_get_menu (OmarchyMenuItem *self)
 {
   GtkWidget *m = gtk_widget_get_ancestor (GTK_WIDGET (self), OMARCHY_TYPE_MENU);
   return m ? OMARCHY_MENU (m) : NULL;
@@ -932,7 +932,7 @@ omarchy_menu_item_get_menu (OmarchyMenuItem *self)
 static void
 item_menu_reflow (OmarchyMenuItem *self)
 {
-  OmarchyMenu *m = omarchy_menu_item_get_menu (self);
+  OmarchyMenu *m = sigmaos_menu_item_get_menu (self);
   if (m)
     menu_reflow (m);
   else
@@ -942,15 +942,15 @@ item_menu_reflow (OmarchyMenuItem *self)
 static gboolean
 item_reserve_icon (OmarchyMenuItem *self)
 {
-  OmarchyMenu *m = omarchy_menu_item_get_menu (self);
-  return m ? omarchy_menu_get_has_icons (m) : (self->icon && *self->icon);
+  OmarchyMenu *m = sigmaos_menu_item_get_menu (self);
+  return m ? sigmaos_menu_get_has_icons (m) : (self->icon && *self->icon);
 }
 
 static gboolean
 item_reserve_mark (OmarchyMenuItem *self)
 {
-  OmarchyMenu *m = omarchy_menu_item_get_menu (self);
-  return m ? omarchy_menu_get_has_marks (m) : (self->checkable || omarchy_menu_item_get_has_submenu (self));
+  OmarchyMenu *m = sigmaos_menu_item_get_menu (self);
+  return m ? sigmaos_menu_get_has_marks (m) : (self->checkable || sigmaos_menu_item_get_has_submenu (self));
 }
 
 static void
@@ -989,7 +989,7 @@ item_snapshot (GtkWidget *w, GtkSnapshot *s)
   float W = gtk_widget_get_width (w), H = gtk_widget_get_height (w);
   gboolean rtl = gtk_widget_get_direction (w) == GTK_TEXT_DIR_RTL;
   gboolean enabled = gtk_widget_is_sensitive (w);
-  gboolean hot = omarchy_menu_item_get_hot (self);
+  gboolean hot = sigmaos_menu_item_get_hot (self);
 #define MX(x, width) (rtl ? W - (x) - (width) : (x))
 
   if (enabled && omarchy_widget_pressed (w))
@@ -1021,7 +1021,7 @@ item_snapshot (GtkWidget *w, GtkSnapshot *s)
   }
 
   gboolean mark = self->checkable && self->checked;
-  if (mark || omarchy_menu_item_get_has_submenu (self)) {
+  if (mark || sigmaos_menu_item_get_has_submenu (self)) {
     const char *glyph = mark ? (self->exclusive ? "●" : "✓") : "\xef\x81\x94"; /* U+F054 */
     int px = mark ? (self->exclusive ? p->caption : p->body) : p->icon_small;
     const GdkRGBA *c = !enabled ? &p->text_faint : mark ? &p->accent : &p->text_dim;
@@ -1034,19 +1034,19 @@ static void
 item_clicked (GtkWidget *w, guint button, double x, double y)
 {
   if (button == GDK_BUTTON_PRIMARY)
-    omarchy_menu_item_activate (OMARCHY_MENU_ITEM (w));
+    sigmaos_menu_item_activate (OMARCHY_MENU_ITEM (w));
 }
 
 static void
 item_enter (GtkEventControllerMotion *c, double x, double y, OmarchyMenuItem *self)
 {
-  OmarchyMenu *m = omarchy_menu_item_get_menu (self);
+  OmarchyMenu *m = sigmaos_menu_item_get_menu (self);
   if (m && gtk_widget_is_sensitive (GTK_WIDGET (self)))
-    omarchy_menu_set_current_index (m, menu_row_index (m, self));
+    sigmaos_menu_set_current_index (m, menu_row_index (m, self));
 }
 
 static void
-omarchy_menu_item_init (OmarchyMenuItem *self)
+sigmaos_menu_item_init (OmarchyMenuItem *self)
 {
   GtkWidget *w = GTK_WIDGET (self);
   self->text = g_strdup ("");
@@ -1072,7 +1072,7 @@ item_dispose (GObject *o)
     g_clear_object (&self->submenu);
   }
   omarchy_widget_dispose_children (GTK_WIDGET (o));
-  G_OBJECT_CLASS (omarchy_menu_item_parent_class)->dispose (o);
+  G_OBJECT_CLASS (sigmaos_menu_item_parent_class)->dispose (o);
 }
 
 static void
@@ -1082,7 +1082,7 @@ item_finalize (GObject *o)
   g_free (self->text);
   g_free (self->icon);
   g_free (self->shortcut);
-  G_OBJECT_CLASS (omarchy_menu_item_parent_class)->finalize (o);
+  G_OBJECT_CLASS (sigmaos_menu_item_parent_class)->finalize (o);
 }
 
 static void
@@ -1090,16 +1090,16 @@ item_set_property (GObject *o, guint id, const GValue *v, GParamSpec *pspec)
 {
   OmarchyMenuItem *self = OMARCHY_MENU_ITEM (o);
   switch (id) {
-  case MI_PROP_TEXT: omarchy_menu_item_set_text (self, g_value_get_string (v)); break;
-  case MI_PROP_ICON: omarchy_menu_item_set_icon (self, g_value_get_string (v)); break;
-  case MI_PROP_SHORTCUT: omarchy_menu_item_set_shortcut (self, g_value_get_string (v)); break;
-  case MI_PROP_CHECKABLE: omarchy_menu_item_set_checkable (self, g_value_get_boolean (v)); break;
-  case MI_PROP_CHECKED: omarchy_menu_item_set_checked (self, g_value_get_boolean (v)); break;
-  case MI_PROP_EXCLUSIVE: omarchy_menu_item_set_exclusive (self, g_value_get_boolean (v)); break;
-  case MI_PROP_DESTRUCTIVE: omarchy_menu_item_set_destructive (self, g_value_get_boolean (v)); break;
-  case MI_PROP_CURSOR: omarchy_menu_item_set_cursor (self, g_value_get_boolean (v)); break;
-  case MI_PROP_HAS_SUBMENU: omarchy_menu_item_set_has_submenu (self, g_value_get_boolean (v)); break;
-  case MI_PROP_SUBMENU: omarchy_menu_item_set_submenu (self, g_value_get_object (v)); break;
+  case MI_PROP_TEXT: sigmaos_menu_item_set_text (self, g_value_get_string (v)); break;
+  case MI_PROP_ICON: sigmaos_menu_item_set_icon (self, g_value_get_string (v)); break;
+  case MI_PROP_SHORTCUT: sigmaos_menu_item_set_shortcut (self, g_value_get_string (v)); break;
+  case MI_PROP_CHECKABLE: sigmaos_menu_item_set_checkable (self, g_value_get_boolean (v)); break;
+  case MI_PROP_CHECKED: sigmaos_menu_item_set_checked (self, g_value_get_boolean (v)); break;
+  case MI_PROP_EXCLUSIVE: sigmaos_menu_item_set_exclusive (self, g_value_get_boolean (v)); break;
+  case MI_PROP_DESTRUCTIVE: sigmaos_menu_item_set_destructive (self, g_value_get_boolean (v)); break;
+  case MI_PROP_CURSOR: sigmaos_menu_item_set_cursor (self, g_value_get_boolean (v)); break;
+  case MI_PROP_HAS_SUBMENU: sigmaos_menu_item_set_has_submenu (self, g_value_get_boolean (v)); break;
+  case MI_PROP_SUBMENU: sigmaos_menu_item_set_submenu (self, g_value_get_object (v)); break;
   default: G_OBJECT_WARN_INVALID_PROPERTY_ID (o, id, pspec);
   }
 }
@@ -1117,10 +1117,10 @@ item_get_property (GObject *o, guint id, GValue *v, GParamSpec *pspec)
   case MI_PROP_EXCLUSIVE: g_value_set_boolean (v, self->exclusive); break;
   case MI_PROP_DESTRUCTIVE: g_value_set_boolean (v, self->destructive); break;
   case MI_PROP_CURSOR: g_value_set_boolean (v, self->cursor); break;
-  case MI_PROP_HAS_SUBMENU: g_value_set_boolean (v, omarchy_menu_item_get_has_submenu (self)); break;
+  case MI_PROP_HAS_SUBMENU: g_value_set_boolean (v, sigmaos_menu_item_get_has_submenu (self)); break;
   case MI_PROP_SUBMENU: g_value_set_object (v, self->submenu); break;
-  case MI_PROP_HIGHLIGHTED: g_value_set_boolean (v, omarchy_menu_item_get_highlighted (self)); break;
-  case MI_PROP_HOT: g_value_set_boolean (v, omarchy_menu_item_get_hot (self)); break;
+  case MI_PROP_HIGHLIGHTED: g_value_set_boolean (v, sigmaos_menu_item_get_highlighted (self)); break;
+  case MI_PROP_HOT: g_value_set_boolean (v, sigmaos_menu_item_get_hot (self)); break;
   default: G_OBJECT_WARN_INVALID_PROPERTY_ID (o, id, pspec);
   }
 }
@@ -1131,7 +1131,7 @@ static void
 item_add_child (GtkBuildable *b, GtkBuilder *builder, GObject *child, const char *type)
 {
   if (OMARCHY_IS_MENU (child))
-    omarchy_menu_item_set_submenu (OMARCHY_MENU_ITEM (b), OMARCHY_MENU (child));
+    sigmaos_menu_item_set_submenu (OMARCHY_MENU_ITEM (b), OMARCHY_MENU (child));
   else
     item_parent_buildable->add_child (b, builder, child, type);
 }
@@ -1144,7 +1144,7 @@ item_buildable_init (GtkBuildableIface *iface)
 }
 
 static void
-omarchy_menu_item_class_init (OmarchyMenuItemClass *klass)
+sigmaos_menu_item_class_init (OmarchyMenuItemClass *klass)
 {
   GObjectClass *oc = G_OBJECT_CLASS (klass);
   GtkWidgetClass *wc = GTK_WIDGET_CLASS (klass);
@@ -1217,18 +1217,18 @@ omarchy_menu_item_class_init (OmarchyMenuItemClass *klass)
    */
   mi_signals[MI_TRIGGERED] = g_signal_new ("triggered", G_TYPE_FROM_CLASS (klass), G_SIGNAL_RUN_LAST, 0, NULL, NULL,
                                            NULL, G_TYPE_NONE, 0);
-  gtk_widget_class_set_css_name (wc, "omarchy-menu-item");
+  gtk_widget_class_set_css_name (wc, "sigmaos-menu-item");
   gtk_widget_class_set_accessible_role (wc, GTK_ACCESSIBLE_ROLE_MENU_ITEM);
 }
 
 /**
- * omarchy_menu_item_new:
+ * sigmaos_menu_item_new:
  * @text: (nullable): the label
  *
  * Returns: (transfer floating): a menu row
  */
 GtkWidget *
-omarchy_menu_item_new (const char *text)
+sigmaos_menu_item_new (const char *text)
 {
   return g_object_new (OMARCHY_TYPE_MENU_ITEM, "text", text ? text : "", NULL);
 }
@@ -1248,38 +1248,38 @@ item_set_string (OmarchyMenuItem *self, char **field, const char *v, int prop, g
 }
 
 const char *
-omarchy_menu_item_get_text (OmarchyMenuItem *self)
+sigmaos_menu_item_get_text (OmarchyMenuItem *self)
 {
   return self->text;
 }
 
 void
-omarchy_menu_item_set_text (OmarchyMenuItem *self, const char *text)
+sigmaos_menu_item_set_text (OmarchyMenuItem *self, const char *text)
 {
   item_set_string (self, &self->text, text, MI_PROP_TEXT, FALSE);
   gtk_accessible_update_property (GTK_ACCESSIBLE (self), GTK_ACCESSIBLE_PROPERTY_LABEL, self->text, -1);
 }
 
 const char *
-omarchy_menu_item_get_icon (OmarchyMenuItem *self)
+sigmaos_menu_item_get_icon (OmarchyMenuItem *self)
 {
   return self->icon;
 }
 
 void
-omarchy_menu_item_set_icon (OmarchyMenuItem *self, const char *glyph)
+sigmaos_menu_item_set_icon (OmarchyMenuItem *self, const char *glyph)
 {
   item_set_string (self, &self->icon, glyph, MI_PROP_ICON, TRUE);
 }
 
 const char *
-omarchy_menu_item_get_shortcut (OmarchyMenuItem *self)
+sigmaos_menu_item_get_shortcut (OmarchyMenuItem *self)
 {
   return self->shortcut;
 }
 
 void
-omarchy_menu_item_set_shortcut (OmarchyMenuItem *self, const char *shortcut)
+sigmaos_menu_item_set_shortcut (OmarchyMenuItem *self, const char *shortcut)
 {
   item_set_string (self, &self->shortcut, shortcut, MI_PROP_SHORTCUT, FALSE);
   gtk_accessible_update_property (GTK_ACCESSIBLE (self), GTK_ACCESSIBLE_PROPERTY_KEY_SHORTCUTS, self->shortcut, -1);
@@ -1299,25 +1299,25 @@ item_set_flag (OmarchyMenuItem *self, gboolean *field, gboolean v, int prop, gbo
 }
 
 gboolean
-omarchy_menu_item_get_checkable (OmarchyMenuItem *self)
+sigmaos_menu_item_get_checkable (OmarchyMenuItem *self)
 {
   return self->checkable;
 }
 
 void
-omarchy_menu_item_set_checkable (OmarchyMenuItem *self, gboolean checkable)
+sigmaos_menu_item_set_checkable (OmarchyMenuItem *self, gboolean checkable)
 {
   item_set_flag (self, &self->checkable, checkable, MI_PROP_CHECKABLE, TRUE);
 }
 
 gboolean
-omarchy_menu_item_get_checked (OmarchyMenuItem *self)
+sigmaos_menu_item_get_checked (OmarchyMenuItem *self)
 {
   return self->checked;
 }
 
 void
-omarchy_menu_item_set_checked (OmarchyMenuItem *self, gboolean checked)
+sigmaos_menu_item_set_checked (OmarchyMenuItem *self, gboolean checked)
 {
   item_set_flag (self, &self->checked, checked, MI_PROP_CHECKED, FALSE);
   gtk_accessible_update_state (GTK_ACCESSIBLE (self), GTK_ACCESSIBLE_STATE_CHECKED,
@@ -1327,78 +1327,78 @@ omarchy_menu_item_set_checked (OmarchyMenuItem *self, gboolean checked)
 }
 
 gboolean
-omarchy_menu_item_get_exclusive (OmarchyMenuItem *self)
+sigmaos_menu_item_get_exclusive (OmarchyMenuItem *self)
 {
   return self->exclusive;
 }
 
 void
-omarchy_menu_item_set_exclusive (OmarchyMenuItem *self, gboolean exclusive)
+sigmaos_menu_item_set_exclusive (OmarchyMenuItem *self, gboolean exclusive)
 {
   item_set_flag (self, &self->exclusive, exclusive, MI_PROP_EXCLUSIVE, FALSE);
 }
 
 gboolean
-omarchy_menu_item_get_destructive (OmarchyMenuItem *self)
+sigmaos_menu_item_get_destructive (OmarchyMenuItem *self)
 {
   return self->destructive;
 }
 
 void
-omarchy_menu_item_set_destructive (OmarchyMenuItem *self, gboolean destructive)
+sigmaos_menu_item_set_destructive (OmarchyMenuItem *self, gboolean destructive)
 {
   item_set_flag (self, &self->destructive, destructive, MI_PROP_DESTRUCTIVE, FALSE);
 }
 
 gboolean
-omarchy_menu_item_get_cursor (OmarchyMenuItem *self)
+sigmaos_menu_item_get_cursor (OmarchyMenuItem *self)
 {
   return self->cursor;
 }
 
 void
-omarchy_menu_item_set_cursor (OmarchyMenuItem *self, gboolean cursor)
+sigmaos_menu_item_set_cursor (OmarchyMenuItem *self, gboolean cursor)
 {
   item_set_flag (self, &self->cursor, cursor, MI_PROP_CURSOR, FALSE);
 }
 
 gboolean
-omarchy_menu_item_get_has_submenu (OmarchyMenuItem *self)
+sigmaos_menu_item_get_has_submenu (OmarchyMenuItem *self)
 {
   return self->has_submenu || self->submenu;
 }
 
 void
-omarchy_menu_item_set_has_submenu (OmarchyMenuItem *self, gboolean has_submenu)
+sigmaos_menu_item_set_has_submenu (OmarchyMenuItem *self, gboolean has_submenu)
 {
   item_set_flag (self, &self->has_submenu, has_submenu, MI_PROP_HAS_SUBMENU, TRUE);
 }
 
 /**
- * omarchy_menu_item_get_submenu:
+ * sigmaos_menu_item_get_submenu:
  * @self: the row
  *
  * Returns: (transfer none) (nullable): the menu it opens
  */
 OmarchyMenu *
-omarchy_menu_item_get_submenu (OmarchyMenuItem *self)
+sigmaos_menu_item_get_submenu (OmarchyMenuItem *self)
 {
   return self->submenu;
 }
 
 /**
- * omarchy_menu_item_set_submenu:
+ * sigmaos_menu_item_set_submenu:
  * @self: the row
  * @submenu: (nullable) (transfer floating): the menu it opens beside itself
  */
 void
-omarchy_menu_item_set_submenu (OmarchyMenuItem *self, OmarchyMenu *submenu)
+sigmaos_menu_item_set_submenu (OmarchyMenuItem *self, OmarchyMenu *submenu)
 {
   if (self->submenu == submenu)
     return;
   if (self->submenu) {
     OmarchyMenuPrivate *sp = MENU_PRIV (self->submenu);
-    omarchy_menu_close (self->submenu);
+    sigmaos_menu_close (self->submenu);
     if (sp->popover && gtk_widget_get_parent (GTK_WIDGET (sp->popover)) == GTK_WIDGET (self)) {
       menu_drop_popover (self->submenu);
       g_object_unref (self->submenu);
@@ -1413,18 +1413,18 @@ omarchy_menu_item_set_submenu (OmarchyMenuItem *self, OmarchyMenu *submenu)
 }
 
 gboolean
-omarchy_menu_item_get_highlighted (OmarchyMenuItem *self)
+sigmaos_menu_item_get_highlighted (OmarchyMenuItem *self)
 {
-  OmarchyMenu *m = omarchy_menu_item_get_menu (self);
-  return m && omarchy_menu_get_current_item (m) == self;
+  OmarchyMenu *m = sigmaos_menu_item_get_menu (self);
+  return m && sigmaos_menu_get_current_item (m) == self;
 }
 
 gboolean
-omarchy_menu_item_get_hot (OmarchyMenuItem *self)
+sigmaos_menu_item_get_hot (OmarchyMenuItem *self)
 {
   GtkWidget *w = GTK_WIDGET (self);
   return gtk_widget_is_sensitive (w)
-         && (omarchy_widget_hovered (w) || self->cursor || omarchy_menu_item_get_highlighted (self));
+         && (omarchy_widget_hovered (w) || self->cursor || sigmaos_menu_item_get_highlighted (self));
 }
 
 /* Check one row of a set: the run of exclusive rows around it. */
@@ -1438,23 +1438,23 @@ item_choose_exclusive (OmarchyMenuItem *self)
     first = c;
   for (GtkWidget *c = first; c && OMARCHY_IS_MENU_ITEM (c) && OMARCHY_MENU_ITEM (c)->exclusive; c = gtk_widget_get_next_sibling (c))
     if (OMARCHY_MENU_ITEM (c)->checkable)
-      omarchy_menu_item_set_checked (OMARCHY_MENU_ITEM (c), c == w);
+      sigmaos_menu_item_set_checked (OMARCHY_MENU_ITEM (c), c == w);
 }
 
 /**
- * omarchy_menu_item_activate:
+ * sigmaos_menu_item_activate:
  * @self: the row
  *
  * Runs the row: opens its submenu, or (flipping a checkable row first) emits ::triggered and the
  * menu's ::triggered, and lets the menu close. Nothing when insensitive.
  */
 void
-omarchy_menu_item_activate (OmarchyMenuItem *self)
+sigmaos_menu_item_activate (OmarchyMenuItem *self)
 {
   if (!gtk_widget_is_sensitive (GTK_WIDGET (self)))
     return;
-  OmarchyMenu *m = omarchy_menu_item_get_menu (self);
-  if (omarchy_menu_item_get_has_submenu (self)) {
+  OmarchyMenu *m = sigmaos_menu_item_get_menu (self);
+  if (sigmaos_menu_item_get_has_submenu (self)) {
     if (m)
       menu_open_submenu (m, self);
     return;
@@ -1463,7 +1463,7 @@ omarchy_menu_item_activate (OmarchyMenuItem *self)
     if (self->exclusive)
       item_choose_exclusive (self);
     else
-      omarchy_menu_item_set_checked (self, !self->checked);
+      sigmaos_menu_item_set_checked (self, !self->checked);
   }
   g_object_ref (self);
   g_signal_emit (self, mi_signals[MI_TRIGGERED], 0);
@@ -1483,7 +1483,7 @@ struct _OmarchyMenuSeparator {
   GtkWidget parent_instance;
 };
 
-G_DEFINE_FINAL_TYPE (OmarchyMenuSeparator, omarchy_menu_separator, GTK_TYPE_WIDGET)
+G_DEFINE_FINAL_TYPE (OmarchyMenuSeparator, sigmaos_menu_separator, GTK_TYPE_WIDGET)
 
 static void
 msep_measure (GtkWidget *w, GtkOrientation o, int for_size, int *min, int *nat, int *mb, int *nb)
@@ -1499,28 +1499,28 @@ msep_snapshot (GtkWidget *w, GtkSnapshot *s)
 }
 
 static void
-omarchy_menu_separator_init (OmarchyMenuSeparator *self)
+sigmaos_menu_separator_init (OmarchyMenuSeparator *self)
 {
   omarchy_widget_follow (GTK_WIDGET (self));
 }
 
 static void
-omarchy_menu_separator_class_init (OmarchyMenuSeparatorClass *klass)
+sigmaos_menu_separator_class_init (OmarchyMenuSeparatorClass *klass)
 {
   GtkWidgetClass *wc = GTK_WIDGET_CLASS (klass);
   wc->measure = msep_measure;
   wc->snapshot = msep_snapshot;
-  gtk_widget_class_set_css_name (wc, "omarchy-menu-separator");
+  gtk_widget_class_set_css_name (wc, "sigmaos-menu-separator");
   gtk_widget_class_set_accessible_role (wc, GTK_ACCESSIBLE_ROLE_SEPARATOR);
 }
 
 /**
- * omarchy_menu_separator_new:
+ * sigmaos_menu_separator_new:
  *
  * Returns: (transfer floating): a menu rule
  */
 GtkWidget *
-omarchy_menu_separator_new (void)
+sigmaos_menu_separator_new (void)
 {
   return g_object_new (OMARCHY_TYPE_MENU_SEPARATOR, NULL);
 }
@@ -1541,7 +1541,7 @@ struct _OmarchyMenuSection {
 enum { MS_PROP_0, MS_PROP_TEXT, MS_N_PROPS };
 static GParamSpec *ms_props[MS_N_PROPS];
 
-G_DEFINE_FINAL_TYPE (OmarchyMenuSection, omarchy_menu_section, GTK_TYPE_WIDGET)
+G_DEFINE_FINAL_TYPE (OmarchyMenuSection, sigmaos_menu_section, GTK_TYPE_WIDGET)
 
 static int
 msec_pad (void)
@@ -1574,7 +1574,7 @@ msec_snapshot (GtkWidget *w, GtkSnapshot *s)
 }
 
 static void
-omarchy_menu_section_init (OmarchyMenuSection *self)
+sigmaos_menu_section_init (OmarchyMenuSection *self)
 {
   self->text = g_strdup ("");
   omarchy_widget_follow (GTK_WIDGET (self));
@@ -1584,14 +1584,14 @@ static void
 msec_finalize (GObject *o)
 {
   g_free (OMARCHY_MENU_SECTION (o)->text);
-  G_OBJECT_CLASS (omarchy_menu_section_parent_class)->finalize (o);
+  G_OBJECT_CLASS (sigmaos_menu_section_parent_class)->finalize (o);
 }
 
 static void
 msec_set_property (GObject *o, guint id, const GValue *v, GParamSpec *pspec)
 {
   if (id == MS_PROP_TEXT)
-    omarchy_menu_section_set_text (OMARCHY_MENU_SECTION (o), g_value_get_string (v));
+    sigmaos_menu_section_set_text (OMARCHY_MENU_SECTION (o), g_value_get_string (v));
   else
     G_OBJECT_WARN_INVALID_PROPERTY_ID (o, id, pspec);
 }
@@ -1606,7 +1606,7 @@ msec_get_property (GObject *o, guint id, GValue *v, GParamSpec *pspec)
 }
 
 static void
-omarchy_menu_section_class_init (OmarchyMenuSectionClass *klass)
+sigmaos_menu_section_class_init (OmarchyMenuSectionClass *klass)
 {
   GObjectClass *oc = G_OBJECT_CLASS (klass);
   GtkWidgetClass *wc = GTK_WIDGET_CLASS (klass);
@@ -1617,18 +1617,18 @@ omarchy_menu_section_class_init (OmarchyMenuSectionClass *klass)
   wc->snapshot = msec_snapshot;
   ms_props[MS_PROP_TEXT] = g_param_spec_string ("text", NULL, NULL, "", G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
   g_object_class_install_properties (oc, MS_N_PROPS, ms_props);
-  gtk_widget_class_set_css_name (wc, "omarchy-menu-section");
+  gtk_widget_class_set_css_name (wc, "sigmaos-menu-section");
   gtk_widget_class_set_accessible_role (wc, GTK_ACCESSIBLE_ROLE_HEADING);
 }
 
 /**
- * omarchy_menu_section_new:
+ * sigmaos_menu_section_new:
  * @text: (nullable): the label
  *
  * Returns: (transfer floating): a menu section label
  */
 GtkWidget *
-omarchy_menu_section_new (const char *text)
+sigmaos_menu_section_new (const char *text)
 {
   return g_object_new (OMARCHY_TYPE_MENU_SECTION, "text", text ? text : "", NULL);
 }
@@ -1643,7 +1643,7 @@ OMARCHY_STRING_ACCESSORS (OmarchyMenuSection, menu_section, text, ms_props, MS_P
  * An #OmarchyMenu that opens at a point (the pointer) instead of under a trigger: give it a
  * #OmarchyContextMenu:target and a secondary press there opens it at the pointer (the Menu key
  * or Shift+F10 while the target has the focus opens it at the target's bottom-left).
- * omarchy_menu_popup() opens it anywhere.
+ * sigmaos_menu_popup() opens it anywhere.
  */
 struct _OmarchyContextMenu {
   OmarchyMenu parent_instance;
@@ -1662,7 +1662,7 @@ context_pressed (GtkGestureClick *g, int n, double x, double y, OmarchyContextMe
   if (!self->target)
     return;
   gtk_gesture_set_state (GTK_GESTURE (g), GTK_EVENT_SEQUENCE_CLAIMED);
-  omarchy_menu_popup (OMARCHY_MENU (self), self->target, x, y);
+  sigmaos_menu_popup (OMARCHY_MENU (self), self->target, x, y);
 }
 
 static gboolean
@@ -1671,7 +1671,7 @@ context_key (GtkEventControllerKey *c, guint keyval, guint keycode, GdkModifierT
   if (!self->target)
     return FALSE;
   if (keyval == GDK_KEY_Menu || (keyval == GDK_KEY_F10 && (state & GDK_SHIFT_MASK))) {
-    omarchy_menu_popup (OMARCHY_MENU (self), self->target, 0, gtk_widget_get_height (self->target));
+    sigmaos_menu_popup (OMARCHY_MENU (self), self->target, 0, gtk_widget_get_height (self->target));
     return TRUE;
   }
   return FALSE;
@@ -1783,7 +1783,7 @@ omarchy_context_menu_set_target (OmarchyContextMenu *self, GtkWidget *target)
     self->keys = gtk_event_controller_key_new ();
     g_signal_connect (self->keys, "key-pressed", G_CALLBACK (context_key), self);
     gtk_widget_add_controller (target, self->keys);
-    if (!omarchy_menu_get_held (OMARCHY_MENU (self)))
+    if (!sigmaos_menu_get_held (OMARCHY_MENU (self)))
       menu_popover_on (OMARCHY_MENU (self), target);
   }
   g_object_notify_by_pspec (G_OBJECT (self), cm_props[CM_PROP_TARGET]);

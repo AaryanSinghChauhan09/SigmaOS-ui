@@ -185,7 +185,7 @@ export class Page {
   }
 }
 
-// Shadow-piercing query for tests: "omarchy-menu >>> .row:nth-child(2)".
+// Shadow-piercing query for tests: "sigmaos-menu >>> .row:nth-child(2)".
 const QUERY_HELPER = `
 window.__q = (sel) => {
   let scope = document;

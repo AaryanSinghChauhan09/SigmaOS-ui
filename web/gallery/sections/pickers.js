@@ -17,9 +17,9 @@ export default {
 <div style="position: relative; width: 420px; height: 200px">
   <omarchy-card title="Displays" style="position: absolute; inset: 0">
     <div class="col fill">
-      <omarchy-menu-row text="Built-in display" checked></omarchy-menu-row>
-      <omarchy-menu-row text="External monitor"></omarchy-menu-row>
-      <omarchy-menu-row text="Projector"></omarchy-menu-row>
+      <sigmaos-menu-row text="Built-in display" checked></sigmaos-menu-row>
+      <sigmaos-menu-row text="External monitor"></sigmaos-menu-row>
+      <sigmaos-menu-row text="Projector"></sigmaos-menu-row>
     </div>
   </omarchy-card>
   <omarchy-dialog open data-no-autofocus title="Discard changes?" message="Your edits to Tokyo Night will be lost." secondary-text="Keep editing" primary-text="Discard" destructive></omarchy-dialog>

@@ -23,7 +23,7 @@ export class SearchList extends OmarchyElement {
 :host { display: block; position: relative; width: ${space(480)}; height: ${space(360)}; }
 .card {
   position: absolute; inset: 0; box-sizing: border-box; display: flex; flex-direction: column;
-  background: var(--omarchy-menu-background); color: var(--omarchy-menu-text);
+  background: var(--sigmaos-menu-background); color: var(--sigmaos-menu-text);
   ${surfaceBorder("menu")}
   border-radius: var(--omarchy-radius);
   padding: var(--omarchy-space-panel-padding);
@@ -32,7 +32,7 @@ export class SearchList extends OmarchyElement {
 input {
   all: unset; box-sizing: border-box; width: 100%;
   font-family: var(--omarchy-font-family); font-size: var(--omarchy-font-heading); line-height: var(--omarchy-line-heading, normal);
-  color: var(--omarchy-menu-text); caret-color: transparent;
+  color: var(--sigmaos-menu-text); caret-color: transparent;
 }
 input::placeholder { color: var(--omarchy-text-faint); opacity: 1; }
 input::selection { background: transparent; }
@@ -41,7 +41,7 @@ omarchy-scroll-area { flex: none; height: 100%; }
 omarchy-scroll-area::part(view) { max-height: 100%; }
 .rule { flex: none; width: 1px; background: var(--omarchy-track); margin: 0 var(--omarchy-space-xxl); }
 .detail { flex: 1; min-width: 0; overflow: hidden; display: flex; flex-direction: column; gap: var(--omarchy-space-sm); }
-.detail .t { font-size: var(--omarchy-font-title); line-height: var(--omarchy-line-title, normal); font-weight: bold; color: var(--omarchy-menu-text);
+.detail .t { font-size: var(--omarchy-font-title); line-height: var(--omarchy-line-title, normal); font-weight: bold; color: var(--sigmaos-menu-text);
   white-space: pre; overflow: hidden; text-overflow: ellipsis; }
 .detail .d { font-size: var(--omarchy-font-body); line-height: var(--omarchy-line-body, normal); color: var(--omarchy-text-dim); overflow-wrap: anywhere; }
 .hide { display: none !important; }

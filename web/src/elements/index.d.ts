@@ -598,10 +598,10 @@ declare global {
     "omarchy-keycap": Keycap;
     "omarchy-key-combo": KeyCombo;
     "omarchy-shortcut-sheet": ShortcutSheet;
-    "omarchy-menu-item": MenuItem;
-    "omarchy-menu-separator": MenuSeparator;
-    "omarchy-menu-section": MenuSection;
-    "omarchy-menu": Menu;
+    "sigmaos-menu-item": MenuItem;
+    "sigmaos-menu-separator": MenuSeparator;
+    "sigmaos-menu-section": MenuSection;
+    "sigmaos-menu": Menu;
     "omarchy-context-menu": ContextMenu;
     "omarchy-toolbar": Toolbar;
     "omarchy-toolbar-separator": ToolbarSeparator;
@@ -613,7 +613,7 @@ declare global {
     "omarchy-section-header": SectionHeader;
     "omarchy-separator": Separator;
     "omarchy-card": Card;
-    "omarchy-menu-row": MenuRow;
+    "sigmaos-menu-row": MenuRow;
     "omarchy-tooltip": Tooltip;
     "omarchy-dialog": Dialog;
     "omarchy-confirm-dialog": ConfirmDialog;

@@ -186,7 +186,7 @@ TEST (test_pane_action_ends_the_header_and_runs, "/surfaces/pane-action")
   GtkWidget *pane = omarchy_pane_new ("Layers");
   GtkWidget *add = omarchy_icon_button_new ("+");
   omarchy_pane_add_action (OMARCHY_PANE (pane), add);
-  omarchy_pane_append (OMARCHY_PANE (pane), omarchy_menu_row_new ("Background"));
+  omarchy_pane_append (OMARCHY_PANE (pane), sigmaos_menu_row_new ("Background"));
   GtkWidget *window = drive_window (pane, 240, 200);
   graphene_point_t p;
   g_assert_true (gtk_widget_compute_point (add, pane, &GRAPHENE_POINT_INIT (0, 0), &p));

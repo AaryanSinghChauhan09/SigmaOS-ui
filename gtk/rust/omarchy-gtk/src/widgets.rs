@@ -257,19 +257,19 @@ glib::wrapper! {
 glib::wrapper! {
     /// `OmarchyMenuItem` (see the C library's gtk-doc and spec/components.md).
     pub struct MenuItem(Object<ffi::OmarchyMenuItem, ffi::OmarchyMenuItemClass>) @extends gtk::Widget, @implements gtk::Accessible, gtk::Buildable, gtk::ConstraintTarget;
-    match fn { type_ => || ffi::omarchy_menu_item_get_type(), }
+    match fn { type_ => || ffi::sigmaos_menu_item_get_type(), }
 }
 
 glib::wrapper! {
     /// `OmarchyMenuSeparator` (see the C library's gtk-doc and spec/components.md).
     pub struct MenuSeparator(Object<ffi::OmarchyMenuSeparator, ffi::OmarchyMenuSeparatorClass>) @extends gtk::Widget, @implements gtk::Accessible, gtk::Buildable, gtk::ConstraintTarget;
-    match fn { type_ => || ffi::omarchy_menu_separator_get_type(), }
+    match fn { type_ => || ffi::sigmaos_menu_separator_get_type(), }
 }
 
 glib::wrapper! {
     /// `OmarchyMenuSection` (see the C library's gtk-doc and spec/components.md).
     pub struct MenuSection(Object<ffi::OmarchyMenuSection, ffi::OmarchyMenuSectionClass>) @extends gtk::Widget, @implements gtk::Accessible, gtk::Buildable, gtk::ConstraintTarget;
-    match fn { type_ => || ffi::omarchy_menu_section_get_type(), }
+    match fn { type_ => || ffi::sigmaos_menu_section_get_type(), }
 }
 
 glib::wrapper! {
@@ -377,7 +377,7 @@ glib::wrapper! {
 glib::wrapper! {
     /// `OmarchyMenuRow` (see the C library's gtk-doc and spec/components.md).
     pub struct MenuRow(Object<ffi::OmarchyMenuRow, ffi::OmarchyMenuRowClass>) @extends gtk::Widget, @implements gtk::Accessible, gtk::Buildable, gtk::ConstraintTarget;
-    match fn { type_ => || ffi::omarchy_menu_row_get_type(), }
+    match fn { type_ => || ffi::sigmaos_menu_row_get_type(), }
 }
 
 glib::wrapper! {

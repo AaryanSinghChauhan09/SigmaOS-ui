@@ -186,7 +186,7 @@ export const restyleCss = `@layer omarchy.restyle {
   box-sizing: border-box; max-width: min(calc(100vw - ${sp(32)}), ${sp(370)});
   padding: ${sp(18)};
   background: var(--omarchy-background); color: var(--omarchy-foreground);
-  border: var(--omarchy-control-normal-border-top) solid var(--omarchy-menu-selected-text);
+  border: var(--omarchy-control-normal-border-top) solid var(--sigmaos-menu-selected-text);
   border-radius: var(--omarchy-radius); box-shadow: none;
 }
 :where(dialog)::backdrop { background: var(--omarchy-scrim); }

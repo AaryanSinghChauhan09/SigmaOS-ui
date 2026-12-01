@@ -190,7 +190,7 @@ export class EmptyState extends OmarchyElement {
 .glyph { font-size: var(--omarchy-font-icon-large); line-height: var(--omarchy-line-icon-large, normal); color: var(--omarchy-text-dim); white-space: pre; }
 .title { align-self: stretch; font-size: var(--omarchy-font-body); line-height: var(--omarchy-line-body, normal); color: var(--omarchy-text-dim); overflow-wrap: anywhere; }
 .hint { align-self: stretch; font-size: var(--omarchy-font-body-small); line-height: var(--omarchy-line-body-small, normal); color: var(--omarchy-text-faint); overflow-wrap: anywhere; }
-:host([size="overlay"]) .glyph { font-size: var(--omarchy-font-display-large); line-height: var(--omarchy-line-display-large, normal); color: var(--omarchy-menu-selected-text); opacity: 0.8; }
+:host([size="overlay"]) .glyph { font-size: var(--omarchy-font-display-large); line-height: var(--omarchy-line-display-large, normal); color: var(--sigmaos-menu-selected-text); opacity: 0.8; }
 :host([size="overlay"]) .title { font-size: var(--omarchy-font-title); line-height: var(--omarchy-line-title, normal); color: var(--omarchy-foreground); opacity: 0.7; }
 :host([size="overlay"]) .hint { font-size: var(--omarchy-font-body); line-height: var(--omarchy-line-body, normal); color: var(--omarchy-text-dim); }
 .glyph:empty, .hint:empty { display: none; }

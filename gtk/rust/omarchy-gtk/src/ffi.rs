@@ -182,9 +182,9 @@ unsafe extern "C" {
     pub fn omarchy_scroll_area_get_type() -> glib::ffi::GType;
     pub fn omarchy_key_value_get_type() -> glib::ffi::GType;
     pub fn omarchy_hero_get_type() -> glib::ffi::GType;
-    pub fn omarchy_menu_item_get_type() -> glib::ffi::GType;
-    pub fn omarchy_menu_separator_get_type() -> glib::ffi::GType;
-    pub fn omarchy_menu_section_get_type() -> glib::ffi::GType;
+    pub fn sigmaos_menu_item_get_type() -> glib::ffi::GType;
+    pub fn sigmaos_menu_separator_get_type() -> glib::ffi::GType;
+    pub fn sigmaos_menu_section_get_type() -> glib::ffi::GType;
     pub fn omarchy_context_menu_get_type() -> glib::ffi::GType;
     pub fn omarchy_keycap_get_type() -> glib::ffi::GType;
     pub fn omarchy_key_combo_get_type() -> glib::ffi::GType;
@@ -202,7 +202,7 @@ unsafe extern "C" {
     pub fn omarchy_section_header_get_type() -> glib::ffi::GType;
     pub fn omarchy_separator_get_type() -> glib::ffi::GType;
     pub fn omarchy_card_get_type() -> glib::ffi::GType;
-    pub fn omarchy_menu_row_get_type() -> glib::ffi::GType;
+    pub fn sigmaos_menu_row_get_type() -> glib::ffi::GType;
     pub fn omarchy_tooltip_get_type() -> glib::ffi::GType;
     pub fn omarchy_surface_get_type() -> glib::ffi::GType;
     pub fn omarchy_theme_get_type() -> glib::ffi::GType;

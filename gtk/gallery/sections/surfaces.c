@@ -7,9 +7,9 @@
 static GtkWidget *
 menu_row (const char *text, gboolean checked, gboolean highlighted)
 {
-  GtkWidget *r = omarchy_menu_row_new (text);
-  omarchy_menu_row_set_checked (OMARCHY_MENU_ROW (r), checked);
-  omarchy_menu_row_set_highlighted (OMARCHY_MENU_ROW (r), highlighted);
+  GtkWidget *r = sigmaos_menu_row_new (text);
+  sigmaos_menu_row_set_checked (OMARCHY_MENU_ROW (r), checked);
+  sigmaos_menu_row_set_highlighted (OMARCHY_MENU_ROW (r), highlighted);
   return r;
 }
 

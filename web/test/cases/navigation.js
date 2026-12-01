@@ -2,22 +2,22 @@
 // menu_rows_run, menu_walks_with_vim_keys_and_arrows, tabs_and_rail_choose tests drive Rune's).
 
 const MENU = `
-<omarchy-menu id="m" held>
-  <omarchy-menu-item text="New" icon="\u{F15B}"></omarchy-menu-item>
-  <omarchy-menu-item text="Open…"></omarchy-menu-item>
-  <omarchy-menu-item text="Save"></omarchy-menu-item>
-  <omarchy-menu-item text="Duplicate" disabled></omarchy-menu-item>
-  <omarchy-menu-separator></omarchy-menu-separator>
-  <omarchy-menu-item text="Sidebar" checkable checked></omarchy-menu-item>
-  <omarchy-menu-item id="export" text="Export">
-    <omarchy-menu id="sub">
-      <omarchy-menu-item text="PDF"></omarchy-menu-item>
-      <omarchy-menu-item text="PNG"></omarchy-menu-item>
-    </omarchy-menu>
-  </omarchy-menu-item>
-</omarchy-menu>`;
+<sigmaos-menu id="m" held>
+  <sigmaos-menu-item text="New" icon="\u{F15B}"></sigmaos-menu-item>
+  <sigmaos-menu-item text="Open…"></sigmaos-menu-item>
+  <sigmaos-menu-item text="Save"></sigmaos-menu-item>
+  <sigmaos-menu-item text="Duplicate" disabled></sigmaos-menu-item>
+  <sigmaos-menu-separator></sigmaos-menu-separator>
+  <sigmaos-menu-item text="Sidebar" checkable checked></sigmaos-menu-item>
+  <sigmaos-menu-item id="export" text="Export">
+    <sigmaos-menu id="sub">
+      <sigmaos-menu-item text="PDF"></sigmaos-menu-item>
+      <sigmaos-menu-item text="PNG"></sigmaos-menu-item>
+    </sigmaos-menu>
+  </sigmaos-menu-item>
+</sigmaos-menu>`;
 
-const row = (label) => `[...document.querySelectorAll("omarchy-menu-item")].find((r) => r.text === ${JSON.stringify(label)})`;
+const row = (label) => `[...document.querySelectorAll("sigmaos-menu-item")].find((r) => r.text === ${JSON.stringify(label)})`;
 
 async function menu(t) {
   await t.mount(MENU);
@@ -26,7 +26,7 @@ async function menu(t) {
 }
 
 /** The texts of the rows run so far (the root menu's `trigger` events). */
-const ran = async (t) => (await t.events()).filter((e) => e[0] === "omarchy-menu" && e[1] === "trigger").map((e) => e[2].text);
+const ran = async (t) => (await t.events()).filter((e) => e[0] === "sigmaos-menu" && e[1] === "trigger").map((e) => e[2].text);
 const current = (t, id = "m") => t.eval(`(document.getElementById("${id}").currentItem || {}).text`);
 
 async function clickRow(t, label) {
@@ -116,7 +116,7 @@ export const tests = {
 
   async menu_closes_on_a_press_outside(t) {
     await t.mount(`<omarchy-button id="b" text="Open" bordered></omarchy-button>
-      <omarchy-menu id="m" trigger="b"><omarchy-menu-item text="One"></omarchy-menu-item></omarchy-menu>`);
+      <sigmaos-menu id="m" trigger="b"><sigmaos-menu-item text="One"></sigmaos-menu-item></sigmaos-menu>`);
     await t.eval(`document.getElementById("m").open()`);
     const m = await t.box("#m");
     const b = await t.box("#b");
@@ -127,7 +127,7 @@ export const tests = {
 
   async menu_context_menu_opens_at_the_pointer(t) {
     await t.mount(`<div id="area" style="width: 400px; height: 300px"></div>
-      <omarchy-context-menu id="c" for="area"><omarchy-menu-item text="Cut"></omarchy-menu-item></omarchy-context-menu>`);
+      <omarchy-context-menu id="c" for="area"><sigmaos-menu-item text="Cut"></sigmaos-menu-item></omarchy-context-menu>`);
     await t.page.click(120, 90, { button: "right" });
     await t.frame();
     t.assert.equal(await t.eval(`document.getElementById("c").opened`), true);

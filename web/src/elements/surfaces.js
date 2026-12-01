@@ -198,7 +198,7 @@ export const DIALOG_CSS = `
   width: min(calc(100% - ${space(32)}), ${space(370)});
   box-sizing: border-box; padding: ${space(18)};
   background: var(--omarchy-background); color: var(--omarchy-foreground);
-  border: var(--omarchy-control-normal-border-top) solid var(--omarchy-menu-selected-text);
+  border: var(--omarchy-control-normal-border-top) solid var(--sigmaos-menu-selected-text);
   border-radius: var(--omarchy-radius);
   display: flex; flex-direction: column;
 }
@@ -213,7 +213,7 @@ export const DIALOG_CSS = `
   background: transparent; color: var(--omarchy-foreground); cursor: pointer;
   font-size: var(--omarchy-font-caption); line-height: var(--omarchy-line-caption, normal); white-space: pre; user-select: none; -webkit-user-select: none;
 }
-.btn.sel { background: var(--omarchy-menu-selected-background); border-color: var(--omarchy-menu-selected-text); color: var(--omarchy-menu-selected-text); }
+.btn.sel { background: var(--sigmaos-menu-selected-background); border-color: var(--sigmaos-menu-selected-text); color: var(--sigmaos-menu-selected-text); }
 .btn.destructive { border-color: ${alpha("var(--omarchy-urgent)", 0.56)}; }
 .btn.destructive.sel { background: ${alpha("var(--omarchy-urgent)", 0.22)}; border-color: var(--omarchy-urgent); color: var(--omarchy-urgent); }
 `;
@@ -392,7 +392,7 @@ export const elements = {
   "omarchy-section-header": SectionHeader,
   "omarchy-separator": Separator,
   "omarchy-card": Card,
-  "omarchy-menu-row": MenuRow,
+  "sigmaos-menu-row": MenuRow,
   "omarchy-tooltip": Tooltip,
   "omarchy-dialog": Dialog,
   "omarchy-confirm-dialog": ConfirmDialog,

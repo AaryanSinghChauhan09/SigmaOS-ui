@@ -18,8 +18,8 @@ multi (const char *label, const char *const *options, const char *const *values)
 static GtkWidget *
 menu_row (const char *text, gboolean checked)
 {
-  GtkWidget *r = omarchy_menu_row_new (text);
-  omarchy_menu_row_set_checked (OMARCHY_MENU_ROW (r), checked);
+  GtkWidget *r = sigmaos_menu_row_new (text);
+  sigmaos_menu_row_set_checked (OMARCHY_MENU_ROW (r), checked);
   return r;
 }
 

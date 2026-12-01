@@ -10,7 +10,7 @@ static gboolean sidebar;
 static void
 on_triggered (OmarchyMenu *menu, OmarchyMenuItem *item, gpointer data)
 {
-  const char *text = omarchy_menu_item_get_text (item);
+  const char *text = sigmaos_menu_item_get_text (item);
   if (!g_strcmp0 (text, "Sidebar"))
     return;
   if (ran->len)
@@ -21,31 +21,31 @@ on_triggered (OmarchyMenu *menu, OmarchyMenuItem *item, gpointer data)
 static void
 on_sidebar (OmarchyMenuItem *item, gpointer data)
 {
-  sidebar = omarchy_menu_item_get_checked (item);
+  sidebar = sigmaos_menu_item_get_checked (item);
 }
 
 /* The navigation test menu, held open: a disabled row and a submenu row among plain ones. */
 static GtkWidget *
 test_menu (OmarchyMenu **sub_out)
 {
-  GtkWidget *m = omarchy_menu_new ();
+  GtkWidget *m = sigmaos_menu_new ();
   OmarchyMenu *menu = OMARCHY_MENU (m);
-  omarchy_menu_set_held (menu, TRUE);
-  omarchy_menu_item_set_icon (omarchy_menu_append_item (menu, "New"), "+");
-  omarchy_menu_append_item (menu, "Open…");
-  omarchy_menu_append_item (menu, "Save");
-  gtk_widget_set_sensitive (GTK_WIDGET (omarchy_menu_append_item (menu, "Duplicate")), FALSE);
-  omarchy_menu_append_separator (menu);
-  OmarchyMenuItem *side = omarchy_menu_append_item (menu, "Sidebar");
-  omarchy_menu_item_set_checkable (side, TRUE);
-  omarchy_menu_item_set_checked (side, TRUE);
+  sigmaos_menu_set_held (menu, TRUE);
+  sigmaos_menu_item_set_icon (sigmaos_menu_append_item (menu, "New"), "+");
+  sigmaos_menu_append_item (menu, "Open…");
+  sigmaos_menu_append_item (menu, "Save");
+  gtk_widget_set_sensitive (GTK_WIDGET (sigmaos_menu_append_item (menu, "Duplicate")), FALSE);
+  sigmaos_menu_append_separator (menu);
+  OmarchyMenuItem *side = sigmaos_menu_append_item (menu, "Sidebar");
+  sigmaos_menu_item_set_checkable (side, TRUE);
+  sigmaos_menu_item_set_checked (side, TRUE);
   sidebar = TRUE;
   g_signal_connect (side, "triggered", G_CALLBACK (on_sidebar), NULL);
-  OmarchyMenuItem *export = omarchy_menu_append_item (menu, "Export");
-  GtkWidget *sub = omarchy_menu_new ();
-  omarchy_menu_append_item (OMARCHY_MENU (sub), "PDF");
-  omarchy_menu_append_item (OMARCHY_MENU (sub), "PNG");
-  omarchy_menu_item_set_submenu (export, OMARCHY_MENU (sub));
+  OmarchyMenuItem *export = sigmaos_menu_append_item (menu, "Export");
+  GtkWidget *sub = sigmaos_menu_new ();
+  sigmaos_menu_append_item (OMARCHY_MENU (sub), "PDF");
+  sigmaos_menu_append_item (OMARCHY_MENU (sub), "PNG");
+  sigmaos_menu_item_set_submenu (export, OMARCHY_MENU (sub));
   if (sub_out)
     *sub_out = OMARCHY_MENU (sub);
   gtk_widget_set_halign (m, GTK_ALIGN_START);
@@ -60,17 +60,17 @@ test_menu (OmarchyMenu **sub_out)
 static OmarchyMenuItem *
 row (OmarchyMenu *m, const char *text)
 {
-  for (guint i = 0; i < omarchy_menu_get_n_rows (m); i++)
-    if (!g_strcmp0 (omarchy_menu_item_get_text (omarchy_menu_get_row (m, i)), text))
-      return omarchy_menu_get_row (m, i);
+  for (guint i = 0; i < sigmaos_menu_get_n_rows (m); i++)
+    if (!g_strcmp0 (sigmaos_menu_item_get_text (sigmaos_menu_get_row (m, i)), text))
+      return sigmaos_menu_get_row (m, i);
   return NULL;
 }
 
 static const char *
 current (OmarchyMenu *m)
 {
-  OmarchyMenuItem *i = omarchy_menu_get_current_item (m);
-  return i ? omarchy_menu_item_get_text (i) : NULL;
+  OmarchyMenuItem *i = sigmaos_menu_get_current_item (m);
+  return i ? sigmaos_menu_item_get_text (i) : NULL;
 }
 
 TEST (test_menu_rows_run_on_click, "/navigation/menu-click")
@@ -79,8 +79,8 @@ TEST (test_menu_rows_run_on_click, "/navigation/menu-click")
   OmarchyMenu *menu = OMARCHY_MENU (m);
   GtkWidget *window = drive_window (m, 600, 500);
   /* Every row reserves the glyph and mark columns, so labels line up. */
-  g_assert_true (omarchy_menu_get_has_icons (menu));
-  g_assert_true (omarchy_menu_get_has_marks (menu));
+  g_assert_true (sigmaos_menu_get_has_icons (menu));
+  g_assert_true (sigmaos_menu_get_has_marks (menu));
   g_assert_cmpint (gtk_widget_get_width (m), >=, 160);
   drive_click (GTK_WIDGET (row (menu, "New")), -1, -1);
   g_assert_cmpstr (ran->str, ==, "New");
@@ -124,7 +124,7 @@ TEST (test_menu_walks_with_vim_keys_and_arrows, "/navigation/menu-keys")
   g_assert_cmpstr (current (menu), ==, "Export");
   /* Hovering a row puts the cursor on it. */
   drive_hover (GTK_WIDGET (row (menu, "Save")), TRUE);
-  g_assert_true (omarchy_menu_item_get_hot (row (menu, "Save")));
+  g_assert_true (sigmaos_menu_item_get_hot (row (menu, "Save")));
   drive_close (window);
 }
 
@@ -137,34 +137,34 @@ TEST (test_menu_submenu_opens_right_and_closes_left, "/navigation/menu-submenu")
   drive_key (window, NULL, GDK_KEY_End, 0);
   drive_key (window, NULL, GDK_KEY_l, 0);
   drive_wait (30);
-  g_assert_true (omarchy_menu_get_opened (sub)); /* l opens the submenu */
+  g_assert_true (sigmaos_menu_get_opened (sub)); /* l opens the submenu */
   g_assert_true (gtk_widget_has_focus (GTK_WIDGET (sub)));
   g_assert_cmpstr (current (sub), ==, "PDF");
   drive_key (window, NULL, GDK_KEY_j, 0);
   drive_key (window, NULL, GDK_KEY_Return, 0);
   drive_wait (30);
   g_assert_cmpstr (ran->str, ==, "PNG");
-  g_assert_false (omarchy_menu_get_opened (sub)); /* running a row closes the submenu */
+  g_assert_false (sigmaos_menu_get_opened (sub)); /* running a row closes the submenu */
   g_assert_true (gtk_widget_has_focus (m));       /* and the held menu has the keys again */
   drive_key (window, NULL, GDK_KEY_End, 0);
   drive_key (window, NULL, GDK_KEY_Right, 0);
-  g_assert_true (omarchy_menu_get_opened (sub));
+  g_assert_true (sigmaos_menu_get_opened (sub));
   drive_key (window, NULL, GDK_KEY_h, 0);
-  g_assert_false (omarchy_menu_get_opened (sub)); /* h goes back out */
+  g_assert_false (sigmaos_menu_get_opened (sub)); /* h goes back out */
   g_assert_true (gtk_widget_has_focus (m));
   drive_key (window, NULL, GDK_KEY_Right, 0);
-  g_assert_true (omarchy_menu_get_opened (sub));
+  g_assert_true (sigmaos_menu_get_opened (sub));
   drive_key (window, NULL, GDK_KEY_Left, 0);
-  g_assert_false (omarchy_menu_get_opened (sub)); /* so does Left */
+  g_assert_false (sigmaos_menu_get_opened (sub)); /* so does Left */
   drive_key (window, NULL, GDK_KEY_Right, 0);
   drive_key (window, NULL, GDK_KEY_Escape, 0);
-  g_assert_false (omarchy_menu_get_opened (sub)); /* and Escape */
+  g_assert_false (sigmaos_menu_get_opened (sub)); /* and Escape */
   /* A click on the submenu row opens it too. */
   drive_click (GTK_WIDGET (row (OMARCHY_MENU (m), "Export")), -1, -1);
-  g_assert_true (omarchy_menu_get_opened (sub));
+  g_assert_true (sigmaos_menu_get_opened (sub));
   drive_click (GTK_WIDGET (row (sub, "PDF")), -1, -1);
   g_assert_cmpstr (ran->str, ==, "PNG,PDF");
-  g_assert_false (omarchy_menu_get_opened (sub));
+  g_assert_false (sigmaos_menu_get_opened (sub));
   drive_close (window);
 }
 
@@ -182,55 +182,55 @@ TEST (test_menu_opens_below_its_trigger_and_escape_closes, "/navigation/menu-ope
   gtk_widget_set_halign (button, GTK_ALIGN_START);
   gtk_widget_set_valign (button, GTK_ALIGN_START);
   GtkWidget *window = drive_window (button, 400, 300);
-  GtkWidget *m = omarchy_menu_new ();
+  GtkWidget *m = sigmaos_menu_new ();
   OmarchyMenu *menu = OMARCHY_MENU (m);
-  omarchy_menu_append_item (menu, "Open…");
-  omarchy_menu_append_item (menu, "Save");
-  omarchy_menu_set_trigger (menu, button);
+  sigmaos_menu_append_item (menu, "Open…");
+  sigmaos_menu_append_item (menu, "Save");
+  sigmaos_menu_set_trigger (menu, button);
   closed = 0;
   g_signal_connect (m, "closed", G_CALLBACK (count_closed), NULL);
-  omarchy_menu_open (menu);
+  sigmaos_menu_open (menu);
   drive_wait (30);
-  g_assert_true (omarchy_menu_get_opened (menu));
+  g_assert_true (sigmaos_menu_get_opened (menu));
   g_assert_true (gtk_widget_get_mapped (m));
   g_assert_true (gtk_widget_has_focus (m));
   drive_key (window, NULL, GDK_KEY_Escape, 0);
   drive_wait (30);
-  g_assert_false (omarchy_menu_get_opened (menu));
+  g_assert_false (sigmaos_menu_get_opened (menu));
   g_assert_false (gtk_widget_get_mapped (m));
   g_assert_cmpint (closed, ==, 1);
   /* Running a row closes it. */
-  omarchy_menu_open (menu);
+  sigmaos_menu_open (menu);
   drive_wait (30);
   drive_key (window, NULL, GDK_KEY_j, 0);
   drive_key (window, NULL, GDK_KEY_Return, 0);
   drive_wait (30);
-  g_assert_false (omarchy_menu_get_opened (menu));
+  g_assert_false (sigmaos_menu_get_opened (menu));
   g_assert_cmpint (closed, ==, 2);
   drive_close (window);
 }
 
 TEST (test_menu_exclusive_rows_check_one, "/navigation/menu-radio")
 {
-  GtkWidget *m = omarchy_menu_new ();
+  GtkWidget *m = sigmaos_menu_new ();
   OmarchyMenu *menu = OMARCHY_MENU (m);
-  omarchy_menu_set_held (menu, TRUE);
-  OmarchyMenuItem *a = omarchy_menu_append_item (menu, "By name");
-  OmarchyMenuItem *b = omarchy_menu_append_item (menu, "By date");
+  sigmaos_menu_set_held (menu, TRUE);
+  OmarchyMenuItem *a = sigmaos_menu_append_item (menu, "By name");
+  OmarchyMenuItem *b = sigmaos_menu_append_item (menu, "By date");
   for (OmarchyMenuItem **i = (OmarchyMenuItem *[]) { a, b, NULL }; *i; i++) {
-    omarchy_menu_item_set_checkable (*i, TRUE);
-    omarchy_menu_item_set_exclusive (*i, TRUE);
+    sigmaos_menu_item_set_checkable (*i, TRUE);
+    sigmaos_menu_item_set_exclusive (*i, TRUE);
   }
-  omarchy_menu_item_set_checked (a, TRUE);
+  sigmaos_menu_item_set_checked (a, TRUE);
   GtkWidget *window = drive_window (m, 300, 200);
   drive_click (GTK_WIDGET (b), -1, -1);
-  g_assert_false (omarchy_menu_item_get_checked (a));
-  g_assert_true (omarchy_menu_item_get_checked (b));
+  g_assert_false (sigmaos_menu_item_get_checked (a));
+  g_assert_true (sigmaos_menu_item_get_checked (b));
   gtk_widget_grab_focus (m);
   drive_key (window, NULL, GDK_KEY_Home, 0);
   drive_key (window, NULL, GDK_KEY_space, 0);
-  g_assert_true (omarchy_menu_item_get_checked (a));
-  g_assert_false (omarchy_menu_item_get_checked (b));
+  g_assert_true (sigmaos_menu_item_get_checked (a));
+  g_assert_false (sigmaos_menu_item_get_checked (b));
   drive_close (window);
 }
 
@@ -242,29 +242,29 @@ TEST (test_context_menu_opens_on_a_secondary_press, "/navigation/context-menu")
   GtkWidget *window = drive_window (canvas, 300, 200);
   GtkWidget *m = omarchy_context_menu_new ();
   OmarchyMenu *menu = OMARCHY_MENU (m);
-  omarchy_menu_append_item (menu, "Copy");
+  sigmaos_menu_append_item (menu, "Copy");
   omarchy_context_menu_set_target (OMARCHY_CONTEXT_MENU (m), canvas);
   if (ran)
     g_string_free (ran, TRUE);
   ran = g_string_new ("");
   g_signal_connect (m, "triggered", G_CALLBACK (on_triggered), NULL);
   drive_click (canvas, 40, 40);
-  g_assert_false (omarchy_menu_get_opened (menu)); /* a primary press doesn't */
+  g_assert_false (sigmaos_menu_get_opened (menu)); /* a primary press doesn't */
   drive_right_click (canvas, 40, 40);
   drive_wait (30);
-  g_assert_true (omarchy_menu_get_opened (menu));
-  drive_click (GTK_WIDGET (omarchy_menu_get_row (menu, 0)), -1, -1);
+  g_assert_true (sigmaos_menu_get_opened (menu));
+  drive_click (GTK_WIDGET (sigmaos_menu_get_row (menu, 0)), -1, -1);
   drive_wait (30);
   g_assert_cmpstr (ran->str, ==, "Copy");
-  g_assert_false (omarchy_menu_get_opened (menu));
+  g_assert_false (sigmaos_menu_get_opened (menu));
   /* The Menu key opens it from the keyboard; Escape closes it. */
   gtk_widget_grab_focus (canvas);
   g_assert_true (drive_key (window, canvas, GDK_KEY_Menu, 0));
   drive_wait (30);
-  g_assert_true (omarchy_menu_get_opened (menu));
+  g_assert_true (sigmaos_menu_get_opened (menu));
   drive_key (window, NULL, GDK_KEY_Escape, 0);
   drive_wait (30);
-  g_assert_false (omarchy_menu_get_opened (menu));
+  g_assert_false (sigmaos_menu_get_opened (menu));
   drive_close (window);
 }
 

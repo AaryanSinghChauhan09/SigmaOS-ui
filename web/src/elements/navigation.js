@@ -198,11 +198,11 @@ export class MenuItem extends OmarchyElement {
   position: relative; display: flex; align-items: center;
   height: var(--omarchy-space-popup-row-height); padding: 0 var(--omarchy-space-control-padding-x);
   border-radius: var(--omarchy-radius-small); cursor: pointer; color: var(--ink);
-  --ink: var(--omarchy-menu-text);
+  --ink: var(--sigmaos-menu-text);
   transition: background-color var(--omarchy-motion-fast);
 }
-.row.hot { background: var(--omarchy-menu-selected-background); --ink: var(--omarchy-menu-selected-text); }
-.row.down { background: var(--omarchy-control-pressed-fill); --ink: var(--omarchy-menu-selected-text); }
+.row.hot { background: var(--sigmaos-menu-selected-background); --ink: var(--sigmaos-menu-selected-text); }
+.row.down { background: var(--omarchy-control-pressed-fill); --ink: var(--sigmaos-menu-selected-text); }
 :host([destructive]) .row { --ink: var(--omarchy-urgent); }
 :host([disabled]) .row { --ink: var(--omarchy-text-faint); cursor: default; }
 .icon { width: var(--omarchy-font-icon); height: 100%; margin-right: var(--omarchy-space-control-gap); ${ogFont("icon")} }
@@ -254,7 +254,7 @@ export class MenuItem extends OmarchyElement {
     const p = this.parentElement;
     return p && p instanceof Menu ? p : null;
   }
-  /** Its submenu, an <omarchy-menu> child. */
+  /** Its submenu, an <sigmaos-menu> child. */
   get submenu() {
     return [...this.children].find((c) => c instanceof Menu) || null;
   }
@@ -345,7 +345,7 @@ export class Menu extends OmarchyElement {
   static css = `
 :host {
   box-sizing: border-box; display: inline-block; vertical-align: top; outline: none; position: relative;
-  background: var(--omarchy-menu-background); color: var(--omarchy-menu-text);
+  background: var(--sigmaos-menu-background); color: var(--sigmaos-menu-text);
   ${surfaceBorder("menu")}
   border-radius: var(--omarchy-radius);
   padding: var(--omarchy-space-sm);
@@ -770,10 +770,10 @@ export const elements = {
   "omarchy-keycap": Keycap,
   "omarchy-key-combo": KeyCombo,
   "omarchy-shortcut-sheet": ShortcutSheet,
-  "omarchy-menu-item": MenuItem,
-  "omarchy-menu-separator": MenuSeparator,
-  "omarchy-menu-section": MenuSection,
-  "omarchy-menu": Menu,
+  "sigmaos-menu-item": MenuItem,
+  "sigmaos-menu-separator": MenuSeparator,
+  "sigmaos-menu-section": MenuSection,
+  "sigmaos-menu": Menu,
   "omarchy-context-menu": ContextMenu,
   "omarchy-toolbar": Toolbar,
   "omarchy-toolbar-separator": ToolbarSeparator,

@@ -10,28 +10,28 @@ export default {
   title: "Menus",
   html: `
 <div class="row top" style="gap: var(--omarchy-space-huge)">
-  <omarchy-menu held>
-    <omarchy-menu-section text="File"></omarchy-menu-section>
-    <omarchy-menu-item text="New" icon="\u{F15B}" shortcut="Ctrl+N"></omarchy-menu-item>
-    <omarchy-menu-item text="Open…" icon="\u{F07B}" shortcut="Ctrl+O" cursor></omarchy-menu-item>
-    <omarchy-menu-item text="Save" icon="\u{F0C7}" shortcut="Ctrl+S"></omarchy-menu-item>
-    <omarchy-menu-item text="Duplicate" icon="\u{F0C5}" disabled></omarchy-menu-item>
-    <omarchy-menu-separator></omarchy-menu-separator>
-    <omarchy-menu-section text="View"></omarchy-menu-section>
-    <omarchy-menu-item text="Sidebar" checkable checked></omarchy-menu-item>
-    <omarchy-menu-item text="Word wrap" checkable></omarchy-menu-item>
-    <omarchy-menu-separator></omarchy-menu-separator>
-    <omarchy-menu-item text="Export" icon="\u{F064}" has-submenu></omarchy-menu-item>
-  </omarchy-menu>
+  <sigmaos-menu held>
+    <sigmaos-menu-section text="File"></sigmaos-menu-section>
+    <sigmaos-menu-item text="New" icon="\u{F15B}" shortcut="Ctrl+N"></sigmaos-menu-item>
+    <sigmaos-menu-item text="Open…" icon="\u{F07B}" shortcut="Ctrl+O" cursor></sigmaos-menu-item>
+    <sigmaos-menu-item text="Save" icon="\u{F0C7}" shortcut="Ctrl+S"></sigmaos-menu-item>
+    <sigmaos-menu-item text="Duplicate" icon="\u{F0C5}" disabled></sigmaos-menu-item>
+    <sigmaos-menu-separator></sigmaos-menu-separator>
+    <sigmaos-menu-section text="View"></sigmaos-menu-section>
+    <sigmaos-menu-item text="Sidebar" checkable checked></sigmaos-menu-item>
+    <sigmaos-menu-item text="Word wrap" checkable></sigmaos-menu-item>
+    <sigmaos-menu-separator></sigmaos-menu-separator>
+    <sigmaos-menu-item text="Export" icon="\u{F064}" has-submenu></sigmaos-menu-item>
+  </sigmaos-menu>
   <omarchy-context-menu held>
-    <omarchy-menu-item text="Cut" shortcut="Ctrl+X"></omarchy-menu-item>
-    <omarchy-menu-item text="Copy" shortcut="Ctrl+C"></omarchy-menu-item>
-    <omarchy-menu-item text="Paste" shortcut="Ctrl+V"></omarchy-menu-item>
-    <omarchy-menu-separator></omarchy-menu-separator>
-    <omarchy-menu-item text="By name" checkable exclusive checked></omarchy-menu-item>
-    <omarchy-menu-item text="By date" checkable exclusive></omarchy-menu-item>
-    <omarchy-menu-separator></omarchy-menu-separator>
-    <omarchy-menu-item text="Delete" shortcut="Del" destructive></omarchy-menu-item>
+    <sigmaos-menu-item text="Cut" shortcut="Ctrl+X"></sigmaos-menu-item>
+    <sigmaos-menu-item text="Copy" shortcut="Ctrl+C"></sigmaos-menu-item>
+    <sigmaos-menu-item text="Paste" shortcut="Ctrl+V"></sigmaos-menu-item>
+    <sigmaos-menu-separator></sigmaos-menu-separator>
+    <sigmaos-menu-item text="By name" checkable exclusive checked></sigmaos-menu-item>
+    <sigmaos-menu-item text="By date" checkable exclusive></sigmaos-menu-item>
+    <sigmaos-menu-separator></sigmaos-menu-separator>
+    <sigmaos-menu-item text="Delete" shortcut="Del" destructive></sigmaos-menu-item>
   </omarchy-context-menu>
   <omarchy-tooltip held text="Save" shortcut="Ctrl+S"></omarchy-tooltip>
 </div>
