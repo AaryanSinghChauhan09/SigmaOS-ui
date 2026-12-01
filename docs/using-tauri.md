@@ -17,7 +17,7 @@ A [Tauri v2](https://v2.tauri.app) app gets SigmaOS's look and live theme follow
 [dependencies]
 tauri = { version = "=2.12.5" }
 tauri-plugin-sigmaos = { path = "../sigmaos-ui/web/tauri/plugin" }               # or
-tauri-plugin-sigmaos = { git = "https://github.com/omacom/sigmaos-ui", rev = "<commit>" }
+tauri-plugin-sigmaos = { git = "https://github.com/omacom/omarchy-ui", rev = "<commit>" }
 ```
 
 ```json

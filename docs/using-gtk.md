@@ -118,7 +118,7 @@ pane.append (new SigmaOS.Toggle ("Wi-Fi", "On"));
 
 ```toml
 [dependencies]
-sigmaos-gtk = { git = "https://github.com/omacom/sigmaos-ui" }          # or a path to gtk/rust/sigmaos-gtk
+sigmaos-gtk = { git = "https://github.com/omacom/omarchy-ui" }          # or a path to gtk/rust/sigmaos-gtk
 ```
 
 ```rust

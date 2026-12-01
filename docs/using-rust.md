@@ -24,7 +24,7 @@ From the repository, pinned to a commit:
 
 ```toml
 [dependencies]
-sigmaos-rune = { git = "https://github.com/omacom/sigmaos-ui", rev = "<commit>" }
+sigmaos-rune = { git = "https://github.com/omacom/omarchy-ui", rev = "<commit>" }
 ```
 
 That one line is all. Don't add `rune` or `rune-kit` yourself: use `sigmaos_rune::rune` and `sigmaos_rune::rune_kit`, which are exactly the Rune `sigmaos-rune` was built against. Rune is pre-release and pinned to one git rev in sigmaos-ui's `Cargo.toml`. A second `rune` dependency at any other rev is a second, incompatible crate, and you get errors like ``expected `rune::El`, found `rune::El` ``. If you need Rune directly (a feature flag, say), copy the `rev` from sigmaos-ui's `[workspace.dependencies]` and update it whenever you update sigmaos-ui.
@@ -171,7 +171,7 @@ For GPUI, iced, egui, a TUI, or a tool with no UI. Map `Tokens` onto the framewo
 ```toml
 [dependencies]
 sigmaos-theme = { path = "../sigmaos-ui/crates/sigmaos-theme" }           # or
-sigmaos-theme = { git = "https://github.com/omacom/sigmaos-ui", rev = "<commit>" }
+sigmaos-theme = { git = "https://github.com/omacom/omarchy-ui", rev = "<commit>" }
 ```
 
 ```rust

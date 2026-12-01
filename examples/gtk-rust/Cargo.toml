@@ -8,5 +8,5 @@ publish = false
 [workspace]
 
 [dependencies]
-# From a checkout: a path dependency. From git: sigmaos-gtk = { git = "https://github.com/omacom/sigmaos-ui" }.
+# From a checkout: a path dependency. From git: sigmaos-gtk = { git = "https://github.com/omacom/omarchy-ui" }.
 sigmaos-gtk = { path = "../../gtk/rust/sigmaos-gtk" }

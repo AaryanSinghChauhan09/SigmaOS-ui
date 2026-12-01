@@ -9,7 +9,7 @@
 ```toml
 [dependencies]
 sigmaos-gpui = { path = "../sigmaos-ui/gpui/sigmaos-gpui" }            # or
-sigmaos-gpui = { git = "https://github.com/omacom/sigmaos-ui", rev = "<commit>" }
+sigmaos-gpui = { git = "https://github.com/omacom/omarchy-ui", rev = "<commit>" }
 ```
 
 That one line is all. Use GPUI through the re-exports, `sigmaos_gpui::gpui` and `sigmaos_gpui::gpui_platform`: they are exactly the GPUI the kit was built against (see [Pins](#pins)). A second `gpui` dependency at another version is a second, incompatible crate (``expected `gpui::App`, found `gpui::App` ``).
