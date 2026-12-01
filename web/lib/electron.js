@@ -1,4 +1,4 @@
-// Find an Electron to run: $OMARCHY_WEB_ELECTRON, the package's own (npm i -D electron), `electron`
+// Find an Electron to run: $SIGMAOS_WEB_ELECTRON, the package's own (npm i -D electron), `electron`
 // on PATH, or Arch's versioned electronNN.
 
 import { existsSync, readdirSync } from "node:fs";
@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 const web = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
 export function findElectron(env = process.env) {
-  if (env.OMARCHY_WEB_ELECTRON) return env.OMARCHY_WEB_ELECTRON;
+  if (env.SIGMAOS_WEB_ELECTRON) return env.SIGMAOS_WEB_ELECTRON;
   const local = join(web, "node_modules/.bin/electron");
   if (existsSync(local)) return local;
   const dirs = String(env.PATH || "").split(delimiter).filter(Boolean);

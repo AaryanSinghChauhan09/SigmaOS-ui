@@ -17,7 +17,7 @@ import { findElectron, HEADLESS_FLAGS } from "../lib/electron.js";
 
 const out = join(REPO, "build/examples");
 mkdirSync(out, { recursive: true });
-const env = { ...process.env, OMARCHY_UI_THEME_DIR: join(REPO, "fixtures/themes/tokyo-night"), OMARCHY_UI_ROUNDING: "0", OMARCHY_UI_REDUCE_MOTION: "1" };
+const env = { ...process.env, SIGMAOS_UI_THEME_DIR: join(REPO, "fixtures/themes/tokyo-night"), SIGMAOS_UI_ROUNDING: "0", SIGMAOS_UI_REDUCE_MOTION: "1" };
 const isPng = (p) => existsSync(p) && statSync(p).size > 1000 && readFileSync(p).subarray(1, 4).toString() === "PNG";
 let failed = 0;
 
@@ -29,7 +29,7 @@ let failed = 0;
     const page = await browser.newPage({ width: 456, height: 560, scale: 2 });
     await bridgePage(page, readState({ env }), async () => ({}));
     await page.goto(pathToFileURL(join(REPO, "examples/web-plain/index.html")).href);
-    await page.waitFor("customElements.get('omarchy-toggle') && document.fonts.status === 'loaded'");
+    await page.waitFor("customElements.get('sigmaos-toggle') && document.fonts.status === 'loaded'");
     await page.eval("new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))");
     if (page.errors.length) throw new Error(page.errors.join("; "));
     await page.screenshot(png);

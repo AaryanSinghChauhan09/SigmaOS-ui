@@ -1,4 +1,4 @@
-// ScrollArea: qt/qml/Omarchy/Ui/ScrollArea.qml. A Flickable over a Column (children at Qt Quick's
+// ScrollArea: qt/qml/SigmaOS/Ui/ScrollArea.qml. A Flickable over a Column (children at Qt Quick's
 // fractional positions), a ScrollBar overlaid on the right edge while the content overflows.
 
 #include <QEvent>
@@ -8,10 +8,10 @@
 #include <QWheelEvent>
 #include <cmath>
 
-#include "Omarchy/Lists.h"
-#include "Omarchy/Paint.h"
+#include "SigmaOS/Lists.h"
+#include "SigmaOS/Paint.h"
 
-namespace Omarchy {
+namespace SigmaOS {
 
 static int ceilPx(qreal v) { return int(std::ceil(v - 1e-6)); }
 
@@ -270,4 +270,4 @@ bool ScrollArea::eventFilter(QObject *o, QEvent *e) {
   return QWidget::eventFilter(o, e);
 }
 
-}  // namespace Omarchy
+}  // namespace SigmaOS

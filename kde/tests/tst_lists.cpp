@@ -7,11 +7,11 @@
 #include <QSignalSpy>
 #include <QTest>
 
-#include <Omarchy/Widgets.h>
+#include <SigmaOS/Widgets.h>
 
 #include "harness.h"
 
-using namespace Omarchy;
+using namespace SigmaOS;
 
 namespace {
 
@@ -323,7 +323,7 @@ private Q_SLOTS:
     Avatar a(QStringLiteral("ada"));
     QCOMPARE(Avatar::initial(QStringLiteral("  ada")), QStringLiteral("A"));
     QCOMPARE(a.drawn(), QStringLiteral("fallback"));
-    a.setSource(QStringLiteral(OMARCHY_SOURCE_DIR "/../qt/gallery/assets/avatar.png"));
+    a.setSource(QStringLiteral(SIGMAOS_SOURCE_DIR "/../qt/gallery/assets/avatar.png"));
     QCOMPARE(a.drawn(), QStringLiteral("picture"));
     a.setSource(QStringLiteral("/nonexistent/missing.png"));
     QCOMPARE(a.drawn(), QStringLiteral("fallback"));
@@ -347,6 +347,6 @@ private:
   static QString glyph(uint cp) { return QString::fromUcs4(reinterpret_cast<const char32_t *>(&cp), 1); }
 };
 
-OMARCHY_TEST(Lists)
+SIGMAOS_TEST(Lists)
 
 #include "tst_lists.moc"

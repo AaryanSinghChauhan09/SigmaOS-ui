@@ -2,9 +2,9 @@
 
 **Status (2026-11-08):** Tiers 1–3 are built in both bindings, plus SearchList and a `composed` gallery section that builds real panels from kit parts only. Not built: the classic bevel surfaces (a theme concern). See [`components.md`](components.md#the-rest-of-the-kit).
 
-What the kit should grow next, ranked by how often real Omarchy UI builds it by hand. Evidence comes from two surveys (2026-11-08):
+What the kit should grow next, ranked by how often real SigmaOS UI builds it by hand. Evidence comes from two surveys (2026-11-08):
 
-- **Shell plugins**: every plugin in `~/omarchy/shell/plugins` on `quattro`, plus third-party plugins (Windows 98/XP themes, `ryan.bar`, `ryan.menu`).
+- **Shell plugins**: every plugin in `~/sigmaos/shell/plugins` on `quattro`, plus third-party plugins (Windows 98/XP themes, `ryan.bar`, `ryan.menu`).
 - **Apps**: hype, omareel and omasnap from `~/Work`, plus rune-kit's inventory.
 
 Counts are copies built by hand, not uses of a kit component.
@@ -36,7 +36,7 @@ These go in `spec/tokens.md`, then both resolvers, keeping `bin/test` green.
 
 ## Tier 1: what plugins rebuild most
 
-For each binding, the plan says where the component comes from: **harvest** from the shell, **own** (written in this repo, a candidate to send upstream to the shell), **port** from omareel's `Om*` kit, **wrap** a rune-kit component restyled through `Kit`, or **draw** it in `omarchy-rune`.
+For each binding, the plan says where the component comes from: **harvest** from the shell, **own** (written in this repo, a candidate to send upstream to the shell), **port** from omareel's `Om*` kit, **wrap** a rune-kit component restyled through `Kit`, or **draw** it in `sigmaos-rune`.
 
 | # | Component | Evidence | What it is | Qt | Rune |
 |---|---|---|---|---|---|
@@ -65,7 +65,7 @@ For each binding, the plan says where the component comes from: **harvest** from
 | 18 | **Toolbar** | All 3 apps | Groups of IconButtons with dividers; leading, center and trailing slots. | own | wrap shell `Toolbar` |
 | 19 | **Tabs** / **IconRail** | All 3 apps | Text tabs with a sliding underline; vertical icon rail. ButtonGroup stays for small choices. | own (OmButtonGroup glide) | wrap `SegmentedControl` and `TabStrip` |
 | 20 | **SettingRow** | omareel inspectors; shell Toggle | Label and description on the left, any control on the right. Toggle becomes SettingRow plus ToggleSwitch. | port (OmSettingRow) | draw |
-| 21 | **Toast** / **Banner** | All 3 apps (flash lines, notices, pills) | Transient in-app message, and an inline info/warning/error banner. Desktop notifications go through `omarchy-notification-send` instead. | own | wrap `Toast`; draw Banner |
+| 21 | **Toast** / **Banner** | All 3 apps (flash lines, notices, pills) | Transient in-app message, and an inline info/warning/error banner. Desktop notifications go through `sigmaos-notification-send` instead. | own | wrap `Toast`; draw Banner |
 | 22 | **Checkbox** / **Radio** / **MultiSelect** | MultiSelect in the shell; omareel exports | Check and radio rows, then the shell's MultiSelect without its command-backed loading. | harvest MultiSelect plus a patch | wrap `Checkbox`, `RadioGroup` |
 | 23 | **ColorWell** / **SwatchStrip** | All 3 apps | A swatch that opens a picker; a strip of theme or preset colors. | port (OmColorWell) | draw |
 | 24 | **SplitView** / **Sidebar** | hype, omareel | Resizable panes, collapsible sidebar. | own (QtQuick SplitView, themed handle) | wrap `SplitView`, `Sidebar` |

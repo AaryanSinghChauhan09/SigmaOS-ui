@@ -9,7 +9,7 @@ const rows = [
   ["theme.toml", "TOML", "812 B", "2026-10-30"],
 ];
 const nodes = [
-  { id: "root", label: "omarchy-ui", glyph: "\u{F0770}", children: [
+  { id: "root", label: "sigmaos-ui", glyph: "\u{F0770}", children: [
     { id: "qt", label: "qt", glyph: "\u{F0770}", children: [
       { id: "qt/button", label: "Button.qml", glyph: "\u{F0219}" },
       { id: "qt/table", label: "Table.qml", glyph: "\u{F0219}" },
@@ -24,8 +24,8 @@ const json = (v) => JSON.stringify(v).replace(/'/g, "&#39;");
 export default {
   title: "Data",
   html: `
-<div class="row top" style="gap: var(--omarchy-space-huge)">
-  <omarchy-table style="width: 480px" columns='${json(columns)}' rows='${json(rows)}' sort-column="0" selected-row="1" cursor-row="3" cursor></omarchy-table>
-  <omarchy-tree style="width: 220px" nodes='${json(nodes)}' expanded='["root","qt","spec"]' selected-id="qt/table" cursor-id="readme" cursor></omarchy-tree>
+<div class="row top" style="gap: var(--sigmaos-space-huge)">
+  <sigmaos-table style="width: 480px" columns='${json(columns)}' rows='${json(rows)}' sort-column="0" selected-row="1" cursor-row="3" cursor></sigmaos-table>
+  <sigmaos-tree style="width: 220px" nodes='${json(nodes)}' expanded='["root","qt","spec"]' selected-id="qt/table" cursor-id="readme" cursor></sigmaos-tree>
 </div>`,
 };

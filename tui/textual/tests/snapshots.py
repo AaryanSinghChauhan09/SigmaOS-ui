@@ -1,6 +1,6 @@
 """Every gallery section in every fixture theme, snapped the way `--snap` does (headless, from
 Textual's composed screen): each at its spec'd size (spec/terminal.md, Gallery: 96 columns, the
-rows below), in the canonical form (`omarchy-ansi check` and `canon` agree byte for byte), with
+rows below), in the canonical form (`sigmaos-ansi check` and `canon` agree byte for byte), with
 the page background left to the terminal; and a given size crops or pads.
 
     build/textual/venv/bin/python tui/textual/tests/snapshots.py
@@ -42,19 +42,19 @@ SIZES = {
     "tokens": 18,
 }
 
-ANSI = str(ROOT / "target/release/omarchy-ansi")
+ANSI = str(ROOT / "target/release/sigmaos-ansi")
 
 
 def snap(theme: str, section: str, cols: int = 96, rows: int = 0) -> str:
-    from omarchy_textual.gallery.app import GalleryApp
-    from omarchy_textual.snap import snap_app
+    from sigmaos_textual.gallery.app import GalleryApp
+    from sigmaos_textual.snap import snap_app
 
     app = GalleryApp(section=section, snap=True, theme=fixture(theme))
     return snap_app(app, cols, rows, natural=lambda a: a.query_one("#section").get_content_height(None, None, cols))
 
 
 def check(theme: str) -> list[str]:
-    os.environ["OMARCHY_UI_REDUCE_MOTION"] = "1"
+    os.environ["SIGMAOS_UI_REDUCE_MOTION"] = "1"
     errors = []
     with tempfile.TemporaryDirectory() as tmp:
         for section, rows in SIZES.items():

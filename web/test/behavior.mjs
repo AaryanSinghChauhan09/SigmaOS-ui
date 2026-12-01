@@ -18,7 +18,7 @@ for (const f of readdirSync(join(here, "cases")).filter((f) => f.endsWith(".js")
   Object.assign(tests, (await import(pathToFileURL(join(here, "cases", f)).href)).tests);
 }
 const filter = process.argv[2] || "";
-const env = { ...process.env, OMARCHY_UI_THEME_DIR: join(REPO, "fixtures/themes/tokyo-night"), OMARCHY_UI_ROUNDING: "0", OMARCHY_UI_REDUCE_MOTION: "1" };
+const env = { ...process.env, SIGMAOS_UI_THEME_DIR: join(REPO, "fixtures/themes/tokyo-night"), SIGMAOS_UI_ROUNDING: "0", SIGMAOS_UI_REDUCE_MOTION: "1" };
 const state = readState({ env });
 
 const browser = await launch();

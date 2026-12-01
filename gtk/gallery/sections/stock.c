@@ -1,4 +1,4 @@
-/* stock: GTK's and libadwaita's own widgets, restyled by omarchy_gtk_init() alone (not a
+/* stock: GTK's and libadwaita's own widgets, restyled by sigmaos_gtk_init() alone (not a
  * spec/gallery.md section: it shows what an app gets without the kit). */
 #include "gallery.h"
 
@@ -35,7 +35,7 @@ gallery_section_stock (void)
   gtk_entry_set_placeholder_text (GTK_ENTRY (entry), "Search…");
   gallery_add (row, gallery_width (entry, 200));
   GtkWidget *filled = gtk_entry_new ();
-  gtk_editable_set_text (GTK_EDITABLE (filled), "Omarchy");
+  gtk_editable_set_text (GTK_EDITABLE (filled), "SigmaOS");
   gallery_add (row, gallery_width (filled, 160));
   GtkWidget *spin = gtk_spin_button_new_with_range (0, 40, 1);
   gtk_spin_button_set_value (GTK_SPIN_BUTTON (spin), 10);

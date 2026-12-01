@@ -1,8 +1,8 @@
 import QtQuick
 import QtQuick.Layouts
-import Omarchy.Theme
-import Omarchy.Theme as Commons
-import Omarchy.Ui
+import SigmaOS.Theme
+import SigmaOS.Theme as Commons
+import SigmaOS.Ui
 import ".."
 
 Section {
@@ -81,6 +81,6 @@ Section {
 
   TextArea {
     Layout.preferredWidth: 480
-    text: "Back up your dotfiles\nbefore switching themes,\nthen run omarchy update."
+    text: "Back up your dotfiles\nbefore switching themes,\nthen run sigmaos update."
   }
 }

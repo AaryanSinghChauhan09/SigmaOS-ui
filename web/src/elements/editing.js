@@ -1,19 +1,19 @@
 // Editing (spec/components/editing.md): Timeline, Scrubber, TrimHandle, CropFrame, DragHandle,
-// DropIndicator, ColorPicker, drawn as qt/qml/Omarchy/Ui draws them (Timeline.qml, Scrubber.qml,
+// DropIndicator, ColorPicker, drawn as qt/qml/SigmaOS/Ui draws them (Timeline.qml, Scrubber.qml,
 // TrimHandle.qml, CropFrame.qml, DragHandle.qml, DropIndicator.qml, ColorPicker.qml).
 //
 // Handles and the playhead are accent; clips, lanes and swatches foreground glass; small parts round
 // by min(4, radius). Geometry that Qt computes in whole pixels (positions on a time axis, grips,
 // knobs) is computed here the same way, from the core's tokens.
 
-import { OmarchyElement, esc } from "./base.js";
+import { SigmaOSElement, esc } from "./base.js";
 import { space } from "./looks.js";
-import { omarchyApi } from "../runtime.js";
+import { sigmaosApi } from "../runtime.js";
 
 // ---------------------------------------------------------------------------------------------
 // Numbers from the tokens, as Qt's Style has them.
 
-const tok = () => omarchyApi().tokens;
+const tok = () => sigmaosApi().tokens;
 /** Style.space(n): max(1, round(n × scale)). */
 const sp = (n) => {
   const t = tok();
@@ -34,7 +34,7 @@ const trackHeight = () => Math.max(4, Math.round(spacing("controlHeight", 28) * 
 const ring = () => Math.max(1, sp(2));
 
 /** "Hot accent": the color with a quarter of the foreground over it (Qt.tint(c, alpha(fg, 0.25))). */
-const hotMix = (c) => `color-mix(in srgb, ${c} 75%, var(--omarchy-foreground) 25%)`;
+const hotMix = (c) => `color-mix(in srgb, ${c} 75%, var(--sigmaos-foreground) 25%)`;
 
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
@@ -73,12 +73,12 @@ function drag(target, { down, move, up, button = 0 }) {
 
 const CROP_EDGES = ["top-left", "top", "top-right", "left", "right", "bottom-left", "bottom", "bottom-right"];
 
-export class TrimHandle extends OmarchyElement {
+export class TrimHandle extends SigmaOSElement {
   static focusable = true;
   static props = { edge: ["string", "left"], crop: ["bool"], cursor: ["bool"], color: ["string", null], gripColor: ["string", null] };
   static css = `
 :host {
-  --c: var(--omarchy-accent);
+  --c: var(--sigmaos-accent);
   --draw: var(--c);
   display: inline-block; position: relative; flex: none; outline: none;
   width: ${space(8)}; height: ${space(40)};
@@ -92,7 +92,7 @@ export class TrimHandle extends OmarchyElement {
 :host(.hot) { --draw: ${hotMix("var(--c)")}; }
 .part { position: absolute; background: var(--draw); }
 .grip { position: absolute; }
-.hit { position: absolute; inset: calc(-1 * var(--omarchy-space-sm)); }
+.hit { position: absolute; inset: calc(-1 * var(--sigmaos-space-sm)); }
 `;
   setup() {
     this.shadowRoot.innerHTML = `<div class="part a"></div><div class="part b"></div><div class="grip"></div><div class="hit"></div>`;
@@ -175,7 +175,7 @@ export class TrimHandle extends OmarchyElement {
         width: `${gw}px`,
         height: `${gh}px`,
         borderRadius: `${Math.min(small, gw / 2)}px`,
-        background: this.gripColor || "var(--omarchy-background)",
+        background: this.gripColor || "var(--sigmaos-background)",
       });
       this.setAttribute("aria-orientation", "horizontal");
     } else {
@@ -201,18 +201,18 @@ export class TrimHandle extends OmarchyElement {
 // ---------------------------------------------------------------------------------------------
 // CropFrame: a 1px accent outline, rule-of-thirds guides and the eight crop handles.
 
-export class CropFrame extends OmarchyElement {
+export class CropFrame extends SigmaOSElement {
   static props = { cursorEdge: ["string", ""] };
   static css = `
 :host { display: block; position: relative; width: ${space(240)}; height: ${space(140)}; }
-.third { position: absolute; background: var(--omarchy-track); }
-.outline { position: absolute; inset: 0; border: 1px solid var(--omarchy-accent); pointer-events: none; }
-omarchy-trim-handle { position: absolute; }
+.third { position: absolute; background: var(--sigmaos-track); }
+.outline { position: absolute; inset: 0; border: 1px solid var(--sigmaos-accent); pointer-events: none; }
+sigmaos-trim-handle { position: absolute; }
 `;
   setup() {
     this.shadowRoot.innerHTML =
       `<div class="third v"></div><div class="third v"></div><div class="third h"></div><div class="third h"></div><div class="outline"></div>` +
-      CROP_EDGES.map((e) => `<omarchy-trim-handle data-internal crop edge="${e}"></omarchy-trim-handle>`).join("");
+      CROP_EDGES.map((e) => `<sigmaos-trim-handle data-internal crop edge="${e}"></sigmaos-trim-handle>`).join("");
     // The handles' own events become the frame's, with the edge.
     for (const type of ["press", "move", "release", "nudge"]) {
       this.shadowRoot.addEventListener(type, (e) => {
@@ -230,7 +230,7 @@ omarchy-trim-handle { position: absolute; }
     const hz = this.shadowRoot.querySelectorAll(".third.h");
     v.forEach((el, i) => Object.assign(el.style, { left: `${Math.round((w * (i + 1)) / 3)}px`, top: "0", width: "1px", height: `${h}px` }));
     hz.forEach((el, i) => Object.assign(el.style, { top: `${Math.round((h * (i + 1)) / 3)}px`, left: "0", height: "1px", width: `${w}px` }));
-    for (const hd of this.shadowRoot.querySelectorAll("omarchy-trim-handle")) {
+    for (const hd of this.shadowRoot.querySelectorAll("sigmaos-trim-handle")) {
       const edge = hd.getAttribute("edge");
       hd.toggleAttribute("cursor", this.cursorEdge === edge);
       const hw = hd.offsetWidth;
@@ -244,15 +244,15 @@ omarchy-trim-handle { position: absolute; }
 // ---------------------------------------------------------------------------------------------
 // DragHandle: a 2×3 grid of dots to drag a row by; Up/Down ask to move it.
 
-export class DragHandle extends OmarchyElement {
+export class DragHandle extends SigmaOSElement {
   static focusable = true;
   static props = { cursor: ["bool"] };
   static css = `
 :host { display: inline-block; position: relative; flex: none; width: ${space(16)}; height: ${space(22)}; outline: none; cursor: grab; touch-action: none; }
 :host(.dragging) { cursor: grabbing; }
 .grid { position: absolute; display: grid; grid-template-columns: repeat(2, auto); }
-.dot { background: var(--omarchy-text-dim); }
-:host(.hot) .dot { background: var(--omarchy-foreground); }
+.dot { background: var(--sigmaos-text-dim); }
+:host(.hot) .dot { background: var(--sigmaos-foreground); }
 `;
   setup() {
     this.shadowRoot.innerHTML = `<div class="grid">${'<div class="dot"></div>'.repeat(6)}</div>`;
@@ -312,13 +312,13 @@ export class DragHandle extends OmarchyElement {
 // DropIndicator: where a dragged row lands; an accent line across the list, taking no layout space
 // when positioned by its list.
 
-export class DropIndicator extends OmarchyElement {
+export class DropIndicator extends SigmaOSElement {
   static css = `
 :host {
   --t: max(1px, ${space(2)});
   display: block; width: ${space(200)}; height: var(--t);
-  border-radius: min(var(--omarchy-radius-small), calc(var(--t) / 2));
-  background: var(--omarchy-accent); pointer-events: none;
+  border-radius: min(var(--sigmaos-radius-small), calc(var(--t) / 2));
+  background: var(--sigmaos-accent); pointer-events: none;
 }`;
   setup() {
     this.setAttribute("role", "presentation");
@@ -337,26 +337,26 @@ const clock = (seconds) => {
   return h > 0 ? `${h}:${pad(m)}:${pad(sec)}` : `${m}:${pad(sec)}`;
 };
 
-export class Scrubber extends OmarchyElement {
+export class Scrubber extends SigmaOSElement {
   static focusable = true;
   static props = { position: ["number", 0], duration: ["number", 0], cursor: ["bool"], surfaceColor: ["string", null] };
   static css = `
 :host {
-  --knob: max(14px, round(calc(var(--omarchy-space-control-height) * 0.38), 1px));
-  --track: max(4px, round(calc(var(--omarchy-space-control-height) * 0.11), 1px));
-  display: inline-flex; align-items: center; gap: var(--omarchy-space-control-gap); vertical-align: middle;
-  width: ${space(360)}; height: max(${space(22)}, calc(var(--knob) + var(--omarchy-space-md)));
+  --knob: max(14px, round(calc(var(--sigmaos-space-control-height) * 0.38), 1px));
+  --track: max(4px, round(calc(var(--sigmaos-space-control-height) * 0.11), 1px));
+  display: inline-flex; align-items: center; gap: var(--sigmaos-space-control-gap); vertical-align: middle;
+  width: ${space(360)}; height: max(${space(22)}, calc(var(--knob) + var(--sigmaos-space-md)));
   outline: none; user-select: none; -webkit-user-select: none;
 }
-.time { font-size: var(--omarchy-font-body-small); line-height: var(--omarchy-line-body-small, normal); color: var(--omarchy-text-dim); white-space: pre; flex: none; }
+.time { font-size: var(--sigmaos-font-body-small); line-height: var(--sigmaos-line-body-small, normal); color: var(--sigmaos-text-dim); white-space: pre; flex: none; }
 .bar { position: relative; flex: 1; align-self: stretch; cursor: pointer; touch-action: none; }
 .track, .fill { position: absolute; top: calc(50% - var(--track) / 2); height: var(--track); border-radius: calc(var(--track) / 2); left: calc(var(--knob) / 2); }
-.track { right: calc(var(--knob) / 2); background: var(--omarchy-track); }
-.fill { background: var(--omarchy-foreground); }
+.track { right: calc(var(--knob) / 2); background: var(--sigmaos-track); }
+.fill { background: var(--sigmaos-foreground); }
 .knob {
   position: absolute; top: calc(50% - var(--knob) / 2); width: var(--knob); height: var(--knob); border-radius: 50%; box-sizing: border-box;
-  background: var(--omarchy-foreground); border: max(1px, ${space(2)}) solid var(--surface, var(--omarchy-popups-background));
-  transition: transform var(--omarchy-motion-fast) cubic-bezier(0.33, 1, 0.68, 1);
+  background: var(--sigmaos-foreground); border: max(1px, ${space(2)}) solid var(--surface, var(--sigmaos-popups-background));
+  transition: transform var(--sigmaos-motion-fast) cubic-bezier(0.33, 1, 0.68, 1);
 }
 :host(.hot) .knob { transform: scale(1.15); }
 `;
@@ -426,7 +426,7 @@ export class Scrubber extends OmarchyElement {
 
 const STEPS = [0.1, 0.2, 0.5, 1, 2, 5, 10, 15, 30, 60, 120, 300, 600, 900, 1800, 3600];
 
-export class Timeline extends OmarchyElement {
+export class Timeline extends SigmaOSElement {
   static focusable = true;
   static props = {
     duration: ["number", 30],
@@ -442,28 +442,28 @@ export class Timeline extends OmarchyElement {
   static css = `
 :host { display: block; position: relative; overflow: hidden; width: ${space(720)}; height: ${space(160)}; outline: none; user-select: none; -webkit-user-select: none; touch-action: none; }
 .scrub { position: absolute; inset: 0; }
-.tick { position: absolute; width: 1px; background: var(--omarchy-text-faint); pointer-events: none; }
-.tlabel { position: absolute; font-size: var(--omarchy-font-caption); line-height: var(--omarchy-line-caption, normal); color: var(--omarchy-text-dim); white-space: pre; pointer-events: none; }
-.lane { position: absolute; left: 0; background: var(--omarchy-control-normal-fill); pointer-events: none; }
-.clip { position: absolute; background: var(--omarchy-control-normal-fill); cursor: pointer; pointer-events: auto; }
+.tick { position: absolute; width: 1px; background: var(--sigmaos-text-faint); pointer-events: none; }
+.tlabel { position: absolute; font-size: var(--sigmaos-font-caption); line-height: var(--sigmaos-line-caption, normal); color: var(--sigmaos-text-dim); white-space: pre; pointer-events: none; }
+.lane { position: absolute; left: 0; background: var(--sigmaos-control-normal-fill); pointer-events: none; }
+.clip { position: absolute; background: var(--sigmaos-control-normal-fill); cursor: pointer; pointer-events: auto; }
 .clip::after {
   content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; border-style: solid;
-  border-color: var(--omarchy-control-normal-border); border-width: var(--omarchy-control-normal-border-width);
+  border-color: var(--sigmaos-control-normal-border); border-width: var(--sigmaos-control-normal-border-width);
 }
-.clip:not(.sel):hover { background: var(--omarchy-control-hover-fill); }
-.clip:not(.sel):hover::after { border-color: var(--omarchy-control-hover-border); border-width: var(--omarchy-control-hover-border-width); }
-.clip.sel { background: var(--omarchy-control-selected-fill); }
-.clip.sel::after { border-color: var(--omarchy-accent); border-width: var(--sel-border); }
+.clip:not(.sel):hover { background: var(--sigmaos-control-hover-fill); }
+.clip:not(.sel):hover::after { border-color: var(--sigmaos-control-hover-border); border-width: var(--sigmaos-control-hover-border-width); }
+.clip.sel { background: var(--sigmaos-control-selected-fill); }
+.clip.sel::after { border-color: var(--sigmaos-accent); border-width: var(--sel-border); }
 .clabel {
-  position: absolute; top: 0; bottom: 0; left: var(--omarchy-space-control-padding-x); right: var(--omarchy-space-control-padding-x);
+  position: absolute; top: 0; bottom: 0; left: var(--sigmaos-space-control-padding-x); right: var(--sigmaos-space-control-padding-x);
   display: flex; align-items: center; min-width: 0; pointer-events: none;
-  font-size: var(--omarchy-font-body-small); line-height: var(--omarchy-line-body-small, normal); color: var(--omarchy-foreground);
+  font-size: var(--sigmaos-font-body-small); line-height: var(--sigmaos-line-body-small, normal); color: var(--sigmaos-foreground);
 }
 .clabel > span { white-space: pre; overflow: hidden; text-overflow: ellipsis; }
 .clip.sel .clabel { font-weight: bold; }
-.clip omarchy-trim-handle { position: absolute; top: 0; }
-.playhead { position: absolute; pointer-events: none; --ph: var(--omarchy-accent); }
-:host(.hot) .playhead { --ph: ${hotMix("var(--omarchy-accent)")}; }
+.clip sigmaos-trim-handle { position: absolute; top: 0; }
+.playhead { position: absolute; pointer-events: none; --ph: var(--sigmaos-accent); }
+:host(.hot) .playhead { --ph: ${hotMix("var(--sigmaos-accent)")}; }
 .phead, .pline { position: absolute; background: var(--ph); }
 .phit { position: absolute; pointer-events: auto; cursor: ew-resize; }
 `;
@@ -656,7 +656,7 @@ export class Timeline extends OmarchyElement {
               .map((c, ci) => {
                 const sel = ti === this.selectedTrack && ci === this.selectedClip;
                 const handles = sel
-                  ? ["left", "right"].map((e) => `<omarchy-trim-handle data-internal edge="${e}" data-edge="${e}" data-track="${ti}" data-clip="${ci}"></omarchy-trim-handle>`).join("")
+                  ? ["left", "right"].map((e) => `<sigmaos-trim-handle data-internal edge="${e}" data-edge="${e}" data-track="${ti}" data-clip="${ci}"></sigmaos-trim-handle>`).join("")
                   : "";
                 return `<div class="clip${sel ? " sel" : ""}" data-track="${ti}" data-clip="${ci}"><div class="clabel"><span>${esc(c.label || "")}</span></div>${handles}</div>`;
               })
@@ -676,7 +676,7 @@ export class Timeline extends OmarchyElement {
       const w = this.xAt(c.end) - x;
       const ch = laneH - inset * 2;
       Object.assign(el.style, { left: `${x}px`, top: `${rulerH + ti * (laneH + laneGap) + inset}px`, width: `${w}px`, height: `${ch}px`, borderRadius: `${small}px` });
-      for (const h of el.querySelectorAll("omarchy-trim-handle")) {
+      for (const h of el.querySelectorAll("sigmaos-trim-handle")) {
         h.style.height = `${ch}px`;
         h.style.left = h.dataset.edge === "left" ? "0px" : `${w - sp(8)}px`;
       }
@@ -723,14 +723,14 @@ const NAMED_ROLES = { red: "urgent", green: "success", yellow: "warning", foregr
 function namedColor(name) {
   const t = tok();
   if (!t) return null;
-  const named = omarchyApi().colors;
+  const named = sigmaosApi().colors;
   const v = named && named[name] ? named[name] : NAMED_ROLES[name] ? t.palette[NAMED_ROLES[name]] : null;
   return v ? String(v).slice(0, 7).toLowerCase() : null;
 }
 
 const DEFAULT_PALETTE = ["red", "orange", "yellow", "green", "cyan", "blue", "magenta", "foreground"];
 
-export class ColorPicker extends OmarchyElement {
+export class ColorPicker extends SigmaOSElement {
   static props = {
     hue: ["number", 0],
     saturation: ["number", 0],
@@ -744,38 +744,38 @@ export class ColorPicker extends OmarchyElement {
   };
   static css = `
 :host {
-  --knob: max(14px, round(calc(var(--omarchy-space-control-height) * 0.38), 1px));
+  --knob: max(14px, round(calc(var(--sigmaos-space-control-height) * 0.38), 1px));
   --ring: max(1px, ${space(2)});
-  display: flex; flex-direction: column; gap: var(--omarchy-space-lg);
+  display: flex; flex-direction: column; gap: var(--sigmaos-space-lg);
   width: ${space(300)}; height: ${space(260)}; box-sizing: border-box; user-select: none; -webkit-user-select: none;
 }
-.top { flex: 1; min-height: 0; display: flex; gap: var(--omarchy-space-md); }
+.top { flex: 1; min-height: 0; display: flex; gap: var(--sigmaos-space-md); }
 .square, .strip { position: relative; outline: none; touch-action: none; }
 .square { flex: 1; min-width: 0; cursor: crosshair; }
 .strip { flex: none; width: ${space(14)}; cursor: pointer; }
 :host([show-alpha="false"]) .strip.alpha { display: none; }
-.layer { position: absolute; inset: 0; border-radius: var(--omarchy-radius-small); }
+.layer { position: absolute; inset: 0; border-radius: var(--sigmaos-radius-small); }
 .white { background: linear-gradient(to right, #ffffffff, #ffffff00); }
 .black { background: linear-gradient(to bottom, #00000000, #000000ff); }
 .huebar { background: linear-gradient(to bottom, #ff0000 0%, #ffff00 16.6667%, #00ff00 33.3333%, #00ffff 50%, #0000ff 66.6667%, #ff00ff 83.3333%, #ff0000 100%); }
-.track { background: var(--omarchy-track); }
+.track { background: var(--sigmaos-track); }
 .knob {
   position: absolute; width: var(--knob); height: var(--knob); border-radius: 50%; box-sizing: border-box;
-  border: var(--ring) solid var(--surface, var(--omarchy-popups-background)); background: var(--omarchy-foreground);
-  transition: transform var(--omarchy-motion-fast) cubic-bezier(0.33, 1, 0.68, 1); pointer-events: none;
+  border: var(--ring) solid var(--surface, var(--sigmaos-popups-background)); background: var(--sigmaos-foreground);
+  transition: transform var(--sigmaos-motion-fast) cubic-bezier(0.33, 1, 0.68, 1); pointer-events: none;
 }
 .knob.hot { transform: scale(1.15); }
-.field { display: flex; gap: var(--omarchy-space-md); align-items: center; }
-.preview { flex: none; box-sizing: border-box; border: 1px solid var(--omarchy-control-normal-border); border-radius: var(--omarchy-radius-small); }
-.field omarchy-text-field { flex: 1; min-width: 0; width: auto; }
-.palette { display: flex; gap: var(--omarchy-space-md); }
+.field { display: flex; gap: var(--sigmaos-space-md); align-items: center; }
+.preview { flex: none; box-sizing: border-box; border: 1px solid var(--sigmaos-control-normal-border); border-radius: var(--sigmaos-radius-small); }
+.field sigmaos-text-field { flex: 1; min-width: 0; width: auto; }
+.palette { display: flex; gap: var(--sigmaos-space-md); }
 .palette:empty { display: none; }
 .swatch {
-  flex: none; width: ${space(20)}; height: ${space(20)}; box-sizing: border-box; border-radius: var(--omarchy-radius-small);
-  border: 1px solid var(--omarchy-control-normal-border); cursor: pointer; outline: none;
+  flex: none; width: ${space(20)}; height: ${space(20)}; box-sizing: border-box; border-radius: var(--sigmaos-radius-small);
+  border: 1px solid var(--sigmaos-control-normal-border); cursor: pointer; outline: none;
 }
-.swatch:hover, .swatch:focus { border-color: var(--omarchy-control-hover-border); }
-.swatch.chosen { border: var(--ring) solid var(--omarchy-foreground); }
+.swatch:hover, .swatch:focus { border-color: var(--sigmaos-control-hover-border); }
+.swatch.chosen { border: var(--ring) solid var(--sigmaos-foreground); }
 `;
   get showAlpha() {
     return this.getAttribute("show-alpha") !== "false";
@@ -841,7 +841,7 @@ export class ColorPicker extends OmarchyElement {
   <div class="strip huestrip" tabindex="0" role="slider" aria-label="Hue" aria-orientation="vertical"><div class="layer huebar"></div><div class="knob"></div></div>
   <div class="strip alpha" tabindex="0" role="slider" aria-label="Alpha" aria-orientation="vertical"><div class="layer track"></div><div class="layer fade"></div><div class="knob"></div></div>
 </div>
-<div class="field"><div class="preview"></div><omarchy-text-field spellcheck="false" aria-label="Hex"></omarchy-text-field></div>
+<div class="field"><div class="preview"></div><sigmaos-text-field spellcheck="false" aria-label="Hex"></sigmaos-text-field></div>
 <div class="palette" role="listbox" aria-label="Palette"></div>`;
     if (this.hasAttribute("color")) this.setColor(this.getAttribute("color"));
     const square = this.$(".square");
@@ -902,7 +902,7 @@ export class ColorPicker extends OmarchyElement {
     strip(this.$(".alpha"), (f) => ((this.alpha = 1 - f), this.changed()), () => 1 - this.alpha);
     square.addEventListener("focus", () => this.update());
     square.addEventListener("blur", () => this.update());
-    const field = this.$("omarchy-text-field");
+    const field = this.$("sigmaos-text-field");
     field.addEventListener("input", (e) => {
       e.stopPropagation();
       this._typing = true;
@@ -955,7 +955,7 @@ export class ColorPicker extends OmarchyElement {
     };
     place(this.$(".huestrip"), this.hue);
     place(this.$(".alpha"), 1 - this.alpha);
-    const field = this.$("omarchy-text-field");
+    const field = this.$("sigmaos-text-field");
     const hex = this.hex;
     if (!this._typing && field.value !== hex) field.value = hex;
     const fh = field.offsetHeight;
@@ -976,11 +976,11 @@ export class ColorPicker extends OmarchyElement {
 }
 
 export const elements = {
-  "omarchy-trim-handle": TrimHandle,
-  "omarchy-crop-frame": CropFrame,
-  "omarchy-drag-handle": DragHandle,
-  "omarchy-drop-indicator": DropIndicator,
-  "omarchy-scrubber": Scrubber,
-  "omarchy-timeline": Timeline,
-  "omarchy-color-picker": ColorPicker,
+  "sigmaos-trim-handle": TrimHandle,
+  "sigmaos-crop-frame": CropFrame,
+  "sigmaos-drag-handle": DragHandle,
+  "sigmaos-drop-indicator": DropIndicator,
+  "sigmaos-scrubber": Scrubber,
+  "sigmaos-timeline": Timeline,
+  "sigmaos-color-picker": ColorPicker,
 };

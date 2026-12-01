@@ -1,12 +1,12 @@
-// The renderer API, `omarchy`: the state the core delivered, a revision, the changed hook, strings
+// The renderer API, `sigmaos`: the state the core delivered, a revision, the changed hook, strings
 // and icon lookup (spec/following.md).
 //
-// createOmarchy is self-contained on purpose (no imports, nothing from module scope): the Electron
+// createSigmaOS is self-contained on purpose (no imports, nothing from module scope): the Electron
 // preload (electron/preload.cjs) carries a verbatim copy, because a sandboxed preload can't import
 // it and contextBridge.executeInMainWorld serializes the function it runs. The unit test checks that
 // the two copies are the same.
 
-export function createOmarchy() {
+export function createSigmaOS() {
   let state = null;
   let revision = 0;
   let iconSource = null;
@@ -24,7 +24,7 @@ export function createOmarchy() {
   const api = {
     /** The whole state: { theme, iconTheme, language, tokens, colors, strings }, or null before the first. */
     get state() { return state; },
-    /** The canonical tokens (spec/tokens.md): `omarchy.tokens.palette.background` is "#1a1b26ff". */
+    /** The canonical tokens (spec/tokens.md): `sigmaos.tokens.palette.background` is "#1a1b26ff". */
     get tokens() { return state ? state.tokens : null; },
     /** 0 for the tokens the page started with, plus one per change since. A cheap cache key. */
     get revision() { return revision; },

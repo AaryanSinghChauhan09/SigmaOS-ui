@@ -1,6 +1,6 @@
 import QtQuick
 import QtTest
-import Omarchy.Ui as O
+import SigmaOS.Ui as O
 
 // Menu, Tabs and IconRail, as the Rune gallery's menu_rows_run, menu_walks_with_vim_keys_and_arrows,
 // tabs_and_rail_choose and choosers_follow_keys_as_in_qt tests drive Rune's.

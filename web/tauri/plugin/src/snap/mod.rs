@@ -5,8 +5,8 @@
 //! ```ignore
 //! fn main() {
 //!     // First thing: with --snap in the arguments, this starts the private display.
-//!     let snap = tauri_plugin_omarchy::snap::from_args();
-//!     let mut app = tauri::Builder::default().plugin(tauri_plugin_omarchy::init());
+//!     let snap = tauri_plugin_sigmaos::snap::from_args();
+//!     let mut app = tauri::Builder::default().plugin(tauri_plugin_sigmaos::init());
 //!     if let Some(snap) = snap {
 //!         app = app.plugin(snap.plugin());
 //!     }
@@ -15,7 +15,7 @@
 //! ```
 //!
 //! `app --snap out.png [--size WxH] [--scale N]` then waits for the first window's page (loaded,
-//! fonts in, and `window.omarchySnapReady` settled when the page defines it), sets the window to
+//! fonts in, and `window.sigmaosSnapReady` settled when the page defines it), sets the window to
 //! `WxH` points (default: its size in tauri.conf.json), and writes the page at device scale `N` (default 2).
 //!
 //! How: a GTK 3 broadway display of its own ([`display`]), WebKit's software path, and
@@ -107,7 +107,7 @@ impl Snap {
     pub fn plugin<R: Runtime>(mut self) -> TauriPlugin<R> {
         let display = std::sync::Mutex::new(self.display.take());
         let mut taken = false;
-        tauri::plugin::Builder::<R>::new("omarchy-snap")
+        tauri::plugin::Builder::<R>::new("sigmaos-snap")
             .setup(|_app, _api| {
                 headless_gtk();
                 Ok(())
@@ -153,7 +153,7 @@ impl Snap {
                 return Err(text);
             }
         }
-        eval(webview, "window.omarchySnapReady")?;
+        eval(webview, "window.sigmaosSnapReady")?;
         let (w, h) = match self.size {
             Some(s) => s,
             None => {
@@ -187,7 +187,7 @@ pub fn headless_gtk() {
     use gtk::prelude::GtkSettingsExt;
     if let Some(s) = gtk::Settings::default() {
         s.set_gtk_xft_dpi(96 * 1024);
-        // Text as Omarchy sets it up (slight hinting, grayscale antialiasing), not GTK's
+        // Text as SigmaOS sets it up (slight hinting, grayscale antialiasing), not GTK's
         // fallback of full hinting, which rounds every glyph advance to a whole device pixel.
         s.set_gtk_xft_hinting(1);
         s.set_gtk_xft_hintstyle(Some("hintslight"));
@@ -210,7 +210,7 @@ pub fn eval<R: Runtime>(webview: &Webview<R>, expr: &str) -> Result<String, Stri
            try {{ const v = await ({expr}); return JSON.stringify({{ ok: v === undefined ? null : v }}); }} \
            catch (e) {{ return JSON.stringify({{ err: String(e && e.stack ? e.stack : e) }}); }} \
          }})(); \
-         const keep = (window.__omarchySnapPending ||= new Set()); keep.add(p); p.finally(() => keep.delete(p)); \
+         const keep = (window.__sigmaosSnapPending ||= new Set()); keep.add(p); p.finally(() => keep.delete(p)); \
          return p;"
     );
     webview

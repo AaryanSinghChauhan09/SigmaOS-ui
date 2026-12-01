@@ -6,10 +6,10 @@
 #include <QVariantAnimation>
 #include <cmath>
 
-#include "Omarchy/Forms.h"
-#include "Omarchy/Paint.h"
+#include "SigmaOS/Forms.h"
+#include "SigmaOS/Paint.h"
 
-namespace Omarchy {
+namespace SigmaOS {
 
 static bool isActivateKey(const QKeyEvent *e) {
   return e->key() == Qt::Key_Return || e->key() == Qt::Key_Enter || e->key() == Qt::Key_Space;
@@ -432,4 +432,4 @@ void Dialog::mouseReleaseEvent(QMouseEvent *e) {
   else if (scrim && rect().contains(pt.toPoint()) && !cardRect().contains(pt)) emit rejected();
 }
 
-}  // namespace Omarchy
+}  // namespace SigmaOS

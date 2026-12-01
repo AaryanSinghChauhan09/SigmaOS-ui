@@ -9,7 +9,7 @@ const groups = [
 export default {
   title: "Menus",
   html: `
-<div class="row top" style="gap: var(--omarchy-space-huge)">
+<div class="row top" style="gap: var(--sigmaos-space-huge)">
   <sigmaos-menu held>
     <sigmaos-menu-section text="File"></sigmaos-menu-section>
     <sigmaos-menu-item text="New" icon="\u{F15B}" shortcut="Ctrl+N"></sigmaos-menu-item>
@@ -23,7 +23,7 @@ export default {
     <sigmaos-menu-separator></sigmaos-menu-separator>
     <sigmaos-menu-item text="Export" icon="\u{F064}" has-submenu></sigmaos-menu-item>
   </sigmaos-menu>
-  <omarchy-context-menu held>
+  <sigmaos-context-menu held>
     <sigmaos-menu-item text="Cut" shortcut="Ctrl+X"></sigmaos-menu-item>
     <sigmaos-menu-item text="Copy" shortcut="Ctrl+C"></sigmaos-menu-item>
     <sigmaos-menu-item text="Paste" shortcut="Ctrl+V"></sigmaos-menu-item>
@@ -32,12 +32,12 @@ export default {
     <sigmaos-menu-item text="By date" checkable exclusive></sigmaos-menu-item>
     <sigmaos-menu-separator></sigmaos-menu-separator>
     <sigmaos-menu-item text="Delete" shortcut="Del" destructive></sigmaos-menu-item>
-  </omarchy-context-menu>
-  <omarchy-tooltip held text="Save" shortcut="Ctrl+S"></omarchy-tooltip>
+  </sigmaos-context-menu>
+  <sigmaos-tooltip held text="Save" shortcut="Ctrl+S"></sigmaos-tooltip>
 </div>
-<div class="row" style="gap: var(--omarchy-space-lg)">
-  ${keys.map((k) => `<omarchy-keycap key="${k}"></omarchy-keycap>`).join("\n  ")}
-  <omarchy-key-combo keys="Ctrl+Shift+P"></omarchy-key-combo>
+<div class="row" style="gap: var(--sigmaos-space-lg)">
+  ${keys.map((k) => `<sigmaos-keycap key="${k}"></sigmaos-keycap>`).join("\n  ")}
+  <sigmaos-key-combo keys="Ctrl+Shift+P"></sigmaos-key-combo>
 </div>
-<omarchy-shortcut-sheet groups='${JSON.stringify(groups)}'></omarchy-shortcut-sheet>`,
+<sigmaos-shortcut-sheet groups='${JSON.stringify(groups)}'></sigmaos-shortcut-sheet>`,
 };

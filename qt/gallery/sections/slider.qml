@@ -1,8 +1,8 @@
 import QtQuick
 import QtQuick.Layouts
-import Omarchy.Theme
-import Omarchy.Theme as Commons
-import Omarchy.Ui
+import SigmaOS.Theme
+import SigmaOS.Theme as Commons
+import SigmaOS.Ui
 import ".."
 
 Section {

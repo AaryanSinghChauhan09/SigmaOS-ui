@@ -1,9 +1,9 @@
-import type { OmarchyState, OmarchyTokens } from "../src/tokens.js";
+import type { SigmaOSState, SigmaOSTokens } from "../src/tokens.js";
 
-export interface FollowOmarchyOptions {
-  /** The omarchy-theme CLI (default: $OMARCHY_THEME_BIN, then PATH, then this checkout's build). */
+export interface FollowSigmaOSOptions {
+  /** The sigmaos-theme CLI (default: $SIGMAOS_THEME_BIN, then PATH, then this checkout's build). */
   bin?: string;
-  /** Its environment (default process.env, so OMARCHY_UI_* overrides apply). */
+  /** Its environment (default process.env, so SIGMAOS_UI_* overrides apply). */
   env?: NodeJS.ProcessEnv;
   /** How icon lookups answer the renderer: data: URLs (default), file: URLs or plain paths. */
   icons?: "data" | "file" | "path";
@@ -13,17 +13,17 @@ export interface FollowOmarchyOptions {
   nativeTheme?: boolean;
 }
 
-export interface OmarchyFollower {
-  readonly state: OmarchyState;
-  readonly tokens: OmarchyTokens;
+export interface SigmaOSFollower {
+  readonly state: SigmaOSState;
+  readonly tokens: SigmaOSTokens;
   /** 0, plus one per change. */
   readonly revision: number;
   /** The main process's changed hook: once per change. Returns an unsubscribe. */
-  onChange(cb: (tokens: OmarchyTokens, state: OmarchyState) => void): () => void;
+  onChange(cb: (tokens: SigmaOSTokens, state: SigmaOSState) => void): () => void;
   stop(): void;
 }
 
-/** Follow the Omarchy theme for every window (one call, in main). Idempotent. */
-export function followOmarchy(options?: FollowOmarchyOptions): OmarchyFollower;
+/** Follow the SigmaOS theme for every window (one call, in main). Idempotent. */
+export function followSigmaOS(options?: FollowSigmaOSOptions): SigmaOSFollower;
 /** The preload's path, for `webPreferences.preload`. */
-export const omarchyPreload: string;
+export const sigmaosPreload: string;

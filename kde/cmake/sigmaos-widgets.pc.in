@@ -1,0 +1,11 @@
+prefix=${pcfiledir}/../..
+libdir=${prefix}/@CMAKE_INSTALL_LIBDIR@
+includedir=${prefix}/@CMAKE_INSTALL_INCLUDEDIR@/SigmaOSWidgets
+
+Name: sigmaos-widgets
+Description: SigmaOS UI for Qt Widgets and KDE apps: the live SigmaOS theme as a QStyle and palette, and the component kit as widgets
+Version: @PROJECT_VERSION@
+Requires: Qt6Widgets
+Requires.private: sigmaos-theme
+Libs: -L${libdir} -lSigmaOSWidgets
+Cflags: -I${includedir}

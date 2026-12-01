@@ -1,6 +1,6 @@
-// With a bundler (Vite, esbuild, webpack): import { omarchy } from "@omarchy/ui". This example
+// With a bundler (Vite, esbuild, webpack): import { sigmaos } from "@sigmaos/ui". This example
 // has no Node step, so build.rs copies the package's src/ next to the page.
-import { omarchy } from "./omarchy-ui/index.js";
+import { sigmaos } from "./sigmaos-ui/index.js";
 
 const wifi = document.getElementById("wifi");
 const row = document.getElementById("basecamp");
@@ -13,11 +13,11 @@ wifi.addEventListener("change", () => {
 });
 
 // The changed hook: anything the kit can't reach (a canvas, a cache) re-reads the tokens here.
-omarchy.onChange((tokens) => console.log(`theme changed (revision ${omarchy.revision}): ${tokens.palette.background}`));
+sigmaos.onChange((tokens) => console.log(`theme changed (revision ${sigmaos.revision}): ${tokens.palette.background}`));
 
 // For --snap: settles once the panel has laid out with its font.
-window.omarchySnapReady = (async () => {
-  await customElements.whenDefined("omarchy-pane");
+window.sigmaosSnapReady = (async () => {
+  await customElements.whenDefined("sigmaos-pane");
   await document.fonts.ready;
   await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
   return true;

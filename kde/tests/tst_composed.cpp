@@ -7,11 +7,11 @@
 #include <QSignalSpy>
 #include <QTest>
 
-#include <Omarchy/Widgets.h>
+#include <SigmaOS/Widgets.h>
 
 #include "harness.h"
 
-using namespace Omarchy;
+using namespace SigmaOS;
 
 namespace {
 
@@ -223,5 +223,5 @@ private Q_SLOTS:
   }
 };
 
-OMARCHY_TEST(Composed)
+SIGMAOS_TEST(Composed)
 #include "tst_composed.moc"

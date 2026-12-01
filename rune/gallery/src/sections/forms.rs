@@ -1,7 +1,7 @@
 //! The `forms` section (spec/components/forms.md).
 
-use omarchy_rune::Theme;
-use omarchy_rune::ui::{
+use sigmaos_rune::Theme;
+use sigmaos_rune::ui::{
     Checkbox, Dropdown, NumberField, PasswordField, RadioGroup, SettingRow, TextArea, ToggleSwitch,
 };
 use rune::{El, TextEdit, col, row};
@@ -35,7 +35,7 @@ pub fn init() -> Forms {
         wrong: TextEdit::new("letmein"),
         revealed: false,
         notes: TextEdit::new(
-            "Back up your dotfiles\nbefore switching themes,\nthen run omarchy update.",
+            "Back up your dotfiles\nbefore switching themes,\nthen run sigmaos update.",
         ),
     }
 }

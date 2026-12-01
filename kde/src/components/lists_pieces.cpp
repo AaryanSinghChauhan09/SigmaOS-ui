@@ -1,5 +1,5 @@
 // The pieces rows and grids are made of: KeyValue, Hero, Badge, StatusDot, Avatar and TileGrid
-// (qt/qml/Omarchy/Ui/<Name>.qml).
+// (qt/qml/SigmaOS/Ui/<Name>.qml).
 
 #include <QFileInfo>
 #include <QImageReader>
@@ -9,10 +9,10 @@
 #include <QUrl>
 #include <cmath>
 
-#include "Omarchy/Lists.h"
-#include "Omarchy/Paint.h"
+#include "SigmaOS/Lists.h"
+#include "SigmaOS/Paint.h"
 
-namespace Omarchy {
+namespace SigmaOS {
 
 static int ceilPx(qreal v) { return int(std::ceil(v - 1e-6)); }
 static QSize ceilSize(const QSizeF &s) { return QSize(ceilPx(s.width()), ceilPx(s.height())); }
@@ -680,4 +680,4 @@ void TileGrid::mouseReleaseEvent(QMouseEvent *e) {
   m_pressed = -1;
 }
 
-}  // namespace Omarchy
+}  // namespace SigmaOS

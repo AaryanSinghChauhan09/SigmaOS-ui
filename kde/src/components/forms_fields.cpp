@@ -13,12 +13,12 @@
 #include <QVariantAnimation>
 #include <cmath>
 
-#include "Omarchy/Forms.h"
-#include "Omarchy/Inputs.h"
-#include "Omarchy/Paint.h"
-#include "Omarchy/Style.h"
+#include "SigmaOS/Forms.h"
+#include "SigmaOS/Inputs.h"
+#include "SigmaOS/Paint.h"
+#include "SigmaOS/Style.h"
 
-namespace Omarchy {
+namespace SigmaOS {
 
 static int ceilPx(qreal v) { return int(std::ceil(v - 1e-6)); }
 
@@ -29,7 +29,7 @@ static State inputState(bool focus, bool hot) { return focus ? State::Focus : ho
 
 // --------------------------------------------------------------------------------- PasswordField
 
-// Omarchy's style with Qt Quick's password character (•) and no mask delay, for the field.
+// SigmaOS's style with Qt Quick's password character (•) and no mask delay, for the field.
 class PasswordStyle : public Style {
 public:
   int styleHint(StyleHint h, const QStyleOption *opt, const QWidget *w, QStyleHintReturn *ret) const override {
@@ -418,4 +418,4 @@ bool TextArea::eventFilter(QObject *o, QEvent *e) {
   return QWidget::eventFilter(o, e);
 }
 
-}  // namespace Omarchy
+}  // namespace SigmaOS

@@ -1,6 +1,6 @@
 import QtQuick
 import QtTest
-import Omarchy.Ui as O
+import SigmaOS.Ui as O
 
 // Table and Tree, as the Rune gallery's data_selects_and_folds and data_keys_as_in_qt tests drive
 // Rune's: a press selects a row or folds a branch, a header press asks to sort, and the keys move
@@ -38,7 +38,7 @@ TestCase {
       height: implicitHeight
       expanded: ["root", "qt", "spec"]
       nodes: [
-        { id: "root", label: "omarchy-ui", children: [
+        { id: "root", label: "sigmaos-ui", children: [
           { id: "qt", label: "qt", children: [{ id: "qt/button", label: "Button.qml" }, { id: "qt/table", label: "Table.qml" }] },
           { id: "rune", label: "rune", children: [{ id: "rune/lib", label: "lib.rs" }] },
           { id: "spec", label: "spec", children: [{ id: "spec/tokens", label: "tokens.md" }] }

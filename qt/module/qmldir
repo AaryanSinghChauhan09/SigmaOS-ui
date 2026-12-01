@@ -1,3 +1,3 @@
-module Omarchy.Theme.Native
-plugin omarchyuiplugin
-classname OmarchyUiPlugin
+module SigmaOS.Theme.Native
+plugin sigmaosuiplugin
+classname SigmaOSUiPlugin

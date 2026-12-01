@@ -1,12 +1,12 @@
 //! The `composed` section (spec/components/composed.md): real UIs built only from kit components
 //! and tokens, the test that the kit is complete. No element of its own but layout.
 
-use omarchy_gpui::gpui::{prelude::*, *};
-use omarchy_gpui::ui::{
+use sigmaos_gpui::gpui::{prelude::*, *};
+use sigmaos_gpui::ui::{
     Button, Card, ColorWell, Dropdown, Hero, IconButton, KeyValue, ListRow, NumberField, Pane, PasswordField, SEARCH_SECTION, ScrollArea,
     SearchItem, SearchList, SearchState, SettingRow, Side, Slider, Tabs, TextInput, ToggleSwitch, Tone, section_header, separator,
 };
-use omarchy_gpui::{Paint, color};
+use sigmaos_gpui::{Paint, color};
 
 use crate::Gallery;
 

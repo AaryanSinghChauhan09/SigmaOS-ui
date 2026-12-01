@@ -1,4 +1,4 @@
-// ListRow: qt/qml/Omarchy/Ui/ListRow.qml on CursorSurface. Fractional geometry as Qt Quick's
+// ListRow: qt/qml/SigmaOS/Ui/ListRow.qml on CursorSurface. Fractional geometry as Qt Quick's
 // Column and Row positioners give it; the leading, trailing and expansion widgets are children.
 
 #include <QEvent>
@@ -9,10 +9,10 @@
 #include <QVariant>
 #include <cmath>
 
-#include "Omarchy/Lists.h"
-#include "Omarchy/Paint.h"
+#include "SigmaOS/Lists.h"
+#include "SigmaOS/Paint.h"
 
-namespace Omarchy {
+namespace SigmaOS {
 
 // A child's exact implicit size: the kit's `implicitSize` property when it has one (Badge,
 // Avatar, ...), else its size hint.
@@ -374,4 +374,4 @@ void ListRow::changeEvent(QEvent *e) {
   Control::changeEvent(e);
 }
 
-}  // namespace Omarchy
+}  // namespace SigmaOS

@@ -1,8 +1,8 @@
 //! The `inputs` section (spec/gallery.md).
 
-use omarchy_gpui::Paint;
-use omarchy_gpui::gpui::{prelude::*, *};
-use omarchy_gpui::ui::{Dropdown, NumberField, TextField};
+use sigmaos_gpui::Paint;
+use sigmaos_gpui::gpui::{prelude::*, *};
+use sigmaos_gpui::ui::{Dropdown, NumberField, TextField};
 
 use crate::Gallery;
 

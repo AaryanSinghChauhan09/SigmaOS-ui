@@ -3,7 +3,7 @@ import QtQuick.Controls as Controls
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
 
-// Plain Kirigami: no Omarchy imports. Its colors (Kirigami.Theme) and controls follow the theme
+// Plain Kirigami: no SigmaOS imports. Its colors (Kirigami.Theme) and controls follow the theme
 // because main.cpp made the one call.
 Kirigami.ApplicationWindow {
   id: root

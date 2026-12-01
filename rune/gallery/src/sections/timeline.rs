@@ -1,7 +1,7 @@
 //! The `timeline` section (spec/gallery.md).
 
-use omarchy_rune::Theme;
-use omarchy_rune::ui::{Clip, CropFrame, DragHandle, DropIndicator, Edge, Scrubber, Timeline};
+use sigmaos_rune::Theme;
+use sigmaos_rune::ui::{Clip, CropFrame, DragHandle, DropIndicator, Edge, Scrubber, Timeline};
 use rune::{El, col, el, row, text};
 
 use crate::State;
@@ -82,7 +82,7 @@ pub fn build(s: &State, t: &Theme, _layer: &mut Vec<El>) -> Vec<El> {
             .child(DragHandle::new().cursor(cursor).build(t))
             .child(text(label).font(body).color(t.fg()).single_line());
         if cursor {
-            r = r.fill(omarchy_rune::color(t.tokens().controls.hover.fill));
+            r = r.fill(sigmaos_rune::color(t.tokens().controls.hover.fill));
         }
         rows = rows.child(r);
     }
@@ -95,7 +95,7 @@ pub fn build(s: &State, t: &Theme, _layer: &mut Vec<El>) -> Vec<El> {
     let crop = el()
         .w(240.0)
         .h(140.0)
-        .fill(omarchy_rune::color(t.tokens().controls.normal.fill))
+        .fill(sigmaos_rune::color(t.tokens().controls.normal.fill))
         .child(CropFrame::new(240.0, 140.0).build(t));
 
     vec![

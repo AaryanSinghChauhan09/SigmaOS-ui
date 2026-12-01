@@ -1,13 +1,13 @@
-// CursorModel: the keyboard cursor of qt/qml/Omarchy/Ui/CursorModel.qml (and its
+// CursorModel: the keyboard cursor of qt/qml/SigmaOS/Ui/CursorModel.qml (and its
 // PointerMoveGate), case for case.
 
 #include <QKeyEvent>
 #include <QWidget>
 #include <cmath>
 
-#include "Omarchy/Lists.h"
+#include "SigmaOS/Lists.h"
 
-namespace Omarchy {
+namespace SigmaOS {
 
 namespace {
 // Emits CursorModel::changed() on scope exit when the section, index or visibility moved.
@@ -288,4 +288,4 @@ void CursorModel::attach(TileGrid *grid, const QString &section) {
   connect(grid, &TileGrid::pointerMoved, this, [this, grid, section](int i, const QPointF &p) { pointerMoved(grid, p, section, i); });
 }
 
-}  // namespace Omarchy
+}  // namespace SigmaOS

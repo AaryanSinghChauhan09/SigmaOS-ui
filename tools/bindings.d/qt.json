@@ -7,15 +7,15 @@
   "available": { "commands": ["qmake6", "make"] },
   "build": "qt/build",
   "gallery": {
-    "sections": "build/qt/omarchy-qt-gallery --list-sections",
-    "snap": "build/qt/omarchy-qt-gallery --snap {out} --section {section} --scale {scale} --width {width}",
-    "window": "build/qt/omarchy-qt-gallery"
+    "sections": "build/qt/sigmaos-qt-gallery --list-sections",
+    "snap": "build/qt/sigmaos-qt-gallery --snap {out} --section {section} --scale {scale} --width {width}",
+    "window": "build/qt/sigmaos-qt-gallery"
   },
-  "tokens": { "dump": "build/qt/omarchy-qt-gallery --dump-tokens" },
-  "icons": { "lookup": "build/qt/omarchy-qt-gallery --icon {name} --icon-size {size}" },
+  "tokens": { "dump": "build/qt/sigmaos-qt-gallery --dump-tokens" },
+  "icons": { "lookup": "build/qt/sigmaos-qt-gallery --icon {name} --icon-size {size}" },
   "tests": [
-    { "name": "Qt Quick tests", "run": "build/qt-tests/omarchy-qt-tests -silent" },
-    { "name": "live switch", "run": "tools/live/run build/qt-tests/omarchy-qt-tests -silent -input qt/tests-live" },
-    { "name": "live switch, reduced motion", "run": "tools/live/run build/qt-tests/omarchy-qt-tests -silent -input qt/tests-live", "env": { "OMARCHY_UI_REDUCE_MOTION": "1" } }
+    { "name": "Qt Quick tests", "run": "build/qt-tests/sigmaos-qt-tests -silent" },
+    { "name": "live switch", "run": "tools/live/run build/qt-tests/sigmaos-qt-tests -silent -input qt/tests-live" },
+    { "name": "live switch, reduced motion", "run": "tools/live/run build/qt-tests/sigmaos-qt-tests -silent -input qt/tests-live", "env": { "SIGMAOS_UI_REDUCE_MOTION": "1" } }
   ]
 }

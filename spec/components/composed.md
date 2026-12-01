@@ -2,7 +2,7 @@
 
 SearchList, the last Tier 1 pattern, and the `composed` gallery section: real UIs built only from kit components and tokens. If an agent can build a shell panel, an overlay and an app inspector from the kit alone, the kit is complete enough; where it can't, the gap is listed at the end. Token names refer to `spec/tokens.md`; `space(n)` is `Style.space(n)` / `Theme::space(n)`.
 
-| Component | Qt (`import Omarchy.Ui`) | Rune (`omarchy_rune::ui`) | Source |
+| Component | Qt (`import SigmaOS.Ui`) | Rune (`sigmaos_rune::ui`) | Source |
 |---|---|---|---|
 | SearchList | `SearchList` | `SearchList`, `SearchItem` | own, on the harvested FilterInput, ListRow, CursorModel, ScrollArea and EmptyState (clipboard, emojis, menu, app grid) |
 
@@ -94,6 +94,6 @@ Fixed in the primitives while building it (both bindings):
 - **ScrollArea's reserved gutter** made a short list `scrollbarThickness + space(4)` narrower than its siblings (the Hero, the Separator), so row fills stopped short of the panel's content edge. The bar now overlays the content's right edge, as the shell's `AsNeeded` bars do: nothing is reserved and nothing reflows when it appears.
 - **App icons by name.** Avatar took an image file only. Added `iconName` / `.icon(name)`: a freedesktop icon name resolved through the theme's icon theme (`icons.theme`, its Inherits chain, hicolor, pixmaps) by the same lookup in both bindings, following theme switches ([`lists.md`](lists.md), Avatar).
 
-- **"No matches for “query”" in the display language.** The shell already has `common.noMatchesFor` (the clipboard's and the menu's empty line), and `bin/harvest-qt` carries every key a Ui/ file asks for, kit-owned ones included, so Qt's SearchList reads it from `Strings.js` in every Omarchy language. Rune had English only: `omarchy_theme::strings` now reads the same harvested catalog, and `Tokens::language` the same `~/.config/omarchy/language`, so the Rune SearchList's no-matches line and placeholder follow `omarchy language` too.
+- **"No matches for “query”" in the display language.** The shell already has `common.noMatchesFor` (the clipboard's and the menu's empty line), and `bin/harvest-qt` carries every key a Ui/ file asks for, kit-owned ones included, so Qt's SearchList reads it from `Strings.js` in every SigmaOS language. Rune had English only: `sigmaos_theme::strings` now reads the same harvested catalog, and `Tokens::language` the same `~/.config/sigmaos/language`, so the Rune SearchList's no-matches line and placeholder follow `sigmaos language` too.
 
 Still missing: nothing the composition needed.

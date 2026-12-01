@@ -1,13 +1,13 @@
-#include "Omarchy/Slider.h"
+#include "SigmaOS/Slider.h"
 
 #include <QKeyEvent>
 #include <QPainter>
 #include <QWheelEvent>
 #include <cmath>
 
-#include "Omarchy/Paint.h"
+#include "SigmaOS/Paint.h"
 
-namespace Omarchy {
+namespace SigmaOS {
 
 Slider::Slider(QWidget *parent) : Control(parent) {
   setFocusPolicy(Qt::StrongFocus);
@@ -180,4 +180,4 @@ void Slider::keyPressEvent(QKeyEvent *e) {
   e->accept();
 }
 
-}  // namespace Omarchy
+}  // namespace SigmaOS

@@ -1,7 +1,7 @@
 import QtQuick
 import QtTest
-import Omarchy.Theme
-import Omarchy.Ui as O
+import SigmaOS.Theme
+import SigmaOS.Ui as O
 
 // SearchList's keys, as its header documents them and the Rune gallery's
 // search_list_filters_moves_and_activates test drives them: typing filters (j, k and Space are

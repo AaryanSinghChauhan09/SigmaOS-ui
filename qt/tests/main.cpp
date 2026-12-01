@@ -1,8 +1,8 @@
 // The Qt binding's behavior tests: Qt Quick Test over every tst_*.qml in this directory.
 //
-//   build/qt-tests/omarchy-qt-tests                    every case
-//   build/qt-tests/omarchy-qt-tests -functions         list them
-//   build/qt-tests/omarchy-qt-tests SearchList::test_escape_clears_then_closes
+//   build/qt-tests/sigmaos-qt-tests                    every case
+//   build/qt-tests/sigmaos-qt-tests -functions         list them
+//   build/qt-tests/sigmaos-qt-tests SearchList::test_escape_clears_then_closes
 //
 // Offscreen, under the Basic style, in the tokyo-night fixture at radius 0 unless the
 // environment says otherwise, so a run doesn't depend on the desktop.
@@ -10,11 +10,11 @@
 // The live-switch test (spec/following.md) is qt/tests-live/tst_follow.qml (outside this
 // directory, so a plain run doesn't pick it up), run in a desktop of its own:
 //
-//   tools/live/run build/qt-tests/omarchy-qt-tests -input qt/tests-live
-//   OMARCHY_UI_REDUCE_MOTION=1 tools/live/run build/qt-tests/omarchy-qt-tests -input qt/tests-live
+//   tools/live/run build/qt-tests/sigmaos-qt-tests -input qt/tests-live
+//   SIGMAOS_UI_REDUCE_MOTION=1 tools/live/run build/qt-tests/sigmaos-qt-tests -input qt/tests-live
 //
 // Under tools/live/run nothing is pinned, and `LiveSwitch.to(name)` switches the theme with
-// tools/live/theme-set, as `omarchy theme set` would.
+// tools/live/theme-set, as `sigmaos theme set` would.
 
 #include <QByteArray>
 #include <QObject>
@@ -22,21 +22,21 @@
 #include <QtQml>
 #include <QtQuickTest>
 
-#include "omarchyui.h"
+#include "sigmaosui.h"
 
-// `import Omarchy.Test`: LiveSwitch, for qt/tests-live/tst_follow.qml.
+// `import SigmaOS.Test`: LiveSwitch, for qt/tests-live/tst_follow.qml.
 class LiveSwitch : public QObject {
   Q_OBJECT
   Q_PROPERTY(bool available READ available CONSTANT)
 
 public:
-  bool available() const { return !qEnvironmentVariableIsEmpty("OMARCHY_UI_LIVE_HOME"); }
+  bool available() const { return !qEnvironmentVariableIsEmpty("SIGMAOS_UI_LIVE_HOME"); }
 
-  // `omarchy theme set <name>` under the test HOME; true when it ran.
+  // `sigmaos theme set <name>` under the test HOME; true when it ran.
   Q_INVOKABLE bool to(const QString &name) {
     if (!available()) return false;
-    return QProcess::execute(qEnvironmentVariable("OMARCHY_UI_LIVE_SWITCH"),
-                             {qEnvironmentVariable("OMARCHY_UI_LIVE_HOME"), name}) == 0;
+    return QProcess::execute(qEnvironmentVariable("SIGMAOS_UI_LIVE_SWITCH"),
+                             {qEnvironmentVariable("SIGMAOS_UI_LIVE_HOME"), name}) == 0;
   }
 };
 
@@ -52,20 +52,20 @@ public:
     preset("QT_QPA_PLATFORM", "offscreen");
     preset("QT_QUICK_CONTROLS_STYLE", "Basic");
     // A live run follows its own HOME instead of a pinned fixture.
-    if (qEnvironmentVariableIsEmpty("OMARCHY_UI_LIVE_HOME"))
-      preset("OMARCHY_UI_THEME_DIR", QUICK_TEST_SOURCE_DIR "/../../fixtures/themes/tokyo-night");
-    preset("OMARCHY_UI_ROUNDING", "0");
+    if (qEnvironmentVariableIsEmpty("SIGMAOS_UI_LIVE_HOME"))
+      preset("SIGMAOS_UI_THEME_DIR", QUICK_TEST_SOURCE_DIR "/../../fixtures/themes/tokyo-night");
+    preset("SIGMAOS_UI_ROUNDING", "0");
     preset("QT_FORCE_STDERR_LOGGING", "1");
   }
 
 public slots:
   void applicationAvailable() {
-    OmarchyUi::registerTypes();
-    qmlRegisterSingletonType<LiveSwitch>("Omarchy.Test", 1, 0, "LiveSwitch",
+    SigmaOSUi::registerTypes();
+    qmlRegisterSingletonType<LiveSwitch>("SigmaOS.Test", 1, 0, "LiveSwitch",
                                          [](QQmlEngine *, QJSEngine *) -> QObject * { return new LiveSwitch(); });
   }
 };
 
-QUICK_TEST_MAIN_WITH_SETUP(omarchy_ui, Setup)
+QUICK_TEST_MAIN_WITH_SETUP(sigmaos_ui, Setup)
 
 #include "main.moc"

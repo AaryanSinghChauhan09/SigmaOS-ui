@@ -1,23 +1,23 @@
-//! The GPUI gallery: every Omarchy UI component in the live theme, section for section with the
+//! The GPUI gallery: every SigmaOS UI component in the live theme, section for section with the
 //! Qt gallery (spec/gallery.md), following theme switches live.
 //!
-//!   omarchy-gpui-gallery                                   a window, following the desktop
-//!   omarchy-gpui-gallery --section buttons                 a window with one section
-//!   omarchy-gpui-gallery --snap out.png --section buttons --size 760x400 --scale 2
+//!   sigmaos-gpui-gallery                                   a window, following the desktop
+//!   sigmaos-gpui-gallery --section buttons                 a window with one section
+//!   sigmaos-gpui-gallery --snap out.png --section buttons --size 760x400 --scale 2
 //!                                                          one section to a PNG, offscreen
-//!   omarchy-gpui-gallery --list-sections                   the sections, in order
-//!   omarchy-gpui-gallery --dump-tokens                     the core's tokens as canonical JSON
+//!   sigmaos-gpui-gallery --list-sections                   the sections, in order
+//!   sigmaos-gpui-gallery --dump-tokens                     the core's tokens as canonical JSON
 //!
-//! `--snap` renders with `omarchy_gpui::snap`: GPUI's headless app context, the test platform's windows (never on
+//! `--snap` renders with `sigmaos_gpui::snap`: GPUI's headless app context, the test platform's windows (never on
 //! screen), Linux's real text system and the wgpu headless renderer reading the frame back, so
 //! stills need a GPU adapter (any Vulkan or GL driver, llvmpipe included) but no display.
 //!
 //! Each section is `sections/<name>.rs` with `pub fn build(g, window, cx) -> Vec<AnyElement>`.
 //! Adding one: write the module and list it in `gallery!` below, under the Qt section's name.
 
-use omarchy_gpui::gpui::{prelude::*, *};
-use omarchy_gpui::ui::{TextInput, section_header};
-use omarchy_gpui::{Paint, ui};
+use sigmaos_gpui::gpui::{prelude::*, *};
+use sigmaos_gpui::ui::{TextInput, section_header};
+use sigmaos_gpui::{Paint, ui};
 
 mod sections;
 
@@ -51,7 +51,7 @@ impl Gallery {
             wifi: true,
             bluetooth: false,
             search: TextInput::new(cx, ""),
-            name: TextInput::new(cx, "Omarchy"),
+            name: TextInput::new(cx, "SigmaOS"),
             hovered: TextInput::new(cx, "Hovered"),
             gaps: 10,
             theme_choice: "tokyo-night".into(),
@@ -153,18 +153,18 @@ fn section_arg() -> Option<&'static str> {
     match SECTIONS.iter().find(|s| **s == name) {
         Some(s) => Some(*s),
         None => {
-            eprintln!("omarchy-gpui-gallery: no section {name:?} (--list-sections)");
+            eprintln!("sigmaos-gpui-gallery: no section {name:?} (--list-sections)");
             std::process::exit(2);
         }
     }
 }
 
-use omarchy_gpui::omarchy_theme;
+use sigmaos_gpui::sigmaos_theme;
 
 fn main() {
     let args: Vec<String> = std::env::args().collect();
     if args.iter().any(|a| a == "--dump-tokens") {
-        println!("{}", omarchy_theme::load().to_canonical_json());
+        println!("{}", sigmaos_theme::load().to_canonical_json());
         return;
     }
     if args.iter().any(|a| a == "--list-sections") {
@@ -177,22 +177,22 @@ fn main() {
             .and_then(|s| s.split_once('x').and_then(|(w, h)| Some((w.parse().ok()?, h.parse().ok()?))))
             .unwrap_or((WIDTH, 900.0));
         if arg("--scale").is_some_and(|s| s != "2") {
-            eprintln!("omarchy-gpui-gallery: --snap renders at 2x (GPUI's test windows); --scale is ignored");
+            eprintln!("sigmaos-gpui-gallery: --snap renders at 2x (GPUI's test windows); --scale is ignored");
         }
-        if let Err(e) = omarchy_gpui::snap::render(std::path::Path::new(&out), (w, h), |_, cx| Gallery::new(section, cx)) {
-            eprintln!("omarchy-gpui-gallery: {e:#}");
+        if let Err(e) = sigmaos_gpui::snap::render(std::path::Path::new(&out), (w, h), |_, cx| Gallery::new(section, cx)) {
+            eprintln!("sigmaos-gpui-gallery: {e:#}");
             std::process::exit(1);
         }
         return;
     }
-    omarchy_gpui::gpui_platform::application().run(move |cx| {
+    sigmaos_gpui::gpui_platform::application().run(move |cx| {
         gpui_component::init(cx);
-        omarchy_gpui::init(cx);
+        sigmaos_gpui::init(cx);
         let bounds = Bounds::centered(None, size(px(WIDTH), px(900.0)), cx);
         cx.open_window(
-            WindowOptions { window_bounds: Some(WindowBounds::Windowed(bounds)), app_id: Some("omarchy-gpui-gallery".into()), ..Default::default() },
+            WindowOptions { window_bounds: Some(WindowBounds::Windowed(bounds)), app_id: Some("sigmaos-gpui-gallery".into()), ..Default::default() },
             |window, cx| {
-                window.set_window_title("Omarchy UI · GPUI");
+                window.set_window_title("SigmaOS UI · GPUI");
                 cx.new(|cx| Gallery::new(section, cx))
             },
         )

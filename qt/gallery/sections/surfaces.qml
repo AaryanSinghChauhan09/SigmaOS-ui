@@ -1,8 +1,8 @@
 import QtQuick
 import QtQuick.Layouts
-import Omarchy.Theme
-import Omarchy.Theme as Commons
-import Omarchy.Ui
+import SigmaOS.Theme
+import SigmaOS.Theme as Commons
+import SigmaOS.Ui
 import ".."
 
 Section {
@@ -117,7 +117,7 @@ Section {
       Layout.fillWidth: false
       Layout.alignment: Qt.AlignTop
 
-      Heading { text: "Settings"; subtitle: "Omarchy"; level: "display"; Layout.fillWidth: true }
+      Heading { text: "Settings"; subtitle: "SigmaOS"; level: "display"; Layout.fillWidth: true }
       Heading { text: "Appearance"; subtitle: "Theme, font and rounding"; level: "heading"; Layout.fillWidth: true }
     }
 

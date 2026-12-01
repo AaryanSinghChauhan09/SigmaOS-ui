@@ -7,7 +7,7 @@ import unittest
 
 from support import gallery, posted
 
-from omarchy_textual.widgets import Checkbox, Dialog, MultiSelect, PasswordField, RadioGroup, SwatchStrip, ToggleSwitch
+from sigmaos_textual.widgets import Checkbox, Dialog, MultiSelect, PasswordField, RadioGroup, SwatchStrip, ToggleSwitch
 
 
 def focus_order(app) -> list[str]:

@@ -1,7 +1,7 @@
 //! The `progress` section (spec/gallery.md).
 
-use omarchy_rune::Theme;
-use omarchy_rune::ui::{Meter, ProgressBar, Spinner};
+use sigmaos_rune::Theme;
+use sigmaos_rune::ui::{Meter, ProgressBar, Spinner};
 use rune::{El, row};
 
 use crate::State;

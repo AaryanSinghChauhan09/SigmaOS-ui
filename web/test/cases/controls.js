@@ -3,17 +3,17 @@
 
 export const tests = {
   async button_clicks_on_click_enter_and_space(t) {
-    await t.mount(`<omarchy-button id="b" text="Go" bordered></omarchy-button>`);
+    await t.mount(`<sigmaos-button id="b" text="Go" bordered></sigmaos-button>`);
     await t.click("#b");
     await t.focus("#b");
     await t.key("Enter");
     await t.key(" ");
-    const clicks = (await t.events()).filter((e) => e[0] === "omarchy-button" && e[1] === "click");
+    const clicks = (await t.events()).filter((e) => e[0] === "sigmaos-button" && e[1] === "click");
     t.assert.equal(clicks.length, 3, JSON.stringify(await t.events()));
   },
 
   async button_focus_looks_like_hover(t) {
-    await t.mount(`<omarchy-button id="b" text="Go" bordered></omarchy-button><omarchy-button id="c" text="Hover" bordered cursor></omarchy-button>`);
+    await t.mount(`<sigmaos-button id="b" text="Go" bordered></sigmaos-button><sigmaos-button id="c" text="Hover" bordered cursor></sigmaos-button>`);
     await t.key("Tab");
     t.assert.equal(await t.eval("document.activeElement.id"), "b");
     const look = (sel) => t.eval(`(() => { const b = __q("${sel} >>> .box"); const s = getComputedStyle(b); return [s.backgroundColor, s.borderTopColor, b.dataset.fill]; })()`);
@@ -25,8 +25,8 @@ export const tests = {
   },
 
   async button_group_chooses_on_click_and_keys(t) {
-    await t.mount(`<omarchy-button-group id="g" value="center" options='[{"value":"left","label":"Left"},{"value":"center","label":"Center"},{"value":"right","label":"Right"}]'></omarchy-button-group>`);
-    await t.click("#g >>> omarchy-button[data-value=right]");
+    await t.mount(`<sigmaos-button-group id="g" value="center" options='[{"value":"left","label":"Left"},{"value":"center","label":"Center"},{"value":"right","label":"Right"}]'></sigmaos-button-group>`);
+    await t.click("#g >>> sigmaos-button[data-value=right]");
     t.assert.equal(await t.prop("#g", "value"), "right");
     await t.focus("#g");
     await t.key("ArrowLeft");
@@ -46,7 +46,7 @@ export const tests = {
   },
 
   async toggle_switch_flips_on_click_and_space(t) {
-    await t.mount(`<omarchy-toggle-switch id="s"></omarchy-toggle-switch>`);
+    await t.mount(`<sigmaos-toggle-switch id="s"></sigmaos-toggle-switch>`);
     await t.click("#s");
     t.assert.equal(await t.prop("#s", "checked"), true);
     await t.focus("#s");
@@ -58,29 +58,29 @@ export const tests = {
 
   // tst_surfaces: test_toggle_row_flips_on_click_and_space
   async toggle_row_flips_on_click_and_space(t) {
-    await t.mount(`<omarchy-toggle id="t" label="Wi-Fi" description="Connected"></omarchy-toggle>`);
+    await t.mount(`<sigmaos-toggle id="t" label="Wi-Fi" description="Connected"></sigmaos-toggle>`);
     await t.click("#t >>> .desc");
     t.assert.equal(await t.prop("#t", "checked"), true, "the whole row is the control");
     await t.focus("#t");
     await t.key(" ");
     t.assert.equal(await t.prop("#t", "checked"), false);
-    const changes = (await t.events()).filter((e) => e[0] === "omarchy-toggle" && e[1] === "change");
+    const changes = (await t.events()).filter((e) => e[0] === "sigmaos-toggle" && e[1] === "change");
     t.assert.equal(changes.length, 2);
   },
 
   async text_field_types_and_accepts(t) {
-    await t.mount(`<omarchy-text-field id="f" placeholder="Search…"></omarchy-text-field>`);
+    await t.mount(`<sigmaos-text-field id="f" placeholder="Search…"></sigmaos-text-field>`);
     await t.click("#f");
-    await t.type("omarchy");
-    t.assert.equal(await t.prop("#f", "value"), "omarchy");
+    await t.type("sigmaos");
+    t.assert.equal(await t.prop("#f", "value"), "sigmaos");
     await t.key("Enter");
     const acc = (await t.events()).filter((e) => e[1] === "accept");
-    t.assert.deepEqual(acc[0][2], { value: "omarchy" });
+    t.assert.deepEqual(acc[0][2], { value: "sigmaos" });
     t.assert.equal(await t.eval(`__q("#f >>> .box").dataset.fill`), "focus");
   },
 
   async number_field_steps_and_clamps(t) {
-    await t.mount(`<omarchy-number-field id="n" label="Gaps" value="10" from="0" to="40"></omarchy-number-field>`);
+    await t.mount(`<sigmaos-number-field id="n" label="Gaps" value="10" from="0" to="40"></sigmaos-number-field>`);
     await t.click("#n >>> .up");
     t.assert.equal(await t.prop("#n", "value"), 11);
     await t.click("#n >>> .down");
@@ -98,7 +98,7 @@ export const tests = {
   },
 
   async dropdown_opens_walks_and_chooses(t) {
-    await t.mount(`<omarchy-dropdown id="d" label="Theme" value="b" options='[{"value":"a","label":"Alpha"},{"value":"b","label":"Beta"},{"value":"c","label":"Gamma"}]'></omarchy-dropdown>`);
+    await t.mount(`<sigmaos-dropdown id="d" label="Theme" value="b" options='[{"value":"a","label":"Alpha"},{"value":"b","label":"Beta"},{"value":"c","label":"Gamma"}]'></sigmaos-dropdown>`);
     await t.click("#d >>> .trigger");
     t.assert.equal(await t.prop("#d", "popupOpen"), true);
     t.assert.equal(await t.eval(`__q("#d >>> .opt.cur").textContent`), "Beta", "opens on the current value");
@@ -123,7 +123,7 @@ export const tests = {
   },
 
   async slider_drags_clicks_and_steps(t) {
-    await t.mount(`<omarchy-slider id="s" style="width: 200px" value="0.5"></omarchy-slider>`);
+    await t.mount(`<sigmaos-slider id="s" style="width: 200px" value="0.5"></sigmaos-slider>`);
     const b = await t.box("#s");
     await t.page.click(b.x + b.width - 2, b.y + b.height / 2);
     t.assert.equal(await t.prop("#s", "value"), 1, "a click at the end");
@@ -141,22 +141,22 @@ export const tests = {
 
   // tst_surfaces: test_pane_action_ends_the_header_and_runs
   async pane_action_ends_the_header_and_runs(t) {
-    await t.mount(`<omarchy-pane id="p" style="width: 240px" title="Night light" subtitle="Sunset to sunrise" bordered>
-      <omarchy-toggle-switch id="sw" slot="actions" checked></omarchy-toggle-switch>
-      <omarchy-setting-row label="Strength" style="width: auto"><omarchy-slider style="width: 100px" value="0.6"></omarchy-slider></omarchy-setting-row>
-    </omarchy-pane>`);
+    await t.mount(`<sigmaos-pane id="p" style="width: 240px" title="Night light" subtitle="Sunset to sunrise" bordered>
+      <sigmaos-toggle-switch id="sw" slot="actions" checked></sigmaos-toggle-switch>
+      <sigmaos-setting-row label="Strength" style="width: auto"><sigmaos-slider style="width: 100px" value="0.6"></sigmaos-slider></sigmaos-setting-row>
+    </sigmaos-pane>`);
     const p = await t.box("#p");
     const sw = await t.box("#sw");
     const inner = p.x + p.width - 18;
     t.assert.ok(sw.x + sw.width <= inner + 1.5 && sw.x + sw.width > inner - 40, `the action ends the header (${sw.x + sw.width} vs ${inner})`);
-    const title = await t.box("#p >>> omarchy-heading >>> .t");
+    const title = await t.box("#p >>> sigmaos-heading >>> .t");
     t.assert.ok(title.x < sw.x, "the title comes first");
     await t.click("#sw");
     t.assert.equal(await t.prop("#sw", "checked"), false);
   },
 
   async confirm_dialog_keys(t) {
-    await t.mount(`<div style="position: relative; width: 400px; height: 200px"><omarchy-confirm-dialog id="d" open message="Remove?"></omarchy-confirm-dialog></div>`);
+    await t.mount(`<div style="position: relative; width: 400px; height: 200px"><sigmaos-confirm-dialog id="d" open message="Remove?"></sigmaos-confirm-dialog></div>`);
     await t.frame();
     t.assert.equal(await t.eval("document.activeElement.id"), "d", "an open dialog takes focus");
     t.assert.equal(await t.eval(`__q("#d >>> .btn.sel").textContent`), "Confirm");
@@ -168,13 +168,13 @@ export const tests = {
     await t.key("ArrowLeft");
     await t.key("Enter");
     await t.key("Escape");
-    const ev = (await t.events()).filter((e) => e[0] === "omarchy-confirm-dialog" && ["accept", "reject"].includes(e[1])).map((e) => e[1]);
+    const ev = (await t.events()).filter((e) => e[0] === "sigmaos-confirm-dialog" && ["accept", "reject"].includes(e[1])).map((e) => e[1]);
     t.assert.deepEqual(ev, ["accept", "reject", "reject"]);
   },
 
   async strings_follow_the_language(t) {
-    await t.mount(`<div style="position: relative; width: 400px; height: 200px"><omarchy-confirm-dialog id="d" open message="?"></omarchy-confirm-dialog></div>`);
-    await t.eval(`window.__omarchyDeliver({ ...omarchy.state, language: "de", strings: { ...omarchy.strings, "common.cancel": "Abbrechen" } })`);
+    await t.mount(`<div style="position: relative; width: 400px; height: 200px"><sigmaos-confirm-dialog id="d" open message="?"></sigmaos-confirm-dialog></div>`);
+    await t.eval(`window.__sigmaosDeliver({ ...sigmaos.state, language: "de", strings: { ...sigmaos.strings, "common.cancel": "Abbrechen" } })`);
     await t.frame();
     t.assert.equal(await t.eval(`__q("#d >>> .btn").textContent`), "Abbrechen");
   },

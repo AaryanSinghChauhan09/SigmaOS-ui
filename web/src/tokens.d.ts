@@ -1,25 +1,25 @@
 /** A border token: a color, four widths (top, right, bottom, left) and an optional gradient. */
-export interface OmarchyBorder {
+export interface SigmaOSBorder {
   color: string;
   widths: [number, number, number, number];
   gradient: { colors: string[]; angle: number } | null;
 }
 
-export interface OmarchyControlState {
+export interface SigmaOSControlState {
   fill: string;
-  border?: OmarchyBorder;
+  border?: SigmaOSBorder;
   text?: string;
 }
 
-export interface OmarchySurface {
+export interface SigmaOSSurface {
   background: string;
   text: string;
-  border: OmarchyBorder;
-  [extra: string]: string | OmarchyBorder;
+  border: SigmaOSBorder;
+  [extra: string]: string | SigmaOSBorder;
 }
 
 /** The canonical token JSON of spec/tokens.md, as the core resolves it. Colors are "#rrggbbaa". */
-export interface OmarchyTokens {
+export interface SigmaOSTokens {
   schema: number;
   mode: "dark" | "light";
   palette: { foreground: string; background: string; accent: string; urgent: string; muted: string; success: string; warning: string };
@@ -33,25 +33,25 @@ export interface OmarchyTokens {
     display: number; displayLarge: number; iconSmall: number; icon: number; iconLarge: number;
   };
   spacing: { scale: number } & Record<string, number>;
-  controls: { normal: OmarchyControlState; hover: OmarchyControlState; focus: OmarchyControlState; selected: OmarchyControlState; pressed: OmarchyControlState; selection: OmarchyControlState };
-  surfaces: { popups: OmarchySurface; tooltip: OmarchySurface; menu: OmarchySurface; notifications: OmarchySurface; polkit: OmarchySurface };
+  controls: { normal: SigmaOSControlState; hover: SigmaOSControlState; focus: SigmaOSControlState; selected: SigmaOSControlState; pressed: SigmaOSControlState; selection: SigmaOSControlState };
+  surfaces: { popups: SigmaOSSurface; tooltip: SigmaOSSurface; menu: SigmaOSSurface; notifications: SigmaOSSurface; polkit: SigmaOSSurface };
   motion: { fast: number; press: number; theme: number; easeOut: [number, number, number, number]; ease: [number, number, number, number] };
 }
 
-/** What `omarchy-theme --state` prints: one line now, one per change with --watch. */
-export interface OmarchyState {
+/** What `sigmaos-theme --state` prints: one line now, one per change with --watch. */
+export interface SigmaOSState {
   schema: number;
   revision: number;
   theme: string;
   iconTheme: string;
   language: string;
-  tokens: OmarchyTokens;
+  tokens: SigmaOSTokens;
   strings: Record<string, string>;
 }
 
-/** Every --omarchy-* custom property for a token set, and the names that hold colors (they fade). */
-export function tokensToCss(tokens: OmarchyTokens): { props: Record<string, string>; colors: string[] };
-/** The same as a rule: `:root { color-scheme: dark; --omarchy-…: …; }`. */
-export function tokensToCssText(tokens: OmarchyTokens, selector?: string): string;
+/** Every --sigmaos-* custom property for a token set, and the names that hold colors (they fade). */
+export function tokensToCss(tokens: SigmaOSTokens): { props: Record<string, string>; colors: string[] };
+/** The same as a rule: `:root { color-scheme: dark; --sigmaos-…: …; }`. */
+export function tokensToCssText(tokens: SigmaOSTokens, selector?: string): string;
 /** A border token's gradient as CSS, or "none". */
-export function borderGradient(border: OmarchyBorder): string;
+export function borderGradient(border: SigmaOSBorder): string;

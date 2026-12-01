@@ -1,8 +1,8 @@
 //! The `composed` section (spec/components/composed.md): real UIs built only from kit components
 //! and tokens, the test that the kit is complete. No element of its own but layout.
 
-use omarchy_rune::Theme;
-use omarchy_rune::ui::{
+use sigmaos_rune::Theme;
+use sigmaos_rune::ui::{
     Button, Card, ColorWell, CursorModel, Dropdown, Hero, IconButton, KeyValue, ListRow,
     NumberField, Pane, PasswordField, ScrollArea, SearchItem, SearchList, SettingRow, Slider, Tabs,
     ToggleSwitch, Tone, section_header, separator,
@@ -34,8 +34,8 @@ pub struct Composed {
 
 pub fn init() -> Composed {
     let mut cursor = SearchList::cursor();
-    cursor.set_count(omarchy_rune::ui::SEARCH_SECTION, 4);
-    cursor.set(omarchy_rune::ui::SEARCH_SECTION, 1);
+    cursor.set_count(sigmaos_rune::ui::SEARCH_SECTION, 4);
+    cursor.set(sigmaos_rune::ui::SEARCH_SECTION, 1);
     Composed {
         wifi: true,
         password: TextEdit::new(""),

@@ -1,6 +1,6 @@
 // Package ui has every component of spec/components.md under the same names, drawn on the cell
 // grid as spec/terminal.md maps them. Each is a value built like a lipgloss.Style
-// (ui.NewButton("Save").Bordered(true)) and an omarchy.Component: theme.Render(c) makes it a
+// (ui.NewButton("Save").Bordered(true)) and an sigmaos.Component: theme.Render(c) makes it a
 // string for a View. Components are views of your model's state (the model owns selection,
 // cursors and values); the key handlers that move that state live beside them (CursorModel,
 // HandleMenuKey, ...), taking Bubble Tea's tea.KeyPressMsg.
@@ -11,16 +11,16 @@ import (
 
 	tea "charm.land/bubbletea/v2"
 
-	"omarchy-ui/tui/bubbletea/omarchy"
+	"sigmaos-ui/tui/bubbletea/sigmaos"
 )
 
 type (
-	Theme     = omarchy.Theme
-	Rect      = omarchy.Rect
-	Buffer    = omarchy.Buffer
-	Rgba      = omarchy.Rgba
-	Ink       = omarchy.Ink
-	Component = omarchy.Component
+	Theme     = sigmaos.Theme
+	Rect      = sigmaos.Rect
+	Buffer    = sigmaos.Buffer
+	Rgba      = sigmaos.Rgba
+	Ink       = sigmaos.Ink
+	Component = sigmaos.Component
 )
 
 // None is "no index": no cursor, nothing selected.
@@ -78,7 +78,7 @@ type Look struct {
 	Bold   bool
 }
 
-func borderOf(b omarchy.BorderSpec) *Rgba {
+func borderOf(b sigmaos.BorderSpec) *Rgba {
 	if b.None() {
 		return nil
 	}
@@ -122,8 +122,8 @@ func control(t *Theme, buf *Buffer, x, y, w int, l Look) {
 	if w < 2 {
 		return
 	}
-	omarchy.Fill(t, buf, omarchy.R(x, y, w, 1), l.Fill)
-	omarchy.Edges(t, buf, x, y, w, l.Border)
+	sigmaos.Fill(t, buf, sigmaos.R(x, y, w, 1), l.Fill)
+	sigmaos.Edges(t, buf, x, y, w, l.Border)
 }
 
 // Glyphs the components share.
@@ -144,10 +144,10 @@ var SpinnerFrames = [10]string{"⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", 
 
 func sub(a, b int) int { return max(0, a-b) }
 
-func ink(c Rgba) Ink           { return omarchy.InkOf(c) }
-func bold(c Rgba, b bool) Ink  { return omarchy.InkOf(c).WithBold(b) }
-func rect(x, y, w, h int) Rect { return omarchy.R(x, y, w, h) }
-func width(s string) int       { return omarchy.Width(s) }
+func ink(c Rgba) Ink           { return sigmaos.InkOf(c) }
+func bold(c Rgba, b bool) Ink  { return sigmaos.InkOf(c).WithBold(b) }
+func rect(x, y, w, h int) Rect { return sigmaos.R(x, y, w, h) }
+func width(s string) int       { return sigmaos.Width(s) }
 func clamp(v, lo, hi float64) float64 {
 	return max(lo, min(hi, v))
 }

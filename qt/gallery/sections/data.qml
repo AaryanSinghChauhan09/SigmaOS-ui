@@ -1,8 +1,8 @@
 import QtQuick
 import QtQuick.Layouts
-import Omarchy.Theme
-import Omarchy.Theme as Commons
-import Omarchy.Ui
+import SigmaOS.Theme
+import SigmaOS.Theme as Commons
+import SigmaOS.Ui
 import ".."
 
 Section {
@@ -43,7 +43,7 @@ Section {
       Layout.preferredHeight: implicitHeight
       Layout.alignment: Qt.AlignTop
       nodes: [
-        { id: "root", label: "omarchy-ui", glyph: "󰝰", children: [
+        { id: "root", label: "sigmaos-ui", glyph: "󰝰", children: [
           { id: "qt", label: "qt", glyph: "󰝰", children: [
             { id: "qt/button", label: "Button.qml", glyph: "󰈙" },
             { id: "qt/table", label: "Table.qml", glyph: "󰈙" }

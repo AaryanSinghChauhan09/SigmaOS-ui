@@ -1,4 +1,4 @@
-module omarchy-ui/tui/bubbletea
+module sigmaos-ui/tui/bubbletea
 
 go 1.26.7
 

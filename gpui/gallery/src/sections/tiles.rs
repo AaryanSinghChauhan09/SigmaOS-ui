@@ -1,8 +1,8 @@
 //! The `tiles` section (spec/gallery.md).
 
-use omarchy_gpui::Paint;
-use omarchy_gpui::gpui::{prelude::*, *};
-use omarchy_gpui::ui::{Avatar, AvatarSize, Badge, CursorModel, StatusDot, Tile, TileGrid, Tone};
+use sigmaos_gpui::Paint;
+use sigmaos_gpui::gpui::{prelude::*, *};
+use sigmaos_gpui::ui::{Avatar, AvatarSize, Badge, CursorModel, StatusDot, Tile, TileGrid, Tone};
 
 use crate::Gallery;
 
@@ -58,7 +58,7 @@ pub fn build(g: &mut Gallery, _: &mut Window, cx: &mut Context<Gallery>) -> Vec<
     let avatars = line(sp.xxl)
         .child(Avatar::new("ada").size(AvatarSize::Small))
         .child(Avatar::new("Basecamp"))
-        .child(Avatar::new("Omarchy").size(AvatarSize::Large).round(true))
+        .child(Avatar::new("SigmaOS").size(AvatarSize::Large).round(true))
         .child(Avatar::new("Robot").glyph("\u{F06A9}"))
         .child(Avatar::new("Photo").source(PHOTO).size(AvatarSize::Small))
         .child(Avatar::new("Photo").source(PHOTO).round(true))

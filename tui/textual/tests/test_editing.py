@@ -7,9 +7,9 @@ import unittest
 
 from support import fixture, gallery, posted
 
-from omarchy_textual import cells as C
-from omarchy_textual.cells.buffer import BOLD
-from omarchy_textual.widgets.editing import ColorPicker, Scrubber, Timeline
+from sigmaos_textual import cells as C
+from sigmaos_textual.cells.buffer import BOLD
+from sigmaos_textual.widgets.editing import ColorPicker, Scrubber, Timeline
 
 
 class Editing(unittest.IsolatedAsyncioTestCase):
@@ -58,7 +58,7 @@ class Editing(unittest.IsolatedAsyncioTestCase):
             self.assertAlmostEqual(picker.color.s - s0, 0.01)
             # The palette's first swatch (red), on the row 3 under the square.
             await pilot.click("#picker", offset=(0, 14))
-            red = app._omarchy_kit.theme.shown.palette.named["red"]
+            red = app._sigmaos_kit.theme.shown.palette.named["red"]
             self.assertEqual(picker.color.rgba().hex()[:7], red.hex()[:7])
             self.assertTrue(posted(app, ColorPicker.Changed))
 

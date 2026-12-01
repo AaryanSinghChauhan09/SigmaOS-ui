@@ -1,8 +1,8 @@
 import QtQuick
 import QtQuick.Layouts
-import Omarchy.Theme
-import Omarchy.Theme as Commons
-import Omarchy.Ui
+import SigmaOS.Theme
+import SigmaOS.Theme as Commons
+import SigmaOS.Ui
 import ".."
 
 Section {
@@ -12,7 +12,7 @@ Section {
   RowLayout {
     spacing: Style.spacing.controlGap
     TextField { placeholderText: "Search…"; Layout.preferredWidth: 220 }
-    TextField { text: "Omarchy"; Layout.preferredWidth: 220 }
+    TextField { text: "SigmaOS"; Layout.preferredWidth: 220 }
     TextField { text: "Hovered"; hasCursor: true; Layout.preferredWidth: 220 }
   }
 

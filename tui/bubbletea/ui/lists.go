@@ -12,7 +12,7 @@ import (
 
 	tea "charm.land/bubbletea/v2"
 
-	"omarchy-ui/tui/bubbletea/omarchy"
+	"sigmaos-ui/tui/bubbletea/sigmaos"
 )
 
 // Rows, the keyboard cursor that walks them, the scroll view they sit in, and the small pieces
@@ -382,7 +382,7 @@ func (r ListRow) Size(t *Theme) (int, int) {
 func (r ListRow) Draw(t *Theme, area Rect, buf *Buffer) {
 	c := &t.Shown().Controls
 	hot := r.cursor && !r.off
-	f, border := omarchy.Transparent, (*Rgba)(nil)
+	f, border := sigmaos.Transparent, (*Rgba)(nil)
 	if hot {
 		f, border = c.Hover.Fill, borderOf(c.Hover.Border)
 	} else if r.current && !r.off {
@@ -392,9 +392,9 @@ func (r ListRow) Draw(t *Theme, area Rect, buf *Buffer) {
 	if r.key != "" && !r.off {
 		t.Hit(r.key, rect(area.X, area.Y, area.W, 1))
 	}
-	omarchy.Fill(t, buf, area, f)
+	sigmaos.Fill(t, buf, area, f)
 	for dy := range area.H {
-		omarchy.Edges(t, buf, area.X, area.Y+dy, area.W, border)
+		sigmaos.Edges(t, buf, area.X, area.Y+dy, area.W, border)
 	}
 	y := area.Y
 	or := func(c Rgba) Rgba {
@@ -413,7 +413,7 @@ func (r ListRow) Draw(t *Theme, area Rect, buf *Buffer) {
 		if r.glyphColor != nil {
 			gc = *r.glyphColor
 		}
-		omarchy.Put(t, buf, x, y, r.glyph, or(gc))
+		sigmaos.Put(t, buf, x, y, r.glyph, or(gc))
 		x += 3
 	}
 	// The end: [pad][edge] at the right, the end slot before them, then trailing, value.
@@ -428,14 +428,14 @@ func (r ListRow) Draw(t *Theme, area Rect, buf *Buffer) {
 				k = t.Urgent()
 			}
 			if r.actionCursor {
-				omarchy.Fill(t, buf, rect(ex, y, 1, 1), k.WithAlpha(float64(c.Hover.Fill.AlphaF())))
+				sigmaos.Fill(t, buf, rect(ex, y, 1, 1), k.WithAlpha(float64(c.Hover.Fill.AlphaF())))
 			}
-			omarchy.Put(t, buf, ex, y, r.action.glyph, k)
+			sigmaos.Put(t, buf, ex, y, r.action.glyph, k)
 			if r.key != "" {
 				t.Hit(r.key+"-action", rect(ex, y, 1, 1))
 			}
 		} else if r.trailingGlyph != nil {
-			omarchy.Put(t, buf, ex, y, r.trailingGlyph.text, or(r.trailingGlyph.tone.Color(t, t.Dim())))
+			sigmaos.Put(t, buf, ex, y, r.trailingGlyph.text, or(r.trailingGlyph.tone.Color(t, t.Dim())))
 		}
 		right = sub(right, 1)
 	}
@@ -447,19 +447,19 @@ func (r ListRow) Draw(t *Theme, area Rect, buf *Buffer) {
 	}
 	if r.value != "" {
 		vw := width(r.value)
-		omarchy.TextRight(t, buf, right, y, r.value, or(t.Dim()))
+		sigmaos.TextRight(t, buf, right, y, r.value, or(t.Dim()))
 		right = sub(right, vw+1)
 	}
 	avail := sub(right, x)
-	tw := omarchy.TextFit(t, buf, x, y, r.title, avail, bold(or(t.Fg()), true))
-	second, secondInk := "", omarchy.Transparent
+	tw := sigmaos.TextFit(t, buf, x, y, r.title, avail, bold(or(t.Fg()), true))
+	second, secondInk := "", sigmaos.Transparent
 	if r.status != nil {
 		second, secondInk = r.status.text, or(r.status.tone.Color(t, t.Dim()))
 	} else if r.subtitle != "" {
 		second, secondInk = r.subtitle, or(t.Dim())
 	}
 	if second != "" && avail > tw+2 {
-		omarchy.TextFit(t, buf, x+tw+2, y, second, avail-tw-2, secondInk)
+		sigmaos.TextFit(t, buf, x+tw+2, y, second, avail-tw-2, secondInk)
 	}
 	if r.expansion != nil {
 		_, eh := r.expansion.Size(t)
@@ -518,7 +518,7 @@ func (s ScrollArea) Draw(t *Theme, area Rect, buf *Buffer) {
 	offset := min(s.offset, sub(total, view))
 	// Draw the whole content into a scratch buffer, then copy the window.
 	scratchArea := rect(area.X, 0, area.W, max(total, 1))
-	scratch := omarchy.NewBuffer(scratchArea)
+	scratch := sigmaos.NewBuffer(scratchArea)
 	// What's under the area shows through the scratch (fills composite over it).
 	for y := 0; y < min(total, view+offset); y++ {
 		if y >= offset {
@@ -563,9 +563,9 @@ func (s ScrollArea) Draw(t *Theme, area Rect, buf *Buffer) {
 		ty := (offset*room + maxOff/2) / maxOff
 		for dy := range view {
 			if dy >= ty && dy < ty+thumb {
-				omarchy.Put(t, buf, bx, area.Y+dy, "┃", t.Shown().Controls.Normal.Border.Color)
+				sigmaos.Put(t, buf, bx, area.Y+dy, "┃", t.Shown().Controls.Normal.Border.Color)
 			} else {
-				omarchy.Put(t, buf, bx, area.Y+dy, "│", t.Track())
+				sigmaos.Put(t, buf, bx, area.Y+dy, "│", t.Track())
 			}
 		}
 	}
@@ -623,8 +623,8 @@ func (k KeyValue) Draw(t *Theme, area Rect, buf *Buffer) {
 			x += w[0] + 1 + w[1] + 3
 		}
 		y := area.Y + line
-		omarchy.Text(t, buf, x, y, p.label, ws[col][0], t.Dim())
-		omarchy.Text(t, buf, x+ws[col][0]+1, y, p.value, ws[col][1], p.tone.Color(t, t.Fg()))
+		sigmaos.Text(t, buf, x, y, p.label, ws[col][0], t.Dim())
+		sigmaos.Text(t, buf, x+ws[col][0]+1, y, p.value, ws[col][1], p.tone.Color(t, t.Fg()))
 	}
 }
 
@@ -651,19 +651,19 @@ func (h Hero) Width(w int) Hero            { h.width = w; return h }
 func (h Hero) Size(*Theme) (int, int) { return h.width, 2 }
 
 func (h Hero) Draw(t *Theme, area Rect, buf *Buffer) {
-	omarchy.Put(t, buf, area.X, area.Y, h.glyph, t.Fg().WithAlpha(h.glyphOpacity))
+	sigmaos.Put(t, buf, area.X, area.Y, h.glyph, t.Fg().WithAlpha(h.glyphOpacity))
 	tw := 0
 	if h.trailing != nil {
 		w, _ := h.trailing.Size(t)
 		tw = w + 2
 	}
 	words := sub(area.W, 3+tw)
-	omarchy.TextFit(t, buf, area.X+3, area.Y, h.title, words, bold(t.Fg(), true))
+	sigmaos.TextFit(t, buf, area.X+3, area.Y, h.title, words, bold(t.Fg(), true))
 	k := t.Dim()
 	if h.err {
 		k = t.Urgent()
 	}
-	omarchy.TextFit(t, buf, area.X+3, area.Y+1, strings.ToUpper(h.status), words, bold(k, true))
+	sigmaos.TextFit(t, buf, area.X+3, area.Y+1, strings.ToUpper(h.status), words, bold(k, true))
 	if h.trailing != nil {
 		w, th := h.trailing.Size(t)
 		h.trailing.Draw(t, rect(sub(area.Right(), w), area.Y, w, th), buf)
@@ -700,8 +700,8 @@ func (b Badge) Draw(t *Theme, area Rect, buf *Buffer) {
 	default:
 		bg, k = tone.WithAlpha(float64(c.Selected.Fill.AlphaF())), tone
 	}
-	omarchy.Fill(t, buf, area, bg)
-	omarchy.Text(t, buf, area.X+1, area.Y, b.label, sub(area.W, 2), bold(k, true))
+	sigmaos.Fill(t, buf, area, bg)
+	sigmaos.Text(t, buf, area.X+1, area.Y, b.label, sub(area.W, 2), bold(k, true))
 }
 
 // StatusDot is a dot `●` in its tone.
@@ -709,7 +709,7 @@ type StatusDot Tone
 
 func (StatusDot) Size(*Theme) (int, int) { return 1, 1 }
 func (d StatusDot) Draw(t *Theme, area Rect, buf *Buffer) {
-	omarchy.Put(t, buf, area.X, area.Y, "●", Tone(d).Color(t, t.Fg()))
+	sigmaos.Put(t, buf, area.X, area.Y, "●", Tone(d).Color(t, t.Fg()))
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -793,7 +793,7 @@ func (img *AvatarImage) Sample(w, h, i, j int) Rgba {
 		}
 	}
 	if a == 0 || n == 0 {
-		return omarchy.Transparent
+		return sigmaos.Transparent
 	}
 	ch := func(s uint64) uint8 { return uint8((s*2 + a) / (2 * a)) }
 	return Rgba{R: ch(r), G: ch(g), B: ch(b), A: uint8((a*2 + n) / (2 * n))}
@@ -846,27 +846,27 @@ func (a Avatar) Draw(t *Theme, area Rect, buf *Buffer) {
 						cx, cy := float64(i)+0.5-float64(pw)/2, float64(pj)+0.5-float64(ph)/2
 						r := float64(min(pw, ph)) / 2
 						if cx*cx+cy*cy > r*r {
-							return omarchy.Transparent
+							return sigmaos.Transparent
 						}
 					}
 					return a.image.Sample(pw, ph, i, pj)
 				}
 				top, bottom := px(j*2), px(j*2+1)
 				x, y := area.X+i, area.Y+j
-				omarchy.Fill(t, buf, rect(x, y, 1, 1), bottom)
-				omarchy.Put(t, buf, x, y, "▀", omarchy.Over(top, t.Bg()))
+				sigmaos.Fill(t, buf, rect(x, y, 1, 1), bottom)
+				sigmaos.Put(t, buf, x, y, "▀", sigmaos.Over(top, t.Bg()))
 			}
 		}
 	} else {
-		omarchy.Fill(t, buf, area, t.Shown().Controls.Selected.Fill)
+		sigmaos.Fill(t, buf, area, t.Shown().Controls.Selected.Fill)
 		mark, b := a.glyph, false
 		if mark == "" {
 			mark, b = Initial(a.name), true
 		}
-		omarchy.Put(t, buf, area.X+(w-1)/2, area.Y+(h-1)/2, mark, bold(t.Fg(), b))
+		sigmaos.Put(t, buf, area.X+(w-1)/2, area.Y+(h-1)/2, mark, bold(t.Fg(), b))
 	}
 	if a.status != nil {
-		omarchy.Put(t, buf, area.Right()-1, area.Bottom()-1, "●", a.status.Color(t, t.Fg()))
+		sigmaos.Put(t, buf, area.Right()-1, area.Bottom()-1, "●", a.status.Color(t, t.Fg()))
 	}
 }
 
@@ -923,25 +923,25 @@ func (g TileGrid) Draw(t *Theme, area Rect, buf *Buffer) {
 			continue
 		}
 		l := LookOf(t, g.cursor == i, g.current == i, false, false)
-		omarchy.Fill(t, buf, cell, l.Fill)
+		sigmaos.Fill(t, buf, cell, l.Fill)
 		for dy := range TileH {
-			omarchy.Edges(t, buf, cell.X, cell.Y+dy, TileW, l.Border)
+			sigmaos.Edges(t, buf, cell.X, cell.Y+dy, TileW, l.Border)
 		}
 		if tile.avatar != nil {
 			aw, ah := tile.avatar.Size(t)
 			tile.avatar.Draw(t, rect(cell.X+(TileW-aw)/2, cell.Y, aw, ah), buf)
 		} else {
-			omarchy.TextCenter(t, buf, cell.X+1, cell.Y+1, TileW-2, tile.glyph, t.Fg())
+			sigmaos.TextCenter(t, buf, cell.X+1, cell.Y+1, TileW-2, tile.glyph, t.Fg())
 		}
-		lines := omarchy.WrapText(tile.label, TileW-2)
+		lines := sigmaos.WrapText(tile.label, TileW-2)
 		for n, line := range lines {
 			if n >= 2 {
 				break
 			}
 			if n == 1 && len(lines) > 2 {
-				line = omarchy.Fit(line+" "+strings.Join(lines[2:], " "), TileW-2)
+				line = sigmaos.Fit(line+" "+strings.Join(lines[2:], " "), TileW-2)
 			}
-			omarchy.TextCenter(t, buf, cell.X+1, cell.Y+2+n, TileW-2, line, bold(t.Fg(), l.Bold))
+			sigmaos.TextCenter(t, buf, cell.X+1, cell.Y+2+n, TileW-2, line, bold(t.Fg(), l.Bold))
 		}
 		if g.key != "" {
 			t.Hit(g.key+"-"+strconv.Itoa(i), cell)

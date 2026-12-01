@@ -8,5 +8,5 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 cargo build -q --release --manifest-path "$ROOT/tui/ratatui/Cargo.toml"
-echo "tui/ratatui/target/release/omarchy-ratatui-gallery"
-echo "tui/ratatui/target/release/omarchy-ratatui-live-test"
+echo "tui/ratatui/target/release/sigmaos-ratatui-gallery"
+echo "tui/ratatui/target/release/sigmaos-ratatui-live-test"

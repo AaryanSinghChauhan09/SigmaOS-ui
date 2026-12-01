@@ -1,9 +1,9 @@
-/* omarchy-gtk-headless: run a GTK program on a private broadway display nobody sees.
+/* sigmaos-gtk-headless: run a GTK program on a private broadway display nobody sees.
  *
- *   omarchy-gtk-headless [--scale N] CMD [ARGS...]
+ *   sigmaos-gtk-headless [--scale N] CMD [ARGS...]
  *
- * With OMARCHY_GTK_SNAP=out.png set, an app that made the one call (omarchy_gtk_init(),
- * Omarchy.init()) renders its first window there and exits: how the examples are rendered
+ * With SIGMAOS_GTK_SNAP=out.png set, an app that made the one call (sigmaos_gtk_init(),
+ * SigmaOS.init()) renders its first window there and exits: how the examples are rendered
  * in tests, in C, Python, GJS, Vala and Rust alike. The exit status is CMD's. */
 #include "headless.h"
 
@@ -20,7 +20,7 @@ main (int argc, char **argv)
     first = 3;
   }
   if (first >= argc) {
-    g_printerr ("usage: omarchy-gtk-headless [--scale N] CMD [ARGS...]\n");
+    g_printerr ("usage: sigmaos-gtk-headless [--scale N] CMD [ARGS...]\n");
     return 2;
   }
   if (!headless_start (scale))
@@ -30,7 +30,7 @@ main (int argc, char **argv)
   g_autoptr (GError) error = NULL;
   if (!g_spawn_sync (NULL, argv + first, env, G_SPAWN_SEARCH_PATH | G_SPAWN_CHILD_INHERITS_STDIN,
                      NULL, NULL, NULL, NULL, &status, &error)) {
-    g_printerr ("omarchy-gtk-headless: %s\n", error->message);
+    g_printerr ("sigmaos-gtk-headless: %s\n", error->message);
     headless_stop ();
     return 127;
   }

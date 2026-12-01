@@ -18,11 +18,11 @@ G_DEFINE_FINAL_TYPE (GalleryFrame, gallery_frame, GTK_TYPE_WIDGET)
 static void
 frame_snapshot (GtkWidget *w, GtkSnapshot *s)
 {
-  OmarchyTheme *theme = omarchy_theme_get_default ();
-  g_autoptr (GdkRGBA) track = omarchy_theme_get_paint_color (theme, "roles.track");
-  float hair = omarchy_theme_get_spacing (theme, "hairline");
+  SigmaOSTheme *theme = sigmaos_theme_get_default ();
+  g_autoptr (GdkRGBA) track = sigmaos_theme_get_paint_color (theme, "roles.track");
+  float hair = sigmaos_theme_get_spacing (theme, "hairline");
   float W = gtk_widget_get_width (w), H = gtk_widget_get_height (w);
-  float r = MIN (omarchy_theme_get_radius (theme), MIN (W, H) / 2);
+  float r = MIN (sigmaos_theme_get_radius (theme), MIN (W, H) / 2);
   GskRoundedRect rr;
   gsk_rounded_rect_init_from_rect (&rr, &GRAPHENE_RECT_INIT (0, 0, W, H), r);
   const float widths[4] = { hair, hair, hair, hair };
@@ -34,7 +34,7 @@ static void
 gallery_frame_init (GalleryFrame *self)
 {
   gtk_widget_set_can_target (GTK_WIDGET (self), FALSE);
-  g_signal_connect_object (omarchy_theme_get_default (), "repaint", G_CALLBACK (gtk_widget_queue_draw), self, G_CONNECT_SWAPPED);
+  g_signal_connect_object (sigmaos_theme_get_default (), "repaint", G_CALLBACK (gtk_widget_queue_draw), self, G_CONNECT_SWAPPED);
 }
 
 static void
@@ -46,17 +46,17 @@ gallery_frame_class_init (GalleryFrameClass *klass)
 static GtkWidget *
 sidebar (void)
 {
-  GtkWidget *w = omarchy_sidebar_new ();
-  OmarchySidebar *s = OMARCHY_SIDEBAR (w);
-  omarchy_sidebar_append_section (s, "Library");
-  omarchy_sidebar_append_item (s, "all", "All files", gallery_glyph (0xF024B));
-  omarchy_sidebar_append_item (s, "recent", "Recent", gallery_glyph (0xF02DA));
-  omarchy_sidebar_append_item (s, "starred", "Starred", gallery_glyph (0xF04CE));
-  omarchy_sidebar_append_item (s, "trash", "Trash", gallery_glyph (0xF0A7A));
-  omarchy_sidebar_append_section (s, "Places");
-  omarchy_sidebar_append_item (s, "documents", "Documents", gallery_glyph (0xF0219));
-  omarchy_sidebar_append_item (s, "downloads", "Downloads", gallery_glyph (0xF01DA));
-  omarchy_sidebar_set_selected_id (s, "recent");
+  GtkWidget *w = sigmaos_sidebar_new ();
+  SigmaOSSidebar *s = SIGMAOS_SIDEBAR (w);
+  sigmaos_sidebar_append_section (s, "Library");
+  sigmaos_sidebar_append_item (s, "all", "All files", gallery_glyph (0xF024B));
+  sigmaos_sidebar_append_item (s, "recent", "Recent", gallery_glyph (0xF02DA));
+  sigmaos_sidebar_append_item (s, "starred", "Starred", gallery_glyph (0xF04CE));
+  sigmaos_sidebar_append_item (s, "trash", "Trash", gallery_glyph (0xF0A7A));
+  sigmaos_sidebar_append_section (s, "Places");
+  sigmaos_sidebar_append_item (s, "documents", "Documents", gallery_glyph (0xF0219));
+  sigmaos_sidebar_append_item (s, "downloads", "Downloads", gallery_glyph (0xF01DA));
+  sigmaos_sidebar_set_selected_id (s, "recent");
   return w;
 }
 
@@ -65,21 +65,21 @@ gallery_section_layout (void)
 {
   GtkWidget *section = gallery_section ("Layout");
 
-  GtkWidget *split = omarchy_split_view_new ();
-  omarchy_split_view_append_sized (OMARCHY_SPLIT_VIEW (split), sidebar (), 200, 120, -1);
+  GtkWidget *split = sigmaos_split_view_new ();
+  sigmaos_split_view_append_sized (SIGMAOS_SPLIT_VIEW (split), sidebar (), 200, 120, -1);
   GtkWidget *empty = gallery_text ("No file selected", "body", "faint");
   gtk_widget_set_halign (empty, GTK_ALIGN_CENTER);
   gtk_widget_set_valign (empty, GTK_ALIGN_CENTER);
-  omarchy_split_view_append (OMARCHY_SPLIT_VIEW (split), empty);
+  sigmaos_split_view_append (SIGMAOS_SPLIT_VIEW (split), empty);
 
   GtkWidget *framed = gtk_overlay_new ();
   gtk_overlay_set_child (GTK_OVERLAY (framed), split);
   gtk_overlay_add_overlay (GTK_OVERLAY (framed), g_object_new (GALLERY_TYPE_FRAME, NULL));
   gallery_add (section, gallery_size (framed, 720, 220));
 
-  GtkWidget *calendar = omarchy_calendar_new (2026, 11);
-  omarchy_calendar_set_today (OMARCHY_CALENDAR (calendar), "2026-11-08");
-  omarchy_calendar_set_selected (OMARCHY_CALENDAR (calendar), "2026-11-14");
+  GtkWidget *calendar = sigmaos_calendar_new (2026, 11);
+  sigmaos_calendar_set_today (SIGMAOS_CALENDAR (calendar), "2026-11-08");
+  sigmaos_calendar_set_selected (SIGMAOS_CALENDAR (calendar), "2026-11-14");
   gallery_add (section, calendar);
   return section;
 }

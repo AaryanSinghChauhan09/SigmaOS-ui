@@ -7,8 +7,8 @@ GtkWidget *
 gallery_section_color (void)
 {
   GtkWidget *section = gallery_section ("Color");
-  GtkWidget *picker = omarchy_color_picker_new ();
-  omarchy_color_picker_set_color (OMARCHY_COLOR_PICKER (picker), "#7aa2f7");
+  GtkWidget *picker = sigmaos_color_picker_new ();
+  sigmaos_color_picker_set_color (SIGMAOS_COLOR_PICKER (picker), "#7aa2f7");
   gallery_add (section, gallery_size (picker, 300, 260));
   return section;
 }

@@ -1,6 +1,6 @@
 //! The `tokens` section (spec/gallery.md).
 
-use omarchy_rune::{Theme, border, color};
+use sigmaos_rune::{Theme, border, color};
 use rune::{El, col, el, row, text};
 
 use crate::State;

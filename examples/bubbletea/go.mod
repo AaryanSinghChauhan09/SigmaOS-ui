@@ -1,11 +1,11 @@
-module omarchy-ui-example-bubbletea
+module sigmaos-ui-example-bubbletea
 
 go 1.26.7
 
 require (
 	charm.land/bubbletea/v2 v2.1.1
 	charm.land/lipgloss/v2 v2.1.0
-	omarchy-ui/tui/bubbletea v0.0.0
+	sigmaos-ui/tui/bubbletea v0.0.0
 )
 
 require (
@@ -27,4 +27,4 @@ require (
 )
 
 // The kit from this checkout; an app elsewhere points this at its own clone.
-replace omarchy-ui/tui/bubbletea => ../../tui/bubbletea
+replace sigmaos-ui/tui/bubbletea => ../../tui/bubbletea

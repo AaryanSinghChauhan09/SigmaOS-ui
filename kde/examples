@@ -1,7 +1,7 @@
 #!/bin/bash
 
-# Build the KDE examples (examples/kde-*) against OmarchyWidgets installed into a staging prefix,
-# as an app would against the package: find_package(OmarchyWidgets) through CMAKE_PREFIX_PATH.
+# Build the KDE examples (examples/kde-*) against SigmaOSWidgets installed into a staging prefix,
+# as an app would against the package: find_package(SigmaOSWidgets) through CMAKE_PREFIX_PATH.
 # Each renders once, offscreen at 2x, in a fixture theme, to build/examples/<name>.png.
 # tools/bindings.d/kde.json runs this as the binding's "examples" test.
 
@@ -14,9 +14,9 @@ mkdir -p "$OUT"
 
 rm -rf "$STAGE"
 cmake --install "$ROOT/build/kde" --prefix "$STAGE" >/dev/null
-# The library finds libomarchy-theme where bin/build core staged it.
+# The library finds libsigmaos-theme where bin/build core staged it.
 export LD_LIBRARY_PATH="$STAGE/lib:$ROOT/build/ffi/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
-export OMARCHY_UI_THEME_DIR="$ROOT/fixtures/themes/tokyo-night" OMARCHY_UI_ROUNDING=0 OMARCHY_UI_REDUCE_MOTION=1
+export SIGMAOS_UI_THEME_DIR="$ROOT/fixtures/themes/tokyo-night" SIGMAOS_UI_ROUNDING=0 SIGMAOS_UI_REDUCE_MOTION=1
 export QT_FORCE_STDERR_LOGGING=1
 
 fail=0
@@ -27,7 +27,7 @@ for dir in "$ROOT"/examples/kde-*/; do
   rm -f "$png"
   if cmake -S "$dir" -B "$build" -G Ninja -DCMAKE_PREFIX_PATH="$STAGE" >"$OUT/$name.log" 2>&1 &&
     ninja -C "$build" >>"$OUT/$name.log" 2>&1 &&
-    exe="$(find "$build" -maxdepth 1 -type f -executable -name 'omarchy-*' | head -1)" && [[ -n $exe ]] &&
+    exe="$(find "$build" -maxdepth 1 -type f -executable -name 'sigmaos-*' | head -1)" && [[ -n $exe ]] &&
     timeout 60 "$exe" --snap "$png" >>"$OUT/$name.log" 2>&1 && [[ -s $png ]]; then
     echo "examples: $name rendered to ${png#"$ROOT"/}"
   else
@@ -35,11 +35,11 @@ for dir in "$ROOT"/examples/kde-*/; do
     fail=1
   fi
 done
-# The pkg-config route: the same Qt Widgets example, compiled by hand against omarchy-widgets.pc.
+# The pkg-config route: the same Qt Widgets example, compiled by hand against sigmaos-widgets.pc.
 exe="$ROOT/build/examples/kde-widgets-pkgconfig"
 if PKG_CONFIG_PATH="$STAGE/lib/pkgconfig:$ROOT/build/ffi/lib/pkgconfig" \
   c++ -std=c++17 -fPIC "$ROOT/examples/kde-widgets/main.cpp" -o "$exe" \
-  $(PKG_CONFIG_PATH="$STAGE/lib/pkgconfig:$ROOT/build/ffi/lib/pkgconfig" pkg-config --cflags --libs omarchy-widgets) 2>"$OUT/kde-widgets-pkgconfig.log" &&
+  $(PKG_CONFIG_PATH="$STAGE/lib/pkgconfig:$ROOT/build/ffi/lib/pkgconfig" pkg-config --cflags --libs sigmaos-widgets) 2>"$OUT/kde-widgets-pkgconfig.log" &&
   timeout 60 "$exe" --snap "$OUT/kde-widgets-pkgconfig.png" >>"$OUT/kde-widgets-pkgconfig.log" 2>&1 &&
   cmp -s "$OUT/kde-widgets-pkgconfig.png" "$OUT/kde-widgets.png"; then
   echo "examples: kde-widgets through pkg-config renders the same"

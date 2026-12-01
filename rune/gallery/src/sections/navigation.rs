@@ -1,7 +1,7 @@
 //! The `navigation` section (spec/gallery.md).
 
-use omarchy_rune::Theme;
-use omarchy_rune::ui::{Button, Heading, IconButton, IconRail, Tabs, Toolbar, toolbar_separator};
+use sigmaos_rune::Theme;
+use sigmaos_rune::ui::{Button, Heading, IconButton, IconRail, Tabs, Toolbar, toolbar_separator};
 use rune::{El, el, row, text};
 
 use crate::State;

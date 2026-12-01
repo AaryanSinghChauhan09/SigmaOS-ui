@@ -1,8 +1,8 @@
 //! The `data` section (spec/gallery.md): a Table and a Tree side by side.
 
-use omarchy_gpui::Paint;
-use omarchy_gpui::gpui::{prelude::*, *};
-use omarchy_gpui::ui::{Column, Table, Tree, TreeNode};
+use sigmaos_gpui::Paint;
+use sigmaos_gpui::gpui::{prelude::*, *};
+use sigmaos_gpui::ui::{Column, Table, Tree, TreeNode};
 
 use crate::Gallery;
 
@@ -51,7 +51,7 @@ pub fn build(g: &mut Gallery, _: &mut Window, cx: &mut Context<Gallery>) -> Vec<
     let file = |id: &'static str, label: &'static str| TreeNode::new(id, label).glyph("\u{f0219}");
     let open = |id: &str| d.expanded.iter().any(|e| e == id);
     let folder = |id: &'static str, label: &'static str| TreeNode::new(id, label).glyph(if open(id) { "\u{f0770}" } else { "\u{f024b}" });
-    let nodes = [folder("root", "omarchy-ui").children([
+    let nodes = [folder("root", "sigmaos-ui").children([
         folder("qt", "qt").children([file("qt/button", "Button.qml"), file("qt/table", "Table.qml")]),
         folder("rune", "rune").children([file("rune/lib", "lib.rs")]),
         folder("spec", "spec").children([file("spec/tokens", "tokens.md")]),

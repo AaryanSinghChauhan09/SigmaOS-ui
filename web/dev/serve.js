@@ -1,20 +1,20 @@
 #!/usr/bin/env node
-// The Omarchy theme for a plain browser page (or Tauri, or any Chromium shell without a preload):
-// a tiny dev server that follows `omarchy-theme --watch --state` and serves it as Server-Sent
+// The SigmaOS theme for a plain browser page (or Tauri, or any Chromium shell without a preload):
+// a tiny dev server that follows `sigmaos-theme --watch --state` and serves it as Server-Sent
 // Events, beside static files.
 //
 //   node web/dev/serve.js [--root DIR] [--port 7357] [--host 127.0.0.1] [--open PATH]
 //
-//   GET /omarchy/events              text/event-stream: the state now, then one event per change
-//   GET /omarchy/state               the state now, as JSON
-//   GET /omarchy/icons?size=N&names=a,b   { a: "/omarchy/icon/…", b: null } by the core's lookup
-//   GET /omarchy/icon/<n>            an icon file the lookup returned (nothing else is readable)
+//   GET /sigmaos/events              text/event-stream: the state now, then one event per change
+//   GET /sigmaos/state               the state now, as JSON
+//   GET /sigmaos/icons?size=N&names=a,b   { a: "/sigmaos/icon/…", b: null } by the core's lookup
+//   GET /sigmaos/icon/<n>            an icon file the lookup returned (nothing else is readable)
 //   GET /…                           files under --root (default: the current directory)
 //
-// In the page: <meta name="omarchy-events" content="/omarchy/events"> and import "@omarchy/ui",
-// or call connectOmarchy("/omarchy/events"). It binds to 127.0.0.1 only: it is a development aid.
+// In the page: <meta name="sigmaos-events" content="/sigmaos/events"> and import "@sigmaos/ui",
+// or call connectSigmaOS("/sigmaos/events"). It binds to 127.0.0.1 only: it is a development aid.
 //
-// From your own Node server: import { omarchyHandler } from "@omarchy/ui/dev-server" and call it
+// From your own Node server: import { sigmaosHandler } from "@sigmaos/ui/dev-server" and call it
 // first in your request handler (it returns false for URLs it doesn't own).
 
 import { spawn } from "node:child_process";
@@ -31,10 +31,10 @@ const TYPES = {
 };
 
 /**
- * A request handler for the /omarchy/* routes, following the theme from its first call.
+ * A request handler for the /sigmaos/* routes, following the theme from its first call.
  * `(req, res) => boolean`: true when it answered.
  */
-export function omarchyHandler({ env = process.env, bin } = {}) {
+export function sigmaosHandler({ env = process.env, bin } = {}) {
   let state = readState({ env, bin });
   const clients = new Set();
   const icons = []; // paths handed out, by index
@@ -50,20 +50,20 @@ export function omarchyHandler({ env = process.env, bin } = {}) {
 
   const handler = (req, res) => {
     const url = new URL(req.url, "http://localhost");
-    if (!url.pathname.startsWith("/omarchy/")) return false;
-    if (url.pathname === "/omarchy/events") {
+    if (!url.pathname.startsWith("/sigmaos/")) return false;
+    if (url.pathname === "/sigmaos/events") {
       res.writeHead(200, { "content-type": "text/event-stream", "cache-control": "no-store", connection: "keep-alive" });
       res.write(`data: ${JSON.stringify(state)}\n\n`);
       clients.add(res);
       req.on("close", () => clients.delete(res));
       return true;
     }
-    if (url.pathname === "/omarchy/state") {
+    if (url.pathname === "/sigmaos/state") {
       res.writeHead(200, { "content-type": "application/json", "cache-control": "no-store" });
       res.end(JSON.stringify(state));
       return true;
     }
-    if (url.pathname === "/omarchy/icons") {
+    if (url.pathname === "/sigmaos/icons") {
       const size = Number(url.searchParams.get("size")) || 48;
       const names = String(url.searchParams.get("names") || "").split(",").filter(Boolean).slice(0, 256);
       const found = lookupIcons(size, names, { env, bin });
@@ -77,13 +77,13 @@ export function omarchyHandler({ env = process.env, bin } = {}) {
           iconIndex.set(p, icons.length);
           icons.push(p);
         }
-        out[n] = `/omarchy/icon/${iconIndex.get(p)}${extname(p)}`;
+        out[n] = `/sigmaos/icon/${iconIndex.get(p)}${extname(p)}`;
       }
       res.writeHead(200, { "content-type": "application/json", "cache-control": "no-store" });
       res.end(JSON.stringify(out));
       return true;
     }
-    const m = /^\/omarchy\/icon\/(\d+)/.exec(url.pathname);
+    const m = /^\/sigmaos\/icon\/(\d+)/.exec(url.pathname);
     if (m && icons[Number(m[1])]) {
       const p = icons[Number(m[1])];
       res.writeHead(200, { "content-type": TYPES[extname(p).toLowerCase()] || "application/octet-stream" });
@@ -121,9 +121,9 @@ function serveFile(root, req, res) {
 /** Start the dev server. Resolves to { server, port, url, stop }. */
 export function serve({ root = process.cwd(), port = 7357, host = "127.0.0.1", env = process.env } = {}) {
   const dir = resolve(root);
-  const omarchy = omarchyHandler({ env });
+  const sigmaos = sigmaosHandler({ env });
   const server = createServer((req, res) => {
-    if (!omarchy(req, res)) serveFile(dir, req, res);
+    if (!sigmaos(req, res)) serveFile(dir, req, res);
   });
   return new Promise((ok, fail) => {
     server.once("error", fail);
@@ -134,7 +134,7 @@ export function serve({ root = process.cwd(), port = 7357, host = "127.0.0.1", e
         port: p,
         url: `http://${host}:${p}`,
         stop() {
-          omarchy.stop();
+          sigmaos.stop();
           server.closeAllConnections();
           server.close();
         },
@@ -153,7 +153,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     port: Number(opt("--port", "7357")),
     host: opt("--host", "127.0.0.1"),
   });
-  console.log(`omarchy: serving ${s.url} (events at ${s.url}/omarchy/events)`);
+  console.log(`sigmaos: serving ${s.url} (events at ${s.url}/sigmaos/events)`);
   if (open) spawn("xdg-open", [s.url + open], { stdio: "ignore", detached: true }).unref();
   const stop = () => {
     s.stop();

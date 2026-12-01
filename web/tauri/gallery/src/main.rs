@@ -1,18 +1,18 @@
 //! The web gallery (web/gallery, spec/gallery.md) in a real Tauri v2 app on WebKitGTK, adopting
-//! the theme the way any Tauri app does: `.plugin(tauri_plugin_omarchy::init())`.
+//! the theme the way any Tauri app does: `.plugin(tauri_plugin_sigmaos::init())`.
 //!
-//!   omarchy-tauri-gallery                         a window following the desktop
-//!   omarchy-tauri-gallery --list-sections         the sections, one per line, in order
-//!   omarchy-tauri-gallery --snap out.png --section buttons --size 760x400 --scale 2
+//!   sigmaos-tauri-gallery                         a window following the desktop
+//!   sigmaos-tauri-gallery --list-sections         the sections, one per line, in order
+//!   sigmaos-tauri-gallery --snap out.png --section buttons --size 760x400 --scale 2
 //!                                                 one section to a PNG, on a private broadway
 //!                                                 display (no window on the desktop)
-//!   omarchy-tauri-gallery --drive PAGE [--size WxH] [--scale N]
+//!   sigmaos-tauri-gallery --drive PAGE [--size WxH] [--scale N]
 //!                                                 PAGE (a path under web/) headless, driven over
 //!                                                 stdio by web/lib/tauri.js: one JSON request per
 //!                                                 line in, one answer per line out
 //!
 //! Pages come from web/ itself through the gallery's own `gallery:` protocol, so an edit to the
-//! kit shows up without a rebuild. `$OMARCHY_WEB_DIR` overrides where web/ is.
+//! kit shows up without a rebuild. `$SIGMAOS_WEB_DIR` overrides where web/ is.
 
 use std::borrow::Cow;
 use std::io::{BufRead, Write};
@@ -24,7 +24,7 @@ use std::sync::Arc;
 use std::sync::atomic::{AtomicU32, Ordering};
 
 use tauri::{WebviewUrl, WebviewWindowBuilder};
-use tauri_plugin_omarchy::{OmarchyExt, snap};
+use tauri_plugin_sigmaos::{SigmaOSExt, snap};
 
 const ORDER_JS: &str = include_str!("../../../gallery/order.js");
 
@@ -34,7 +34,7 @@ fn sections() -> Vec<String> {
 }
 
 fn web_dir() -> PathBuf {
-    if let Some(d) = std::env::var_os("OMARCHY_WEB_DIR") {
+    if let Some(d) = std::env::var_os("SIGMAOS_WEB_DIR") {
         return PathBuf::from(d);
     }
     // The checkout this binary was built in: web/tauri/target/release/… → web/
@@ -52,7 +52,7 @@ fn main() {
     let value = |name: &str| args.iter().position(|a| a == name).and_then(|i| args.get(i + 1)).cloned();
     if has("--help") || has("-h") {
         println!(
-            "usage: omarchy-tauri-gallery [--list-sections | --snap OUT [--section NAME] [--size WxH] [--scale N] | --drive PAGE [--size WxH] [--scale N]]"
+            "usage: sigmaos-tauri-gallery [--list-sections | --snap OUT [--section NAME] [--size WxH] [--scale N] | --drive PAGE [--size WxH] [--scale N]]"
         );
         return;
     }
@@ -62,7 +62,7 @@ fn main() {
     }
     let section = value("--section").unwrap_or_default();
     if !section.is_empty() && !sections().contains(&section) {
-        eprintln!("omarchy-tauri-gallery: no section {section} (--list-sections)");
+        eprintln!("sigmaos-tauri-gallery: no section {section} (--list-sections)");
         std::process::exit(1);
     }
     let drive = value("--drive");
@@ -86,7 +86,7 @@ fn main() {
                 Some(d)
             }
             Err(e) => {
-                eprintln!("omarchy-tauri-gallery: {e}");
+                eprintln!("sigmaos-tauri-gallery: {e}");
                 std::process::exit(1);
             }
         }
@@ -111,7 +111,7 @@ fn main() {
     };
 
     let mut builder = tauri::Builder::default()
-        .plugin(tauri_plugin_omarchy::init())
+        .plugin(tauri_plugin_sigmaos::init())
         .register_asynchronous_uri_scheme_protocol("gallery", move |_ctx, request, responder| {
             responder.respond(serve_file(&root, request.uri().path()));
         });
@@ -121,7 +121,7 @@ fn main() {
     let app = builder
         .setup(move |app| {
             let win = WebviewWindowBuilder::new(app, "main", WebviewUrl::CustomProtocol(url))
-                .title("Omarchy UI · Tauri")
+                .title("SigmaOS UI · Tauri")
                 .inner_size(w, h)
                 .decorations(!headless)
                 .build()?;
@@ -131,7 +131,7 @@ fn main() {
                 // The Rust side's changed hook, for the tests ({"host":true}).
                 let changes = Arc::new(AtomicU32::new(0));
                 let counter = changes.clone();
-                app.omarchy().on_change(move |_| {
+                app.sigmaos().on_change(move |_| {
                     counter.fetch_add(1, Ordering::SeqCst);
                 });
                 std::thread::spawn(move || {
@@ -142,7 +142,7 @@ fn main() {
             Ok(())
         })
         .build(tauri::generate_context!())
-        .expect("omarchy-tauri-gallery: tauri");
+        .expect("sigmaos-tauri-gallery: tauri");
     let mut display = display;
     app.run(move |_, event| {
         if let tauri::RunEvent::Exit = event {
@@ -212,7 +212,7 @@ fn percent_decode(s: &str) -> String {
 ///   {"id":3,"size":[w,h]}             → {"id":3,"ok":true}
 ///   {"id":4,"reload":true}            → {"id":4,"ok":true} once the page has loaded again
 ///   {"id":5,"host":true}              → {"id":5,"ok":{"revision":1,"changes":1,"background":"#…"}}:
-///                                       the Rust side (app.omarchy() and its on_change)
+///                                       the Rust side (app.sigmaos() and its on_change)
 /// Starts with {"ready":true} once the page has loaded. Ends at EOF.
 fn drive_page<R: tauri::Runtime>(webview: &tauri::Webview<R>, (w, h): (f64, f64), changes: &AtomicU32) {
     let print = |v: serde_json::Value| {
@@ -240,7 +240,7 @@ fn drive_page<R: tauri::Runtime>(webview: &tauri::Webview<R>, (w, h): (f64, f64)
         {
             snap::resize(webview, w, h).map(|_| serde_json::Value::Bool(true))
         } else if req.get("host").is_some() {
-            let o = webview.omarchy();
+            let o = webview.sigmaos();
             Ok(serde_json::json!({
                 "revision": o.revision(),
                 "changes": changes.load(Ordering::SeqCst),

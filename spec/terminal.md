@@ -2,7 +2,7 @@
 
 How the token contract ([`tokens.md`](tokens.md)) and every component ([`components.md`](components.md), [`components/`](components/)) map onto a terminal's cell grid, so Ratatui (Rust, the reference), Bubble Tea + Lip Gloss (Go) and Textual (Python) draw the same cells. The GUI specs say what a component is; this file says what it is in cells. Where the two disagree, this file wins for terminal bindings.
 
-The reference implementation is `tui/ratatui` (`omarchy-ratatui`, the gallery `omarchy-ratatui-gallery`). When this file and Ratatui disagree, one of them is a bug: fix it here first, then in Ratatui, and `bin/review` shows every other terminal binding against it, cell by cell.
+The reference implementation is `tui/ratatui` (`sigmaos-ratatui`, the gallery `sigmaos-ratatui-gallery`). When this file and Ratatui disagree, one of them is a bug: fix it here first, then in Ratatui, and `bin/review` shows every other terminal binding against it, cell by cell.
 
 ## The grid
 
@@ -19,11 +19,11 @@ One cell is one column × one row of the terminal's single font at its single si
 
 | Depth | When | Written as |
 |---|---|---|
-| 24-bit | `COLORTERM` is `truecolor` or `24bit` (every Omarchy terminal) | `38;2;r;g;b` / `48;2;r;g;b` |
+| 24-bit | `COLORTERM` is `truecolor` or `24bit` (every SigmaOS terminal) | `38;2;r;g;b` / `48;2;r;g;b` |
 | 256 | else `TERM` contains `256color` | `38;5;n` / `48;5;n`, n in 16–255 only |
 | 16 | otherwise | `30–37`, `90–97`, `40–47`, `100–107`, `39`, `49`, and `2` (faint) |
 
-`OMARCHY_UI_COLORS` = `24bit` (or `truecolor`), `256` or `16` overrides the detection. Snapshots are always 24-bit.
+`SIGMAOS_UI_COLORS` = `24bit` (or `truecolor`), `256` or `16` overrides the detection. Snapshots are always 24-bit.
 
 ### Compositing
 
@@ -37,7 +37,7 @@ That is `round((top × a + under × (255 − a)) / 255)` exactly, the core's `Rg
 
 ### The page is the terminal's
 
-**The theme background is never painted.** After a frame is drawn, every cell whose background equals `palette.background` (as composited, so exactly the theme background) is written with the default background (`49`): the terminal shows its own, Omarchy-themed background, with its opacity. Surfaces whose background is the theme's (Card, Menu, Tooltip, Toast, Dialog, the popups) therefore clear their cells to the default background rather than painting them; they are visible by their border. What does paint: the controls' fills (normal, hover, focus, pressed, selected), tones (badges, trim handles, toned fills), the scrim's effect on what is under it, swatches and picker pixels, and any surface background that differs from `palette.background`.
+**The theme background is never painted.** After a frame is drawn, every cell whose background equals `palette.background` (as composited, so exactly the theme background) is written with the default background (`49`): the terminal shows its own, SigmaOS-themed background, with its opacity. Surfaces whose background is the theme's (Card, Menu, Tooltip, Toast, Dialog, the popups) therefore clear their cells to the default background rather than painting them; they are visible by their border. What does paint: the controls' fills (normal, hover, focus, pressed, selected), tones (badges, trim handles, toned fills), the scrim's effect on what is under it, swatches and picker pixels, and any surface background that differs from `palette.background`.
 
 ### 256 colors
 
@@ -45,7 +45,7 @@ Each composited color becomes the xterm-256 index in 16–255 nearest by squared
 
 ### 16 colors
 
-The terminal's own 16 colors are the theme's (Omarchy themes every terminal), so the 16-color mode names roles by ANSI index instead of mapping RGB. Each composited color is matched to the nearest entry of the role tables below, computed from the current tokens (composited over the theme background), exact matches first, ties to the earlier entry:
+The terminal's own 16 colors are the theme's (SigmaOS themes every terminal), so the 16-color mode names roles by ANSI index instead of mapping RGB. Each composited color is matched to the nearest entry of the role tables below, computed from the current tokens (composited over the theme background), exact matches first, ties to the earlier entry:
 
 | Ink role (foreground) | Written | Fill role (background) | Written |
 |---|---|---|---|
@@ -66,11 +66,11 @@ Ink that lands on the same index as its cell's background is written as `39`. Th
 
 ### Fades
 
-A theme switch fades every color over `motion.theme` (280 ms) on `motion.ease` (`cubic-bezier(0.25, 0.1, 0.25, 1)`), per channel in sRGB, by redrawing ([`following.md`](following.md)): the binding interpolates the tokens (as `omarchy-gpui`'s `mix_tokens` does) and draws every frame from the interpolated set, at least 60 frames a second while it runs, landing exactly on the new tokens. Only at 24-bit: at 256 and 16 colors, under reduced motion and on the first frame, the new colors land at once. Layout never fades (there is nothing in cells that could).
+A theme switch fades every color over `motion.theme` (280 ms) on `motion.ease` (`cubic-bezier(0.25, 0.1, 0.25, 1)`), per channel in sRGB, by redrawing ([`following.md`](following.md)): the binding interpolates the tokens (as `sigmaos-gpui`'s `mix_tokens` does) and draws every frame from the interpolated set, at least 60 frames a second while it runs, landing exactly on the new tokens. Only at 24-bit: at 256 and 16 colors, under reduced motion and on the first frame, the new colors land at once. Layout never fades (there is nothing in cells that could).
 
 ## Metrics
 
-Font sizes and the `[spacing]` scale don't apply: the terminal owns the font and its size (`omarchy display text size` changes the GUI, not the grid). Spacing tokens map to fixed cells:
+Font sizes and the `[spacing]` scale don't apply: the terminal owns the font and its size (`sigmaos display text size` changes the GUI, not the grid). Spacing tokens map to fixed cells:
 
 | Tokens (px at scale 1) | Columns | Rows |
 |---|---|---|
@@ -98,7 +98,7 @@ The `[controls]` ladder, **pressed > focus > hover-cursor > selected > normal**,
 
 - **The control frame.** A one-row control spans `[edge][pad] content [pad][edge]`. The **fill** covers all its cells (edges included). The **edges** are its first and last cell: `▏` (U+258F, LEFT ONE EIGHTH BLOCK) and `▕` (U+2595, RIGHT ONE EIGHTH BLOCK) in the state's border color, so the border is a thin line on the control's outer sides. A control reserves its edge cells whenever any of its states shows a border (so a state change never relayouts); when the current state shows none, the edge cells are just fill.
 - **normal**: `controls.normal.fill`, edges in `controls.normal.border` when the control is bordered at rest (bordered buttons, inputs, dropdowns, keycaps).
-- **hover-cursor and focus**: `controls.hover.fill` (`controls.focus.fill` for real focus), edges in their border. The keyboard cursor and focus look like hover: keyboard first. Pointer hover where the terminal reports motion (every Omarchy terminal does, with mouse reporting on).
+- **hover-cursor and focus**: `controls.hover.fill` (`controls.focus.fill` for real focus), edges in their border. The keyboard cursor and focus look like hover: keyboard first. Pointer hover where the terminal reports motion (every SigmaOS terminal does, with mouse reporting on).
 - **selected**: `controls.selected.fill`, its border (width 0 by default: no edges), the label **bold** in `controls.selected.text`.
 - **pressed**: `controls.pressed.fill` while the mouse button is down.
 - **Accent marks only what is chosen**: checks, the chosen radio, a menu's cursor text, the selected tab's rule, the selected rail item, today, handles and the playhead. **Urgent** only what destroys.
@@ -119,7 +119,7 @@ Nothing is uppercased except where the GUI spec uppercases (Hero's status line, 
 
 ## Icons
 
-The kit's glyphs are Nerd Font codepoints and work as they are (Omarchy's monospace is JetBrainsMono Nerd Font): a glyph is one cell, followed by a space (two spaces before a ListRow's title). Freedesktop icons by name don't exist in a terminal: an Avatar given only an icon name draws its glyph if it has one, else its initial, exactly as when the GUI lookup finds nothing. Terminal bindings register `"icons": "none"`.
+The kit's glyphs are Nerd Font codepoints and work as they are (SigmaOS's monospace is JetBrainsMono Nerd Font): a glyph is one cell, followed by a space (two spaces before a ListRow's title). Freedesktop icons by name don't exist in a terminal: an Avatar given only an icon name draws its glyph if it has one, else its initial, exactly as when the GUI lookup finds nothing. Terminal bindings register `"icons": "none"`.
 
 Images (Avatar pictures) are drawn in half-block pixels: each cell is `▀` with the upper pixel as ink and the lower as background, so a `w` × `h` cell area shows `w` × `2h` pixels. The pixel `(i, j)` of a `W` × `H` picture scaled to `w` × `2h` is the box `x ∈ [floor(i·W/w), max(floor((i+1)·W/w), that + 1))`, likewise for y, averaged with alpha weighting: color `round(Σ c·a / Σ a)`, alpha `round(Σ a / n)` (integer halves round up), then composited over the theme background. `round` avatars clear the pixels whose center lies outside the circle inscribed in the pixel grid.
 
@@ -129,7 +129,7 @@ Images (Avatar pictures) are drawn in half-block pixels: each cell is `▀` with
 - **Spinner**: turning is the braille frames `⠋ ⠙ ⠹ ⠸ ⠼ ⠴ ⠦ ⠧ ⠇ ⠏`, one every 90 ms (a turn in 900 ms, `frame = (ms mod 900) / 90`); pulse is the glyph (`󰦖` U+F0996) at opacity `0.5 + 0.5 × ease((ms mod 840) / 420, mirrored)` on `cubic-bezier(0.42, 0, 0.58, 1)`. Still (reduced motion, snapshots): frame 0, and the pulse at 0.5.
 - **Indeterminate ProgressBar**: a segment `round(w / 4)` wide whose start is `round(−seg + (w + seg) × ease(p))`, `p = (ms mod 1400) / 1400`, same curve, clipped. Still: `[round(3w/8), round(3w/8) + round(w/4))`.
 - Everything else (Tabs' underline, the rail's bar, the press give) moves in one step: cells can't slide.
-- Snapshots, `bin/review` and the live tests run with `OMARCHY_UI_REDUCE_MOTION=1` except where they test the fade.
+- Snapshots, `bin/review` and the live tests run with `SIGMAOS_UI_REDUCE_MOTION=1` except where they test the fade.
 
 ## Components
 
@@ -250,13 +250,13 @@ Every section is **96 columns** wide and its natural height tall (the reference 
 |---|---|---|
 | `buttons` | 96 × 7 | `row(1)`: Plain; Bordered; Hover (bordered, cursor); Selected (bordered, selected); Icon (bordered, `` F013); IconButton `` F011 bordered; IconButton `` F021 bordered, cursor. ButtonGroup Left/Center/Right, Center selected. |
 | `toggles` | 96 × 11 | `row(2)` of four ToggleSwitches: off, on, off + cursor, on + cursor. Toggle Wi-Fi / Connected to Basecamp, on, w 45. Toggle Bluetooth / Off, off, cursor, w 45. |
-| `inputs` | 96 × 8 | `row(1)`: TextField placeholder "Search…" w 28; "Omarchy" w 28; "Hovered" cursor w 28. `row(2)`: NumberField "Gaps" 10 (0–40) w 15; Dropdown "Theme" Tokyo Night w 30. |
+| `inputs` | 96 × 8 | `row(1)`: TextField placeholder "Search…" w 28; "SigmaOS" w 28; "Hovered" cursor w 28. `row(2)`: NumberField "Gaps" 10 (0–40) w 15; Dropdown "Theme" Tokyo Night w 30. |
 | `slider` | 96 × 7 | Slider 0.35 w 45. Slider 0.75 with 5 notches w 45. |
-| `surfaces` | 96 × 34 | `row(2)`: Card "Network" w 38 (Toggle Wi-Fi / Basecamp on w 32, Separator 32, MenuRows Basecamp checked, Basecamp Guest highlighted, Coffee Shop, w 32, no gap); `col(1)`: Tooltip "Restart Wi-Fi", and a 43 × 11 box holding ConfirmDialog "Remove the Coffee Shop network?" (w 39) centered over the scrim. `row(2)`: Pane Layers / 3 items, divider left, action IconButton `` F067, w 30, MenuRows Background, Title (checked), Logo w 25; Pane Night light / Sunset to sunrise, bordered, action ToggleSwitch on, w 30, SettingRow "Strength" with a Slider 0.6 w 13 (row w 24). `row(2)`: `col(1)` Heading Settings / Omarchy (display) w 30, Heading Appearance / Theme, font and rounding (heading) w 30; `col(1)` Heading Frame with a trailing IconButton `` F141 w 30, Heading notes.md / ~/Documents centered w 30. |
+| `surfaces` | 96 × 34 | `row(2)`: Card "Network" w 38 (Toggle Wi-Fi / Basecamp on w 32, Separator 32, MenuRows Basecamp checked, Basecamp Guest highlighted, Coffee Shop, w 32, no gap); `col(1)`: Tooltip "Restart Wi-Fi", and a 43 × 11 box holding ConfirmDialog "Remove the Coffee Shop network?" (w 39) centered over the scrim. `row(2)`: Pane Layers / 3 items, divider left, action IconButton `` F067, w 30, MenuRows Background, Title (checked), Logo w 25; Pane Night light / Sunset to sunrise, bordered, action ToggleSwitch on, w 30, SettingRow "Strength" with a Slider 0.6 w 13 (row w 24). `row(2)`: `col(1)` Heading Settings / SigmaOS (display) w 30, Heading Appearance / Theme, font and rounding (heading) w 30; `col(1)` Heading Frame with a trailing IconButton `` F141 w 30, Heading notes.md / ~/Documents centered w 30. |
 | `lists` | 96 × 25 | ScrollArea w 53, 7 rows, the nine ListRows of `lists.md` (w 53; cursor on row 1, Basecamp current; Messages leads with a small Avatar and trails a filled accent Badge "3"; Headphones trails a bare ToggleSwitch on; Office with the action cursor). Three rows with trailing glyphs (w 53, no gap). Hero Wi-Fi w 53 (trailing ToggleSwitch on). Hero Bluetooth (error, glyph at 0.5) w 53. KeyValue, 2 columns. |
-| `tiles` | 96 × 25 | `row(1)` of Badges New, 3 (accent filled), 12 (urgent filled), Online (success), Low (warning), Offline (urgent). `row(2)`: StatusDots success, warning, urgent, muted, accent (`row(1)`), then medium Avatars Ryan (round, success), the picture (warning), glyph `󰒋` F048B (urgent). `row(2)` of Avatars: ada small, Basecamp, Omarchy large round, glyph `󰚩` F06A9, the picture small, medium round, large, and Missing (no picture: "M"). `row(2)` of Avatars by icon name, which draw their initials (Files, Terminal, Firefox, Chromium small, Steam large, Btop small) and Nothing with glyph `` F120. TileGrid of 4 columns (Browser under the cursor; Photos the picture). |
+| `tiles` | 96 × 25 | `row(1)` of Badges New, 3 (accent filled), 12 (urgent filled), Online (success), Low (warning), Offline (urgent). `row(2)`: StatusDots success, warning, urgent, muted, accent (`row(1)`), then medium Avatars Ryan (round, success), the picture (warning), glyph `󰒋` F048B (urgent). `row(2)` of Avatars: ada small, Basecamp, SigmaOS large round, glyph `󰚩` F06A9, the picture small, medium round, large, and Missing (no picture: "M"). `row(2)` of Avatars by icon name, which draw their initials (Files, Terminal, Firefox, Chromium small, Steam large, Btop small) and Nothing with glyph `` F120. TileGrid of 4 columns (Browser under the cursor; Photos the picture). |
 | `progress` | 96 × 12 | `row(2)` of Meters w 28 with markers 0.5 and 0.8: 0.2; 0.65; 0.92 alarming. Meter 0.65 Battery / 65% w 45. `row(2)`: ProgressBar 0.4 w 43; indeterminate w 43. `row(2)`: Spinner, Spinner, Spinner pulse, Spinner pulse. |
-| `messages` | 96 × 26 | `row(2)` of two 44 × 9 boxes, each centering an EmptyState w 44: panel `󰖪` F05AA No networks found / Turn on Wi-Fi to scan / Scan; overlay `󰅌` F014C Clipboard is empty / Copy something to see it here. Four dismissible Banners w 92, 1 row apart: info "Omarchy 3.2 is available" with Update; success "Backup finished"; warning "Battery is low (12%)"; error "Could not reach the update server". Toast `󰄬` Export finished / omarchy-demo.mp4 · 42 MB / Open, countdown 0.6, w 45. |
+| `messages` | 96 × 26 | `row(2)` of two 44 × 9 boxes, each centering an EmptyState w 44: panel `󰖪` F05AA No networks found / Turn on Wi-Fi to scan / Scan; overlay `󰅌` F014C Clipboard is empty / Copy something to see it here. Four dismissible Banners w 92, 1 row apart: info "SigmaOS 3.2 is available" with Update; success "Backup finished"; warning "Battery is low (12%)"; error "Could not reach the update server". Toast `󰄬` Export finished / sigmaos-demo.mp4 · 42 MB / Open, countdown 0.6, w 45. |
 | `menus` | 96 × 26 | `row(2)`: the Menu and ContextMenu of `navigation.md` (cursor on Open…; none on the ContextMenu), Tooltip "Save" with Ctrl+S. `row(1)` of Keycaps Super, Ctrl, Alt, Shift, Tab, Esc, Enter, Backspace, Up, Space, K. KeyCombo Ctrl+Shift+P (its own row: 96 columns don't hold both). ShortcutSheet, 2 columns. |
 | `navigation` | 96 × 15 | Toolbar w 92: leading IconButtons `` F032, `` F033 (cursor), `` F0CD, separator, `` F0CA, `` F0CB, separator, `` F03E, `` F0C1; center Heading notes.md centered; trailing bordered Button Share; overflow. Tabs General, Display (selected), Audio (cursor), Network, w 92. `row(2)`: IconRail of five (Search selected), a 40 × 5 box with "Search" centered in `textDim`. |
 | `forms` | 96 × 24 | SettingRows w 60, no gap: Night light / Warm the screen after sunset + ToggleSwitch on; Theme / Applies to every app + Dropdown w 23; Gaps / Space between windows + NumberField w 15. `row(4)`: Checkboxes, no gap (Show seconds; Show date checked; Show weekday cursor; Show week number disabled; Twelve-hour clock / Show AM and PM checked), RadioGroup Top/Bottom/Hidden (Bottom). `row(1)` of PasswordFields w 28: empty "Password"; "hunter22" revealable; "letmein" with "Wrong password, try again". TextArea w 60, the three lines. |
@@ -276,22 +276,22 @@ A terminal gallery's `--snap out.ans --section NAME --size COLSxROWS` writes the
 
 - UTF-8, exactly ROWS lines, each ending in `\n`; each line exactly COLS columns wide (Widths, above). `--size COLSx0` means the section's natural height; a given ROWS crops or pads with blank default cells; COLS defaults to 96.
 - Only SGR sequences (`ESC [ … m`). Every line starts in the default state.
-- 24-bit colors only (`38;2;r;g;b`, `48;2;r;g;b`), `39`/`49` for the defaults, attributes `1` bold, `2` faint, `3` italic, `4` underline, `7` reverse, `9` crossed out. Rendered as the theme was resolved under the caller's `OMARCHY_UI_*` (reduced motion: no fade, still spinners), after the "page is the terminal's" rule.
+- 24-bit colors only (`38;2;r;g;b`, `48;2;r;g;b`), `39`/`49` for the defaults, attributes `1` bold, `2` faint, `3` italic, `4` underline, `7` reverse, `9` crossed out. Rendered as the theme was resolved under the caller's `SIGMAOS_UI_*` (reduced motion: no fade, still spinners), after the "page is the terminal's" rule.
 - **Canonical form** (what Ratatui writes; a binding should write it too, so snapshots compare byte for byte): per cell, left to right (a wide character's second column writes nothing), compute the style (fg, bg, bold, faint, italic, underline, reverse, crossed). A space with none of underline, reverse, crossed is normalized to the default foreground and no bold, faint or italic. When the style differs from the previous cell's (a line starts from the default), write `ESC[0`, then `;1`, `;2`, `;3`, `;4`, `;7`, `;9` for the attributes set, `;38;2;r;g;b` unless the foreground is the default, `;48;2;r;g;b` unless the background is, then `m` (`ESC[0m` alone for the default style); then the cell's text. At the end of a line whose last style isn't the default, `ESC[0m`; then `\n`.
 
-`target/release/omarchy-ansi` (`crates/omarchy-ansi`, built by `bin/build core`) is the shared tool:
+`target/release/sigmaos-ansi` (`crates/sigmaos-ansi`, built by `bin/build core`) is the shared tool:
 
 | Command | Does |
 |---|---|
-| `omarchy-ansi check IN.ans [--size CxR]` | Parses strictly (`ok CxR`, else exit 1 and why) |
-| `omarchy-ansi size IN.ans` | Prints `CxR` |
-| `omarchy-ansi canon IN.ans` | Prints the canonical form (compare it with your file) |
-| `omarchy-ansi png IN.ans OUT.png [--scale 2] [--font-size 12]` | Renders it (below) |
-| `omarchy-ansi diff A.ans B.ans [--png D.png]` | Prints `{"cols","rows","sizeMatches","differing","total","percent"}`; `--png` writes the differing cells as a translucent overlay |
+| `sigmaos-ansi check IN.ans [--size CxR]` | Parses strictly (`ok CxR`, else exit 1 and why) |
+| `sigmaos-ansi size IN.ans` | Prints `CxR` |
+| `sigmaos-ansi canon IN.ans` | Prints the canonical form (compare it with your file) |
+| `sigmaos-ansi png IN.ans OUT.png [--scale 2] [--font-size 12]` | Renders it (below) |
+| `sigmaos-ansi diff A.ans B.ans [--png D.png]` | Prints `{"cols","rows","sizeMatches","differing","total","percent"}`; `--png` writes the differing cells as a translucent overlay |
 
 **The cell diff** compares effective cells: the text, the foreground and background with defaults resolved to the palette and reverse applied, and bold, faint, italic, underline, crossed; a space without underline or crossed compares only its background. Cells outside the smaller grid count as differing.
 
-**The renderer** draws every terminal binding through one rasterizer, so review differences are real cell differences: the core's resolved monospace face (fontconfig, honoring `OMARCHY_UI_FONT_FAMILY`; bold and italic faces by `fc-match "<family>:style=Bold"`; a missing glyph from `fc-match ":charset=<hex>"`), at `font-size × scale` px (12 × 2: cells 14 × 32 px for JetBrainsMono Nerd Font), cell width the advance of `M`, height `ceil(ascent − descent + gap)`; backgrounds first, then glyphs unclipped (a Nerd glyph may overflow into the next cell, as in foot); box drawing, block elements and braille drawn as pixels (light lines `max(1, round(P/12))`, heavy twice that); faint ink is the average of ink and background.
+**The renderer** draws every terminal binding through one rasterizer, so review differences are real cell differences: the core's resolved monospace face (fontconfig, honoring `SIGMAOS_UI_FONT_FAMILY`; bold and italic faces by `fc-match "<family>:style=Bold"`; a missing glyph from `fc-match ":charset=<hex>"`), at `font-size × scale` px (12 × 2: cells 14 × 32 px for JetBrainsMono Nerd Font), cell width the advance of `M`, height `ceil(ascent − descent + gap)`; backgrounds first, then glyphs unclipped (a Nerd glyph may overflow into the next cell, as in foot); box drawing, block elements and braille drawn as pixels (light lines `max(1, round(P/12))`, heavy twice that); faint ink is the average of ink and background.
 
 ## Harness
 
@@ -307,22 +307,22 @@ A terminal binding is a registry entry with `"family": "terminal"` ([`AGENTS.md`
   "available": { "commands": ["go"] },
   "build": "tui/bubbletea/build",
   "gallery": {
-    "sections": "build/bubbletea/omarchy-bubbletea-gallery --list-sections",
-    "snap": "build/bubbletea/omarchy-bubbletea-gallery --snap {out} --section {section} --size {width}x{height}",
-    "window": "tools/terminal-window build/bubbletea/omarchy-bubbletea-gallery"
+    "sections": "build/bubbletea/sigmaos-bubbletea-gallery --list-sections",
+    "snap": "build/bubbletea/sigmaos-bubbletea-gallery --snap {out} --section {section} --size {width}x{height}",
+    "window": "tools/terminal-window build/bubbletea/sigmaos-bubbletea-gallery"
   },
   "tokens": "core",
   "icons": "none",
   "tests": [
     { "name": "behavior", "run": "..." },
     { "name": "live switch", "run": "tools/live/run ..." },
-    { "name": "live switch, reduced motion", "run": "tools/live/run ...", "env": { "OMARCHY_UI_REDUCE_MOTION": "1" } }
+    { "name": "live switch, reduced motion", "run": "tools/live/run ...", "env": { "SIGMAOS_UI_REDUCE_MOTION": "1" } }
   ]
 }
 ```
 
-- `{width}` × `{height}` are columns × rows. Ratatui (`"reference": true` in the terminal family) is called with 96 × 0 and sizes itself; every other terminal binding gets exactly its size and must pass `omarchy-ansi check --size`.
-- `bin/review` renders all terminal snapshots with `omarchy-ansi png` and reports, per section, the cell diff and the pixel diff against Ratatui; the page shows Qt beside the terminal bindings for eyeballing and overlays, swipes and diffs only within the family.
-- Tokens come from the core (the C library, or `omarchy-theme --watch --state` for one JSON line per change); never a resolver of the binding's own.
+- `{width}` × `{height}` are columns × rows. Ratatui (`"reference": true` in the terminal family) is called with 96 × 0 and sizes itself; every other terminal binding gets exactly its size and must pass `sigmaos-ansi check --size`.
+- `bin/review` renders all terminal snapshots with `sigmaos-ansi png` and reports, per section, the cell diff and the pixel diff against Ratatui; the page shows Qt beside the terminal bindings for eyeballing and overlays, swipes and diffs only within the family.
+- Tokens come from the core (the C library, or `sigmaos-theme --watch --state` for one JSON line per change); never a resolver of the binding's own.
 - The live-switch test is `spec/following.md`'s with the terminal's checks: the background through the public API, the changed hook once with the new tokens, revision 1, a fade at 24-bit that landed exactly (and the frame's painted colors the new ones), none under reduced motion.
 - Interactive window: `--section NAME` starts on a section; `[` / `]` change section, Tab / Shift+Tab walk the focusable controls in reading order (as the GUI galleries' focus chains do; from nothing, Tab starts at the first and Shift+Tab at the last; the window takes Tab before the focused control, so a list's sections or a dialog's buttons never keep it), the focused one takes its other keys, mouse clicks and hover reach the components, `q` quits.

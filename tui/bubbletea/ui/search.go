@@ -6,7 +6,7 @@ import (
 
 	tea "charm.land/bubbletea/v2"
 
-	"omarchy-ui/tui/bubbletea/omarchy"
+	"sigmaos-ui/tui/bubbletea/sigmaos"
 )
 
 // SearchList: the type-ahead overlay (spec/terminal.md, Composed).
@@ -107,17 +107,17 @@ func HandleSearchListKey(query *string, cursor *CursorModel, msg tea.KeyPressMsg
 func (s SearchList) Size(*Theme) (int, int) { return s.width, s.height }
 
 func (s SearchList) Draw(t *Theme, area Rect, buf *Buffer) {
-	omarchy.Clear(buf, area)
+	sigmaos.Clear(buf, area)
 	m := &t.Shown().Surfaces.Menu
-	inner := omarchy.Frame(t, buf, area, m.Border.Color, "", Ink{}).Inset(2, 1)
+	inner := sigmaos.Frame(t, buf, area, m.Border.Color, "", Ink{}).Inset(2, 1)
 	if s.query == "" {
 		p := t.String("common.search", "Search...")
 		if s.placeholder != nil {
 			p = *s.placeholder
 		}
-		omarchy.TextFit(t, buf, inner.X, inner.Y, p, inner.W, t.Dim())
+		sigmaos.TextFit(t, buf, inner.X, inner.Y, p, inner.W, t.Dim())
 	} else {
-		omarchy.TextFit(t, buf, inner.X, inner.Y, s.query, inner.W, m.Text)
+		sigmaos.TextFit(t, buf, inner.X, inner.Y, s.query, inner.W, m.Text)
 	}
 	t.Hit(s.key+"-filter", rect(inner.X, inner.Y, inner.W, 1))
 	body := rect(inner.X, inner.Y+2, inner.W, sub(inner.H, 2))
@@ -145,18 +145,18 @@ func (s SearchList) Draw(t *Theme, area Rect, buf *Buffer) {
 	list.Draw(t, rect(body.X, body.Y, listW, lh), buf)
 	if s.detail {
 		rx := body.X + listW + 2
-		omarchy.VLine(t, buf, rx, body.Y, body.H, "│", t.Track())
+		sigmaos.VLine(t, buf, rx, body.Y, body.H, "│", t.Track())
 		px := rx + 3
 		pw := sub(body.Right(), px)
 		if s.cursor >= 0 && s.cursor < len(s.items) {
 			it := s.items[s.cursor]
-			omarchy.TextFit(t, buf, px, body.Y, it.Title, pw, bold(m.Text, true))
-			for n, line := range omarchy.WrapText(it.Detail, pw) {
+			sigmaos.TextFit(t, buf, px, body.Y, it.Title, pw, bold(m.Text, true))
+			for n, line := range sigmaos.WrapText(it.Detail, pw) {
 				y := body.Y + 1 + n
 				if y >= body.Bottom() {
 					break
 				}
-				omarchy.TextFit(t, buf, px, y, line, pw, t.Dim())
+				sigmaos.TextFit(t, buf, px, y, line, pw, t.Dim())
 			}
 		}
 	}

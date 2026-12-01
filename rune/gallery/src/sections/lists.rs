@@ -1,7 +1,7 @@
 //! The `lists` section (spec/gallery.md).
 
-use omarchy_rune::Theme;
-use omarchy_rune::ui::{
+use sigmaos_rune::Theme;
+use sigmaos_rune::ui::{
     Avatar, AvatarSize, Badge, CursorKey, CursorModel, Hero, KeyValue, ListRow, ScrollArea,
     ToggleSwitch, Tone,
 };

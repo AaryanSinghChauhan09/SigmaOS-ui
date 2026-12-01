@@ -2,8 +2,8 @@
 
 use std::sync::Arc;
 
-use omarchy_rune::Theme;
-use omarchy_rune::ui::{Avatar, AvatarSize, Badge, CursorModel, StatusDot, Tile, TileGrid, Tone};
+use sigmaos_rune::Theme;
+use sigmaos_rune::ui::{Avatar, AvatarSize, Badge, CursorModel, StatusDot, Tile, TileGrid, Tone};
 use rune::{El, Image, ImageCache, row};
 
 use crate::State;
@@ -117,7 +117,7 @@ pub fn build(s: &State, t: &Theme, _layer: &mut Vec<El>) -> Vec<El> {
         .child(Avatar::new("ada").size(AvatarSize::Small).build(t))
         .child(Avatar::new("Basecamp").build(t))
         .child(
-            Avatar::new("Omarchy")
+            Avatar::new("SigmaOS")
                 .size(AvatarSize::Large)
                 .round(true)
                 .build(t),

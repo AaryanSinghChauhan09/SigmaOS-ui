@@ -9,8 +9,8 @@ from contextlib import asynccontextmanager
 from functools import lru_cache
 from pathlib import Path
 
-from omarchy_textual import Depth, Theme, Tokens
-from omarchy_textual.core import find_theme_bin, read_state
+from sigmaos_textual import Depth, Theme, Tokens
+from sigmaos_textual.core import find_theme_bin, read_state
 
 ROOT = Path(__file__).resolve().parents[3]
 FIXTURES = ROOT / "fixtures/themes"
@@ -18,14 +18,14 @@ FIXTURES = ROOT / "fixtures/themes"
 
 @lru_cache(maxsize=64)
 def fixture_state(name: str, radius: int | None = None) -> dict:
-    """A fixture theme's state, resolved by the core (`OMARCHY_UI_THEME_DIR`), reduced motion."""
+    """A fixture theme's state, resolved by the core (`SIGMAOS_UI_THEME_DIR`), reduced motion."""
     env = dict(os.environ)
-    env["OMARCHY_UI_THEME_DIR"] = str(FIXTURES / name)
-    env["OMARCHY_UI_REDUCE_MOTION"] = "1"
+    env["SIGMAOS_UI_THEME_DIR"] = str(FIXTURES / name)
+    env["SIGMAOS_UI_REDUCE_MOTION"] = "1"
     if radius is not None:
-        env["OMARCHY_UI_ROUNDING"] = str(radius)
+        env["SIGMAOS_UI_ROUNDING"] = str(radius)
     else:
-        env.pop("OMARCHY_UI_ROUNDING", None)
+        env.pop("SIGMAOS_UI_ROUNDING", None)
     import json
 
     out = subprocess.run([find_theme_bin(), "--state"], env=env, check=True, capture_output=True, text=True).stdout
@@ -45,8 +45,8 @@ def fixtures() -> list[str]:
 async def gallery(section: str, theme: str = "tokyo-night", size: tuple[int, int] = (96, 60)):
     """The gallery on `section` (alone, as `--snap` shows it), headless: yields (app, pilot);
     `app.seen` lists every message delivered."""
-    from omarchy_textual.gallery.app import GalleryApp
-    from omarchy_textual import kit_of
+    from sigmaos_textual.gallery.app import GalleryApp
+    from sigmaos_textual import kit_of
 
     app = GalleryApp(section=section, snap=True, theme=fixture(theme))
     kit_of(app).live = False
@@ -60,7 +60,7 @@ async def gallery(section: str, theme: str = "tokyo-night", size: tuple[int, int
 
 def snap_text(app, cols: int = 96, rows: int | None = None) -> str:
     """The app's screen now, as a canonical snapshot (rows: the section's natural height)."""
-    from omarchy_textual.snapshot import grid_from_strips, write_canonical
+    from sigmaos_textual.snapshot import grid_from_strips, write_canonical
 
     if rows is None:
         rows = app.query_one("#section").get_content_height(None, None, cols)

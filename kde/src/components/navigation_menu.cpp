@@ -8,10 +8,10 @@
 #include <QScreen>
 #include <cmath>
 
-#include "Omarchy/Navigation.h"
-#include "Omarchy/Paint.h"
+#include "SigmaOS/Navigation.h"
+#include "SigmaOS/Paint.h"
 
-namespace Omarchy {
+namespace SigmaOS {
 
 namespace NavDetail {
 
@@ -616,4 +616,4 @@ bool ContextMenu::eventFilter(QObject *o, QEvent *e) {
   return Menu::eventFilter(o, e);
 }
 
-}  // namespace Omarchy
+}  // namespace SigmaOS

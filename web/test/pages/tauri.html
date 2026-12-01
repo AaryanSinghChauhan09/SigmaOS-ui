@@ -6,17 +6,17 @@
 <script>
   // Before any module, before the kit: what the Tauri plugin's initialization script installed.
   window.__early = {
-    hasApi: typeof window.omarchy === "object" && window.omarchy !== null,
-    background: window.omarchy && window.omarchy.tokens ? window.omarchy.tokens.palette.background : null,
-    revision: window.omarchy ? window.omarchy.revision : null,
-    strings: window.omarchy ? Object.keys(window.omarchy.strings).length : 0,
-    colors: window.omarchy ? Object.keys(window.omarchy.colors).length : 0,
+    hasApi: typeof window.sigmaos === "object" && window.sigmaos !== null,
+    background: window.sigmaos && window.sigmaos.tokens ? window.sigmaos.tokens.palette.background : null,
+    revision: window.sigmaos ? window.sigmaos.revision : null,
+    strings: window.sigmaos ? Object.keys(window.sigmaos.strings).length : 0,
+    colors: window.sigmaos ? Object.keys(window.sigmaos.colors).length : 0,
   };
 </script>
-<style>body { margin: 0; background: var(--omarchy-background); }</style>
+<style>body { margin: 0; background: var(--sigmaos-background); }</style>
 <script type="module" src="./tauri.js"></script>
 </head>
 <body>
-<omarchy-button bordered text="Probe"></omarchy-button>
+<sigmaos-button bordered text="Probe"></sigmaos-button>
 </body>
 </html>

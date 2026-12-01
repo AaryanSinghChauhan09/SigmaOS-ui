@@ -2081,17 +2081,17 @@ dependencies = [
 ]
 
 [[package]]
-name = "omarchy-rune"
+name = "sigmaos-rune"
 version = "0.1.0"
 dependencies = [
- "omarchy-theme",
+ "sigmaos-theme",
  "rune",
  "rune-kit",
  "swash",
 ]
 
 [[package]]
-name = "omarchy-theme"
+name = "sigmaos-theme"
 version = "0.1.0"
 dependencies = [
  "notify",
@@ -2100,10 +2100,10 @@ dependencies = [
 ]
 
 [[package]]
-name = "omarchy-ui-example-rune"
+name = "sigmaos-ui-example-rune"
 version = "0.1.0"
 dependencies = [
- "omarchy-rune",
+ "sigmaos-rune",
 ]
 
 [[package]]

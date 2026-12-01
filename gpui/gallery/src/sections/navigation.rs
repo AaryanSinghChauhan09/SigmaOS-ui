@@ -1,8 +1,8 @@
 //! The `navigation` section (spec/gallery.md).
 
-use omarchy_gpui::Paint;
-use omarchy_gpui::gpui::{prelude::*, *};
-use omarchy_gpui::ui::{Button, Heading, IconButton, IconRail, Tabs, Toolbar, ToolbarSeparator, icon_rail_item_size, label};
+use sigmaos_gpui::Paint;
+use sigmaos_gpui::gpui::{prelude::*, *};
+use sigmaos_gpui::ui::{Button, Heading, IconButton, IconRail, Tabs, Toolbar, ToolbarSeparator, icon_rail_item_size, label};
 
 use crate::Gallery;
 

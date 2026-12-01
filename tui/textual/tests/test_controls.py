@@ -7,7 +7,7 @@ import unittest
 
 from support import gallery, posted
 
-from omarchy_textual.widgets import (
+from sigmaos_textual.widgets import (
     Button,
     ButtonGroup,
     Dropdown,

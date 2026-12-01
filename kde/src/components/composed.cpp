@@ -1,4 +1,4 @@
-// SearchList: qt/qml/Omarchy/Ui/SearchList.qml on FilterInput.qml, with the kit's ListRow,
+// SearchList: qt/qml/SigmaOS/Ui/SearchList.qml on FilterInput.qml, with the kit's ListRow,
 // CursorModel, ScrollArea and EmptyState.
 
 #include <QApplication>
@@ -9,12 +9,12 @@
 #include <QTextBoundaryFinder>
 #include <cmath>
 
-#include "Omarchy/Composed.h"
-#include "Omarchy/Feedback.h"
-#include "Omarchy/Lists.h"
-#include "Omarchy/Paint.h"
+#include "SigmaOS/Composed.h"
+#include "SigmaOS/Feedback.h"
+#include "SigmaOS/Lists.h"
+#include "SigmaOS/Paint.h"
 
-namespace Omarchy {
+namespace SigmaOS {
 
 static const QString kResults = QStringLiteral("results");
 
@@ -439,4 +439,4 @@ void SearchList::paintEvent(QPaintEvent *) {
   p.restore();
 }
 
-}  // namespace Omarchy
+}  // namespace SigmaOS

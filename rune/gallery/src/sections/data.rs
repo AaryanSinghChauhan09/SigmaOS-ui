@@ -1,7 +1,7 @@
 //! The `data` section (spec/gallery.md): a Table and a Tree side by side.
 
-use omarchy_rune::Theme;
-use omarchy_rune::ui::{Column, Table, Tree, TreeNode};
+use sigmaos_rune::Theme;
+use sigmaos_rune::ui::{Column, Table, Tree, TreeNode};
 use rune::{El, row};
 
 use crate::State;
@@ -61,7 +61,7 @@ pub fn build(s: &State, t: &Theme, _layer: &mut Vec<El>) -> Vec<El> {
         TreeNode::new(id, label).glyph(if open { "\u{f0770}" } else { "\u{f024b}" })
     };
     let open = |id: &str| d.expanded.iter().any(|e| e == id);
-    let nodes = [folder("root", "omarchy-ui", open("root")).children([
+    let nodes = [folder("root", "sigmaos-ui", open("root")).children([
         folder("qt", "qt", open("qt")).children([
             file("qt/button", "Button.qml"),
             file("qt/table", "Table.qml"),

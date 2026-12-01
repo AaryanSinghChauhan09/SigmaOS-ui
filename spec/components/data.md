@@ -2,7 +2,7 @@
 
 Tables, trees, split panes, sidebars and the month grid. Roadmap Tier 2 #24 (SplitView / Sidebar) and Tier 3 (Table, Tree, calendar grid). Both bindings draw them; none wraps rune-kit, because rune-kit's `Table`, `Tree`, `shell::SplitView` and `Sidebar` carry their own metrics and chrome. Token names refer to `spec/tokens.md`.
 
-| Component | Qt (`import Omarchy.Ui`) | Rune (`omarchy_rune::ui`) | What it is |
+| Component | Qt (`import SigmaOS.Ui`) | Rune (`sigmaos_rune::ui`) | What it is |
 |---|---|---|---|
 | Table | `Table` | `Table`, `Column` | Header of dim bold captions with a sort chevron, rows of elided text, hairline rules, one selected and one cursor row. |
 | Tree | `Tree` | `Tree`, `TreeNode` | FileTree-style rows: indent per level, chevron on branches, optional glyph, label. |
@@ -122,5 +122,5 @@ Rune's `Date` has `weekday()` (0 = Monday), `add_days(n)`, `add_months(n)` and `
 
 | Section | Specimens |
 |---|---|
-| `data` | Side by side, top-aligned, `huge` apart. A Table 480 wide with columns Name (flex), Kind (90), Size (70, right-aligned), Modified (100); sorted by Name ascending; rows `assets / Folder / — / 2026-11-02`, `Cargo.toml / TOML / 1.2 KB / 2026-11-07`, `README.md / Markdown / 4.8 KB / 2026-11-05`, `screenshot-of-the-new-settings-panel.png / PNG image / 1.4 MB / 2026-11-08` (elided), `src / Folder / — / 2026-11-08`, `theme.toml / TOML / 812 B / 2026-10-30`; row 2 (Cargo.toml) selected, row 4 (the screenshot) under the cursor. A Tree 220 wide: `omarchy-ui` (open, `󰝰`) › `qt` (open) › `Button.qml`, `Table.qml` (selected); `rune` (collapsed, `󰉋`); `spec` (open) › `tokens.md`; `README.md` (cursor). Files use `󰈙`. 8 visible rows, 3 levels. |
+| `data` | Side by side, top-aligned, `huge` apart. A Table 480 wide with columns Name (flex), Kind (90), Size (70, right-aligned), Modified (100); sorted by Name ascending; rows `assets / Folder / — / 2026-11-02`, `Cargo.toml / TOML / 1.2 KB / 2026-11-07`, `README.md / Markdown / 4.8 KB / 2026-11-05`, `screenshot-of-the-new-settings-panel.png / PNG image / 1.4 MB / 2026-11-08` (elided), `src / Folder / — / 2026-11-08`, `theme.toml / TOML / 812 B / 2026-10-30`; row 2 (Cargo.toml) selected, row 4 (the screenshot) under the cursor. A Tree 220 wide: `sigmaos-ui` (open, `󰝰`) › `qt` (open) › `Button.qml`, `Table.qml` (selected); `rune` (collapsed, `󰉋`); `spec` (open) › `tokens.md`; `README.md` (cursor). Files use `󰈙`. 8 visible rows, 3 levels. |
 | `layout` | A SplitView 720 × 220 framed by a `hairline` `track` border at `radius`: a Sidebar 200 wide (min 120) with sections Library (All files `󰉋`, Recent `󰋚` selected, Starred `󰓎`, Trash `󰩺`) and Places (Documents `󰈙`, Downloads `󰇚`); the handle at rest; a content pane with "No file selected" centered in `body` `textFaint`. Below it, a Calendar for November 2026, today the 8th, the 14th selected. |

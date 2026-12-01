@@ -5,11 +5,11 @@
 #include <QSignalSpy>
 #include <QTest>
 
-#include <Omarchy/Widgets.h>
+#include <SigmaOS/Widgets.h>
 
 #include "harness.h"
 
-using namespace Omarchy;
+using namespace SigmaOS;
 
 class Feedback : public QObject {
   Q_OBJECT
@@ -82,7 +82,7 @@ private Q_SLOTS:
   }
 
   void banner_action_and_dismiss_click_and_take_keys() {
-    Banner b(QStringLiteral("Omarchy 3.2 is available"));
+    Banner b(QStringLiteral("SigmaOS 3.2 is available"));
     b.setActionText(QStringLiteral("Update"));
     b.setDismissible(true);
     Harness::show(&b, QSize(724, b.heightForWidth(724)));
@@ -129,7 +129,7 @@ private Q_SLOTS:
   void toast_action_clicks_and_takes_keys() {
     Toast toast(QStringLiteral("Export finished"));
     toast.setGlyph(QString::fromUcs4(U"\U000f012c"));
-    toast.setText(QStringLiteral("omarchy-demo.mp4 · 42 MB"));
+    toast.setText(QStringLiteral("sigmaos-demo.mp4 · 42 MB"));
     toast.setActionText(QStringLiteral("Open"));
     toast.setCountdown(0.6);
     QCOMPARE(toast.sizeHint(), QSize(360, 59));
@@ -169,6 +169,6 @@ private Q_SLOTS:
   }
 };
 
-OMARCHY_TEST(Feedback)
+SIGMAOS_TEST(Feedback)
 
 #include "tst_feedback.moc"

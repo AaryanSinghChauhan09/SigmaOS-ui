@@ -7,9 +7,9 @@ import unittest
 
 from support import gallery, posted
 
-from omarchy_textual.cells.lists import AvatarImage, CursorModel
-from omarchy_textual.core import REPO
-from omarchy_textual.widgets.lists import ListRow, ScrollArea, TileGrid
+from sigmaos_textual.cells.lists import AvatarImage, CursorModel
+from sigmaos_textual.core import REPO
+from sigmaos_textual.widgets.lists import ListRow, ScrollArea, TileGrid
 
 
 def current(area: ScrollArea) -> int:

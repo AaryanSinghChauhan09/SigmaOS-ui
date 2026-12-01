@@ -1,7 +1,7 @@
 //! The `surfaces` section (spec/gallery.md).
 
-use omarchy_rune::Theme;
-use omarchy_rune::ui::{
+use sigmaos_rune::Theme;
+use sigmaos_rune::ui::{
     Card, ConfirmDialog, Heading, HeadingLevel, IconButton, MenuRow, Pane, SettingRow, Slider,
     Toggle, ToggleSwitch, Tooltip, separator,
 };
@@ -98,7 +98,7 @@ pub fn build(s: &State, t: &Theme, _layer: &mut Vec<El>) -> Vec<El> {
         .gap(sp.huge as f32)
         .child(
             Heading::new("Settings")
-                .subtitle("Omarchy")
+                .subtitle("SigmaOS")
                 .level(HeadingLevel::Display)
                 .build(t)
                 .w_full(),

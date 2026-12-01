@@ -7,7 +7,7 @@ import (
 
 	tea "charm.land/bubbletea/v2"
 
-	"omarchy-ui/tui/bubbletea/omarchy"
+	"sigmaos-ui/tui/bubbletea/sigmaos"
 )
 
 // Setting rows and the multi-choice dropdown (spec/terminal.md, Forms). Checkbox, Radio,
@@ -47,7 +47,7 @@ func (r SettingRow) Size(t *Theme) (int, int) {
 
 func (r SettingRow) Draw(t *Theme, area Rect, buf *Buffer) {
 	if r.cursor && !r.disabled {
-		omarchy.Fill(t, buf, area, t.Shown().Controls.Hover.Fill)
+		sigmaos.Fill(t, buf, area, t.Shown().Controls.Hover.Fill)
 	}
 	cw := 0
 	if r.control != nil {
@@ -58,9 +58,9 @@ func (r SettingRow) Draw(t *Theme, area Rect, buf *Buffer) {
 	if r.disabled {
 		fg, dim = t.Faint(), t.Faint()
 	}
-	omarchy.TextFit(t, buf, area.X+1, area.Y, r.label, words, fg)
+	sigmaos.TextFit(t, buf, area.X+1, area.Y, r.label, words, fg)
 	if r.description != "" {
-		omarchy.TextFit(t, buf, area.X+1, area.Y+1, r.description, words, dim)
+		sigmaos.TextFit(t, buf, area.X+1, area.Y+1, r.description, words, dim)
 	}
 	if r.control != nil {
 		w, h := r.control.Size(t)
@@ -218,7 +218,7 @@ func (m MultiSelect) Size(*Theme) (int, int) {
 func (m MultiSelect) Draw(t *Theme, area Rect, buf *Buffer) {
 	y := area.Y
 	if m.label != "" {
-		omarchy.TextFit(t, buf, area.X, y, m.label, area.W, bold(t.Dim(), true))
+		sigmaos.TextFit(t, buf, area.X, y, m.label, area.W, bold(t.Dim(), true))
 		y++
 	}
 	s, chosen := m.triggerText(t)
@@ -233,23 +233,23 @@ func (m MultiSelect) Draw(t *Theme, area Rect, buf *Buffer) {
 	}
 	rows := max(m.popupRows(), 1)
 	pop := rect(area.X, y+1, area.W, rows+4).Intersect(area)
-	omarchy.Clear(buf, pop)
+	sigmaos.Clear(buf, pop)
 	c := &t.Shown().Controls
-	inner := omarchy.Frame(t, buf, pop, t.Shown().Surfaces.Popups.Border.Color, "", Ink{})
+	inner := sigmaos.Frame(t, buf, pop, t.Shown().Surfaces.Popups.Border.Color, "", Ink{})
 	// The search row holds the focus while open: the focus look.
 	if m.highlighted < 0 {
-		omarchy.Fill(t, buf, rect(inner.X, inner.Y, inner.W, 1), c.Focus.Fill)
+		sigmaos.Fill(t, buf, rect(inner.X, inner.Y, inner.W, 1), c.Focus.Fill)
 	}
-	omarchy.Put(t, buf, inner.X+1, inner.Y, "\U000f0349", t.Dim())
+	sigmaos.Put(t, buf, inner.X+1, inner.Y, "\U000f0349", t.Dim())
 	if m.search == "" {
-		omarchy.TextFit(t, buf, inner.X+3, inner.Y, t.String("common.search", "Search..."), sub(inner.W, 4), t.Faint())
+		sigmaos.TextFit(t, buf, inner.X+3, inner.Y, t.String("common.search", "Search..."), sub(inner.W, 4), t.Faint())
 	} else {
-		omarchy.TextFit(t, buf, inner.X+3, inner.Y, m.search, sub(inner.W, 4), t.Fg())
+		sigmaos.TextFit(t, buf, inner.X+3, inner.Y, m.search, sub(inner.W, 4), t.Fg())
 	}
-	omarchy.HLine(t, buf, inner.X, inner.Y+1, inner.W, "─", t.Fg().WithAlpha(0.10))
+	sigmaos.HLine(t, buf, inner.X, inner.Y+1, inner.W, "─", t.Fg().WithAlpha(0.10))
 	shown := m.Shown()
 	if len(shown) == 0 {
-		omarchy.TextFit(t, buf, inner.X+1, inner.Y+2, t.String("common.noOptions", "No options"), sub(inner.W, 2), t.Dim())
+		sigmaos.TextFit(t, buf, inner.X+1, inner.Y+2, t.String("common.noOptions", "No options"), sub(inner.W, 2), t.Dim())
 	}
 	for i, o := range shown {
 		if i >= rows {
@@ -257,11 +257,11 @@ func (m MultiSelect) Draw(t *Theme, area Rect, buf *Buffer) {
 		}
 		ry := inner.Y + 2 + i
 		if m.highlighted == i {
-			omarchy.Fill(t, buf, rect(inner.X, ry, inner.W, 1), c.Hover.Fill)
+			sigmaos.Fill(t, buf, rect(inner.X, ry, inner.W, 1), c.Hover.Fill)
 		}
 		on := slices.Contains(m.values, o.Value)
 		checkBox(t, buf, inner.X+1, ry, on, false, false, false)
-		omarchy.TextFit(t, buf, inner.X+5, ry, o.Label, sub(inner.W, 6), bold(t.Fg(), on))
+		sigmaos.TextFit(t, buf, inner.X+5, ry, o.Label, sub(inner.W, 6), bold(t.Fg(), on))
 		t.Hit(m.key+"-"+o.Value, rect(inner.X, ry, inner.W, 1))
 	}
 }

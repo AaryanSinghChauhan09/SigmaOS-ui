@@ -1,5 +1,5 @@
 // A Wi-Fi panel in the terminal on Bubble Tea: a Card with a Hero and a list of networks under a
-// keyboard cursor, following the Omarchy theme live. j/k or the arrows move, Return connects, the
+// keyboard cursor, following the SigmaOS theme live. j/k or the arrows move, Return connects, the
 // mouse hovers and clicks, q quits. `--snap out.ans` writes it as an ANSI snapshot instead.
 package main
 
@@ -12,8 +12,8 @@ import (
 	tea "charm.land/bubbletea/v2"
 	"charm.land/lipgloss/v2"
 
-	"omarchy-ui/tui/bubbletea/omarchy"
-	"omarchy-ui/tui/bubbletea/ui"
+	"sigmaos-ui/tui/bubbletea/sigmaos"
+	"sigmaos-ui/tui/bubbletea/ui"
 )
 
 type network struct {
@@ -24,7 +24,7 @@ type network struct {
 var networks = []network{{"Basecamp", "WPA2", true}, {"Basecamp Guest", "Open", false}, {"Coffee Shop", "WPA2", true}, {"Library", "Saved", true}}
 
 type model struct {
-	theme     *omarchy.Theme
+	theme     *sigmaos.Theme
 	cursor    ui.CursorModel
 	connected int
 	// changes counts theme changes: the changed hook.
@@ -35,10 +35,10 @@ func (m model) Init() tea.Cmd { return nil }
 
 func (m model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	switch msg := msg.(type) {
-	case omarchy.ThemeChangedMsg:
+	case sigmaos.ThemeChangedMsg:
 		m.changes++
 	case tea.KeyPressMsg:
-		if omarchy.IsQuit(msg) {
+		if sigmaos.IsQuit(msg) {
 			return m, tea.Quit
 		}
 		if m.cursor.ApplyKey(msg) == ui.CursorActivate {
@@ -63,7 +63,7 @@ func (m model) networkAt(at tea.Mouse) (int, bool) {
 }
 
 // panel is the view: kit components built from the model, every frame (colors fade).
-func (m model) panel() omarchy.Component {
+func (m model) panel() sigmaos.Component {
 	list := ui.NewScrollArea(42).MaxRows(8)
 	for i, n := range networks {
 		row := ui.NewListRow(n.name).Glyph("\U000f0928").Width(42).Cursor(m.cursor.IsAt("", i)).Current(i == m.connected).Key("net-" + strconv.Itoa(i))
@@ -81,7 +81,7 @@ func (m model) panel() omarchy.Component {
 		ui.NewHero("\U000f0928", "Wi-Fi").Status("Connected to "+networks[m.connected].name).Trailing(ui.NewToggleSwitch(true)).Width(42),
 		ui.SectionHeader("Networks"),
 		list,
-		omarchy.Column(0,
+		sigmaos.Column(0,
 			ui.Separator(42),
 			ui.NewKeyValue().Pair("Theme changes", strconv.Itoa(m.changes)).Pair("Revision", strconv.FormatUint(m.theme.Revision(), 10)),
 		),
@@ -96,7 +96,7 @@ func (m model) View() tea.View {
 }
 
 func main() {
-	theme, err := omarchy.Load()
+	theme, err := sigmaos.Load()
 	if err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
@@ -104,14 +104,14 @@ func main() {
 	cursor := ui.NewCursorList(len(networks))
 	cursor.Set("", 1)
 	m := model{theme: theme, cursor: cursor}
-	if done, err := omarchy.SnapFromArgs(theme, m.panel()); done || err != nil {
+	if done, err := sigmaos.SnapFromArgs(theme, m.panel()); done || err != nil {
 		if err != nil {
 			fmt.Fprintln(os.Stderr, err)
 			os.Exit(1)
 		}
 		return
 	}
-	if _, err := omarchy.Run(theme, m); err != nil {
+	if _, err := sigmaos.Run(theme, m); err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}

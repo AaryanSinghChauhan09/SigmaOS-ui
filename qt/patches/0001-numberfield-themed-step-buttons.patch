@@ -1,5 +1,5 @@
---- a/qt/qml/Omarchy/Ui/NumberField.qml
-+++ b/qt/qml/Omarchy/Ui/NumberField.qml
+--- a/qt/qml/SigmaOS/Ui/NumberField.qml
++++ b/qt/qml/SigmaOS/Ui/NumberField.qml
 @@ -82,5 +82,42 @@
        validator: spin.validator
        inputMethodHints: Qt.ImhFormattedNumbersOnly

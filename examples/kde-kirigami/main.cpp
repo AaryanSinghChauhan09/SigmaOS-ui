@@ -1,4 +1,4 @@
-// A Kirigami app on the Omarchy theme: one call before the engine loads, nothing else.
+// A Kirigami app on the SigmaOS theme: one call before the engine loads, nothing else.
 
 #include <QApplication>
 #include <QQmlApplicationEngine>
@@ -6,7 +6,7 @@
 #include <QTimer>
 #include <cstring>
 
-#include <Omarchy/Widgets.h>
+#include <SigmaOS/Widgets.h>
 
 int main(int argc, char **argv) {
   const char *snap = nullptr;
@@ -19,9 +19,9 @@ int main(int argc, char **argv) {
 
   // A QApplication: KDE's desktop style for Qt Quick Controls draws through the QStyle.
   QApplication app(argc, argv);
-  // Palette, Omarchy::Style, the font, the KDE color scheme Kirigami reads, and the
+  // Palette, SigmaOS::Style, the font, the KDE color scheme Kirigami reads, and the
   // org.kde.desktop controls style (unless QT_QUICK_CONTROLS_STYLE is set) - kept live.
-  Omarchy::Widgets::apply(app);
+  SigmaOS::Widgets::apply(app);
 
   QQmlApplicationEngine engine(QUrl(QStringLiteral("qrc:/Main.qml")));
   if (engine.rootObjects().isEmpty()) return 1;

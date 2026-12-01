@@ -2107,7 +2107,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "omarchy-theme"
+name = "sigmaos-theme"
 version = "0.1.0"
 dependencies = [
  "notify",
@@ -2116,12 +2116,12 @@ dependencies = [
 ]
 
 [[package]]
-name = "omarchy-ui-example-tauri"
+name = "sigmaos-ui-example-tauri"
 version = "0.1.0"
 dependencies = [
  "tauri",
  "tauri-build",
- "tauri-plugin-omarchy",
+ "tauri-plugin-sigmaos",
 ]
 
 [[package]]
@@ -3182,7 +3182,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "tauri-plugin-omarchy"
+name = "tauri-plugin-sigmaos"
 version = "0.1.0"
 dependencies = [
  "cairo-rs",
@@ -3192,7 +3192,7 @@ dependencies = [
  "gtk",
  "javascriptcore-rs",
  "libc",
- "omarchy-theme",
+ "sigmaos-theme",
  "serde_json",
  "tauri",
  "webkit2gtk",

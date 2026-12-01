@@ -1,8 +1,8 @@
 import QtQuick
 import QtQuick.Layouts
-import Omarchy.Theme
-import Omarchy.Theme as Commons
-import Omarchy.Ui
+import SigmaOS.Theme
+import SigmaOS.Theme as Commons
+import SigmaOS.Ui
 import ".."
 
 Section {
@@ -39,7 +39,7 @@ Section {
     }
   }
 
-  Banner { tone: "info"; text: "Omarchy 3.2 is available"; actionText: "Update"; dismissible: true; Layout.fillWidth: true }
+  Banner { tone: "info"; text: "SigmaOS 3.2 is available"; actionText: "Update"; dismissible: true; Layout.fillWidth: true }
   Banner { tone: "success"; text: "Backup finished"; dismissible: true; Layout.fillWidth: true }
   Banner { tone: "warning"; text: "Battery is low (12%)"; dismissible: true; Layout.fillWidth: true }
   Banner { tone: "error"; text: "Could not reach the update server"; dismissible: true; Layout.fillWidth: true }
@@ -48,7 +48,7 @@ Section {
   Toast {
     glyph: "\u{f012c}"
     title: "Export finished"
-    text: "omarchy-demo.mp4 · 42 MB"
+    text: "sigmaos-demo.mp4 · 42 MB"
     actionText: "Open"
     countdown: 0.6
   }

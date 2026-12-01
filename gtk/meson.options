@@ -1,1 +1,1 @@
-option('introspection', type: 'feature', value: 'auto', description: 'Omarchy-1.gir and .typelib (needs g-ir-scanner)')
+option('introspection', type: 'feature', value: 'auto', description: 'SigmaOS-1.gir and .typelib (needs g-ir-scanner)')

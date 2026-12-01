@@ -1,13 +1,13 @@
 // SearchList (spec/components/composed.md): the type-ahead overlay: a filter line, the matching
 // rows under a keyboard cursor, an optional detail pane, and an empty state. Drawn as
-// qt/qml/Omarchy/Ui/SearchList.qml draws it, on ListRow, CursorModel, ScrollArea and EmptyState.
+// qt/qml/SigmaOS/Ui/SearchList.qml draws it, on ListRow, CursorModel, ScrollArea and EmptyState.
 // Filtering is the caller's: it shows exactly the `items` it is given.
 
-import { OmarchyElement, esc, surfaceBorder } from "./base.js";
+import { SigmaOSElement, esc, surfaceBorder } from "./base.js";
 import { space } from "./looks.js";
 import { CursorModel } from "./lists.js";
 
-export class SearchList extends OmarchyElement {
+export class SearchList extends SigmaOSElement {
   static delegatesFocus = true;
   static props = {
     query: ["string", ""],
@@ -25,27 +25,27 @@ export class SearchList extends OmarchyElement {
   position: absolute; inset: 0; box-sizing: border-box; display: flex; flex-direction: column;
   background: var(--sigmaos-menu-background); color: var(--sigmaos-menu-text);
   ${surfaceBorder("menu")}
-  border-radius: var(--omarchy-radius);
-  padding: var(--omarchy-space-panel-padding);
+  border-radius: var(--sigmaos-radius);
+  padding: var(--sigmaos-space-panel-padding);
 }
-.header { flex: none; position: relative; height: max(${space(34)}, calc(var(--omarchy-font-title) + 2 * var(--omarchy-space-control-padding-y))); display: flex; align-items: center; }
+.header { flex: none; position: relative; height: max(${space(34)}, calc(var(--sigmaos-font-title) + 2 * var(--sigmaos-space-control-padding-y))); display: flex; align-items: center; }
 input {
   all: unset; box-sizing: border-box; width: 100%;
-  font-family: var(--omarchy-font-family); font-size: var(--omarchy-font-heading); line-height: var(--omarchy-line-heading, normal);
+  font-family: var(--sigmaos-font-family); font-size: var(--sigmaos-font-heading); line-height: var(--sigmaos-line-heading, normal);
   color: var(--sigmaos-menu-text); caret-color: transparent;
 }
-input::placeholder { color: var(--omarchy-text-faint); opacity: 1; }
+input::placeholder { color: var(--sigmaos-text-faint); opacity: 1; }
 input::selection { background: transparent; }
-.body { flex: 1; min-height: 0; position: relative; display: flex; margin-top: var(--omarchy-space-md); }
-omarchy-scroll-area { flex: none; height: 100%; }
-omarchy-scroll-area::part(view) { max-height: 100%; }
-.rule { flex: none; width: 1px; background: var(--omarchy-track); margin: 0 var(--omarchy-space-xxl); }
-.detail { flex: 1; min-width: 0; overflow: hidden; display: flex; flex-direction: column; gap: var(--omarchy-space-sm); }
-.detail .t { font-size: var(--omarchy-font-title); line-height: var(--omarchy-line-title, normal); font-weight: bold; color: var(--sigmaos-menu-text);
+.body { flex: 1; min-height: 0; position: relative; display: flex; margin-top: var(--sigmaos-space-md); }
+sigmaos-scroll-area { flex: none; height: 100%; }
+sigmaos-scroll-area::part(view) { max-height: 100%; }
+.rule { flex: none; width: 1px; background: var(--sigmaos-track); margin: 0 var(--sigmaos-space-xxl); }
+.detail { flex: 1; min-width: 0; overflow: hidden; display: flex; flex-direction: column; gap: var(--sigmaos-space-sm); }
+.detail .t { font-size: var(--sigmaos-font-title); line-height: var(--sigmaos-line-title, normal); font-weight: bold; color: var(--sigmaos-menu-text);
   white-space: pre; overflow: hidden; text-overflow: ellipsis; }
-.detail .d { font-size: var(--omarchy-font-body); line-height: var(--omarchy-line-body, normal); color: var(--omarchy-text-dim); overflow-wrap: anywhere; }
+.detail .d { font-size: var(--sigmaos-font-body); line-height: var(--sigmaos-line-body, normal); color: var(--sigmaos-text-dim); overflow-wrap: anywhere; }
 .hide { display: none !important; }
-omarchy-empty-state { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); }
+sigmaos-empty-state { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); }
 ::slotted([slot="detail"]) { display: block; }
 `;
 
@@ -53,15 +53,15 @@ omarchy-empty-state { position: absolute; left: 0; right: 0; top: 50%; transform
     this.shadowRoot.innerHTML = `<div class="card"><div class="gradient-ring"></div>
   <div class="header"><input part="filter" spellcheck="false" autocomplete="off" aria-autocomplete="list"></div>
   <div class="body">
-    <omarchy-scroll-area role="listbox"></omarchy-scroll-area>
+    <sigmaos-scroll-area role="listbox"></sigmaos-scroll-area>
     <div class="rule"></div>
     <div class="detail"><div class="t"></div><div class="d"></div><slot name="detail"></slot></div>
-    <omarchy-empty-state size="overlay"></omarchy-empty-state>
+    <sigmaos-empty-state size="overlay"></sigmaos-empty-state>
   </div>
 </div>`;
     const input = (this.input = this.$("input"));
-    const scroll = (this.scroll = this.$("omarchy-scroll-area"));
-    scroll.setAttribute("spacing", "var(--omarchy-space-xxs)");
+    const scroll = (this.scroll = this.$("sigmaos-scroll-area"));
+    scroll.setAttribute("spacing", "var(--sigmaos-space-xxs)");
     const cursor = (this.cursor = new CursorModel({ sections: [{ name: "results", count: 0 }] }));
     cursor.cursorActive = true;
     cursor.addEventListener("change", () => this.renderCursor());
@@ -108,11 +108,11 @@ omarchy-empty-state { position: absolute; left: 0; right: 0; top: 50%; transform
     for (const type of ["change", "input"]) input.addEventListener(type, (e) => e.stopPropagation());
 
     scroll.addEventListener("pointermove", (e) => {
-      const row = e.target.closest && e.target.closest("omarchy-list-row");
+      const row = e.target.closest && e.target.closest("sigmaos-list-row");
       if (row) cursor.pointerMoved(e, "results", Number(row.dataset.index));
     });
     scroll.addEventListener("click", (e) => {
-      const row = e.target.closest && e.target.closest("omarchy-list-row");
+      const row = e.target.closest && e.target.closest("sigmaos-list-row");
       if (!row) return;
       const i = Number(row.dataset.index);
       cursor.set("results", i);
@@ -151,7 +151,7 @@ omarchy-empty-state { position: absolute; left: 0; right: 0; top: 50%; transform
   }
 
   rows() {
-    return [...this.scroll.querySelectorAll("omarchy-list-row")];
+    return [...this.scroll.querySelectorAll("sigmaos-list-row")];
   }
 
   renderCursor() {
@@ -177,7 +177,7 @@ omarchy-empty-state { position: absolute; left: 0; right: 0; top: 50%; transform
       this.scroll.innerHTML = items
         .map(
           (it, i) =>
-            `<omarchy-list-row role="option" data-index="${i}" glyph="${esc(it.glyph || "")}" title="${esc(it.title || "")}" subtitle="${esc(it.subtitle || "")}" value="${esc(it.value || "")}"></omarchy-list-row>`,
+            `<sigmaos-list-row role="option" data-index="${i}" glyph="${esc(it.glyph || "")}" title="${esc(it.title || "")}" subtitle="${esc(it.subtitle || "")}" value="${esc(it.value || "")}"></sigmaos-list-row>`,
         )
         .join("");
       this.cursor.setCount("results", items.length);
@@ -191,11 +191,11 @@ omarchy-empty-state { position: absolute; left: 0; right: 0; top: 50%; transform
     // The list's width: the body less the pane, its gaps and the rule (Qt's _listWidth).
     const body = this.$(".body");
     const bw = body.clientWidth;
-    const gap = parseFloat(getComputedStyle(this).getPropertyValue("--omarchy-space-xxl")) || 12;
+    const gap = parseFloat(getComputedStyle(this).getPropertyValue("--sigmaos-space-xxl")) || 12;
     const pane = this.detailWidth > 0 ? this.detailWidth : Math.floor(bw * 0.45);
     this.scroll.style.width = detail ? `${bw - pane - gap * 2 - 1}px` : "100%";
     this.scroll.style.maxWidth = detail ? "" : "100%";
-    const empty = this.$("omarchy-empty-state");
+    const empty = this.$("sigmaos-empty-state");
     empty.classList.toggle("hide", has);
     empty.setAttribute("glyph", this.emptyGlyph);
     const noMatches = this.noMatchesText || this.t("common.noMatchesFor", "No matches for “%1”");
@@ -208,4 +208,4 @@ omarchy-empty-state { position: absolute; left: 0; right: 0; top: 50%; transform
   }
 }
 
-export const elements = { "omarchy-search-list": SearchList };
+export const elements = { "sigmaos-search-list": SearchList };

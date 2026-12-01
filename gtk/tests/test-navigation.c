@@ -1,6 +1,6 @@
 /* Menu, ContextMenu, Keycap, KeyCombo, ShortcutSheet, Tooltip, Toolbar, Tabs and IconRail:
  * clicks and keys (qt/tests/tst_navigation.qml and more). */
-#include <omarchy-gtk.h>
+#include <sigmaos-gtk.h>
 
 #include "drive.h"
 
@@ -8,7 +8,7 @@ static GString *ran;
 static gboolean sidebar;
 
 static void
-on_triggered (OmarchyMenu *menu, OmarchyMenuItem *item, gpointer data)
+on_triggered (SigmaOSMenu *menu, SigmaOSMenuItem *item, gpointer data)
 {
   const char *text = sigmaos_menu_item_get_text (item);
   if (!g_strcmp0 (text, "Sidebar"))
@@ -19,35 +19,35 @@ on_triggered (OmarchyMenu *menu, OmarchyMenuItem *item, gpointer data)
 }
 
 static void
-on_sidebar (OmarchyMenuItem *item, gpointer data)
+on_sidebar (SigmaOSMenuItem *item, gpointer data)
 {
   sidebar = sigmaos_menu_item_get_checked (item);
 }
 
 /* The navigation test menu, held open: a disabled row and a submenu row among plain ones. */
 static GtkWidget *
-test_menu (OmarchyMenu **sub_out)
+test_menu (SigmaOSMenu **sub_out)
 {
   GtkWidget *m = sigmaos_menu_new ();
-  OmarchyMenu *menu = OMARCHY_MENU (m);
+  SigmaOSMenu *menu = SIGMAOS_MENU (m);
   sigmaos_menu_set_held (menu, TRUE);
   sigmaos_menu_item_set_icon (sigmaos_menu_append_item (menu, "New"), "+");
   sigmaos_menu_append_item (menu, "Open…");
   sigmaos_menu_append_item (menu, "Save");
   gtk_widget_set_sensitive (GTK_WIDGET (sigmaos_menu_append_item (menu, "Duplicate")), FALSE);
   sigmaos_menu_append_separator (menu);
-  OmarchyMenuItem *side = sigmaos_menu_append_item (menu, "Sidebar");
+  SigmaOSMenuItem *side = sigmaos_menu_append_item (menu, "Sidebar");
   sigmaos_menu_item_set_checkable (side, TRUE);
   sigmaos_menu_item_set_checked (side, TRUE);
   sidebar = TRUE;
   g_signal_connect (side, "triggered", G_CALLBACK (on_sidebar), NULL);
-  OmarchyMenuItem *export = sigmaos_menu_append_item (menu, "Export");
+  SigmaOSMenuItem *export = sigmaos_menu_append_item (menu, "Export");
   GtkWidget *sub = sigmaos_menu_new ();
-  sigmaos_menu_append_item (OMARCHY_MENU (sub), "PDF");
-  sigmaos_menu_append_item (OMARCHY_MENU (sub), "PNG");
-  sigmaos_menu_item_set_submenu (export, OMARCHY_MENU (sub));
+  sigmaos_menu_append_item (SIGMAOS_MENU (sub), "PDF");
+  sigmaos_menu_append_item (SIGMAOS_MENU (sub), "PNG");
+  sigmaos_menu_item_set_submenu (export, SIGMAOS_MENU (sub));
   if (sub_out)
-    *sub_out = OMARCHY_MENU (sub);
+    *sub_out = SIGMAOS_MENU (sub);
   gtk_widget_set_halign (m, GTK_ALIGN_START);
   gtk_widget_set_valign (m, GTK_ALIGN_START);
   if (ran)
@@ -57,8 +57,8 @@ test_menu (OmarchyMenu **sub_out)
   return m;
 }
 
-static OmarchyMenuItem *
-row (OmarchyMenu *m, const char *text)
+static SigmaOSMenuItem *
+row (SigmaOSMenu *m, const char *text)
 {
   for (guint i = 0; i < sigmaos_menu_get_n_rows (m); i++)
     if (!g_strcmp0 (sigmaos_menu_item_get_text (sigmaos_menu_get_row (m, i)), text))
@@ -67,16 +67,16 @@ row (OmarchyMenu *m, const char *text)
 }
 
 static const char *
-current (OmarchyMenu *m)
+current (SigmaOSMenu *m)
 {
-  OmarchyMenuItem *i = sigmaos_menu_get_current_item (m);
+  SigmaOSMenuItem *i = sigmaos_menu_get_current_item (m);
   return i ? sigmaos_menu_item_get_text (i) : NULL;
 }
 
 TEST (test_menu_rows_run_on_click, "/navigation/menu-click")
 {
   GtkWidget *m = test_menu (NULL);
-  OmarchyMenu *menu = OMARCHY_MENU (m);
+  SigmaOSMenu *menu = SIGMAOS_MENU (m);
   GtkWidget *window = drive_window (m, 600, 500);
   /* Every row reserves the glyph and mark columns, so labels line up. */
   g_assert_true (sigmaos_menu_get_has_icons (menu));
@@ -94,7 +94,7 @@ TEST (test_menu_rows_run_on_click, "/navigation/menu-click")
 TEST (test_menu_walks_with_vim_keys_and_arrows, "/navigation/menu-keys")
 {
   GtkWidget *m = test_menu (NULL);
-  OmarchyMenu *menu = OMARCHY_MENU (m);
+  SigmaOSMenu *menu = SIGMAOS_MENU (m);
   GtkWidget *window = drive_window (m, 600, 500);
   gtk_widget_grab_focus (m);
   drive_key (window, NULL, GDK_KEY_j, 0);
@@ -130,7 +130,7 @@ TEST (test_menu_walks_with_vim_keys_and_arrows, "/navigation/menu-keys")
 
 TEST (test_menu_submenu_opens_right_and_closes_left, "/navigation/menu-submenu")
 {
-  OmarchyMenu *sub;
+  SigmaOSMenu *sub;
   GtkWidget *m = test_menu (&sub);
   GtkWidget *window = drive_window (m, 600, 500);
   gtk_widget_grab_focus (m);
@@ -160,7 +160,7 @@ TEST (test_menu_submenu_opens_right_and_closes_left, "/navigation/menu-submenu")
   drive_key (window, NULL, GDK_KEY_Escape, 0);
   g_assert_false (sigmaos_menu_get_opened (sub)); /* and Escape */
   /* A click on the submenu row opens it too. */
-  drive_click (GTK_WIDGET (row (OMARCHY_MENU (m), "Export")), -1, -1);
+  drive_click (GTK_WIDGET (row (SIGMAOS_MENU (m), "Export")), -1, -1);
   g_assert_true (sigmaos_menu_get_opened (sub));
   drive_click (GTK_WIDGET (row (sub, "PDF")), -1, -1);
   g_assert_cmpstr (ran->str, ==, "PNG,PDF");
@@ -178,12 +178,12 @@ count_closed (gpointer a, gpointer b)
 
 TEST (test_menu_opens_below_its_trigger_and_escape_closes, "/navigation/menu-open")
 {
-  GtkWidget *button = omarchy_button_new ("File");
+  GtkWidget *button = sigmaos_button_new ("File");
   gtk_widget_set_halign (button, GTK_ALIGN_START);
   gtk_widget_set_valign (button, GTK_ALIGN_START);
   GtkWidget *window = drive_window (button, 400, 300);
   GtkWidget *m = sigmaos_menu_new ();
-  OmarchyMenu *menu = OMARCHY_MENU (m);
+  SigmaOSMenu *menu = SIGMAOS_MENU (m);
   sigmaos_menu_append_item (menu, "Open…");
   sigmaos_menu_append_item (menu, "Save");
   sigmaos_menu_set_trigger (menu, button);
@@ -213,11 +213,11 @@ TEST (test_menu_opens_below_its_trigger_and_escape_closes, "/navigation/menu-ope
 TEST (test_menu_exclusive_rows_check_one, "/navigation/menu-radio")
 {
   GtkWidget *m = sigmaos_menu_new ();
-  OmarchyMenu *menu = OMARCHY_MENU (m);
+  SigmaOSMenu *menu = SIGMAOS_MENU (m);
   sigmaos_menu_set_held (menu, TRUE);
-  OmarchyMenuItem *a = sigmaos_menu_append_item (menu, "By name");
-  OmarchyMenuItem *b = sigmaos_menu_append_item (menu, "By date");
-  for (OmarchyMenuItem **i = (OmarchyMenuItem *[]) { a, b, NULL }; *i; i++) {
+  SigmaOSMenuItem *a = sigmaos_menu_append_item (menu, "By name");
+  SigmaOSMenuItem *b = sigmaos_menu_append_item (menu, "By date");
+  for (SigmaOSMenuItem **i = (SigmaOSMenuItem *[]) { a, b, NULL }; *i; i++) {
     sigmaos_menu_item_set_checkable (*i, TRUE);
     sigmaos_menu_item_set_exclusive (*i, TRUE);
   }
@@ -240,10 +240,10 @@ TEST (test_context_menu_opens_on_a_secondary_press, "/navigation/context-menu")
   gtk_widget_set_size_request (canvas, 300, 200);
   gtk_widget_set_focusable (canvas, TRUE);
   GtkWidget *window = drive_window (canvas, 300, 200);
-  GtkWidget *m = omarchy_context_menu_new ();
-  OmarchyMenu *menu = OMARCHY_MENU (m);
+  GtkWidget *m = sigmaos_context_menu_new ();
+  SigmaOSMenu *menu = SIGMAOS_MENU (m);
   sigmaos_menu_append_item (menu, "Copy");
-  omarchy_context_menu_set_target (OMARCHY_CONTEXT_MENU (m), canvas);
+  sigmaos_context_menu_set_target (SIGMAOS_CONTEXT_MENU (m), canvas);
   if (ran)
     g_string_free (ran, TRUE);
   ran = g_string_new ("");
@@ -276,63 +276,63 @@ TEST (test_keycap_names_and_combos, "/navigation/keycap")
     { "up", "↑" }, { "PageDown", "PgDn" }, { "space", "Space" }, { "k", "K" }, { "F11", "F11" }, { " tab ", "Tab" },
   };
   for (gsize i = 0; i < G_N_ELEMENTS (cases); i++) {
-    g_autofree char *got = omarchy_keycap_normalize (cases[i][0]);
+    g_autofree char *got = sigmaos_keycap_normalize (cases[i][0]);
     g_assert_cmpstr (got, ==, cases[i][1]);
   }
-  g_auto (GStrv) a = omarchy_key_combo_split ("Ctrl+Shift+S");
+  g_auto (GStrv) a = sigmaos_key_combo_split ("Ctrl+Shift+S");
   g_assert_cmpuint (g_strv_length (a), ==, 3);
   g_assert_cmpstr (a[1], ==, "Shift");
-  g_auto (GStrv) b = omarchy_key_combo_split ("Ctrl++");
+  g_auto (GStrv) b = sigmaos_key_combo_split ("Ctrl++");
   g_assert_cmpuint (g_strv_length (b), ==, 2);
   g_assert_cmpstr (b[1], ==, "+");
 
-  GtkWidget *combo = omarchy_key_combo_new ("Ctrl+Shift+P");
+  GtkWidget *combo = sigmaos_key_combo_new ("Ctrl+Shift+P");
   gtk_widget_set_halign (combo, GTK_ALIGN_START);
   gtk_widget_set_valign (combo, GTK_ALIGN_START);
   GtkWidget *window = drive_window (combo, 300, 100);
-  GtkWidget *shift = drive_find (combo, OMARCHY_TYPE_KEYCAP, 1);
-  g_assert_cmpstr (omarchy_keycap_get_label (OMARCHY_KEYCAP (shift)), ==, "⇧");
+  GtkWidget *shift = drive_find (combo, SIGMAOS_TYPE_KEYCAP, 1);
+  g_assert_cmpstr (sigmaos_keycap_get_label (SIGMAOS_KEYCAP (shift)), ==, "⇧");
   /* At least square, and as tall as space(18). */
   g_assert_cmpint (gtk_widget_get_width (shift), >=, gtk_widget_get_height (shift));
-  g_assert_null (drive_find (combo, OMARCHY_TYPE_KEYCAP, 3));
+  g_assert_null (drive_find (combo, SIGMAOS_TYPE_KEYCAP, 3));
   drive_close (window);
 }
 
 TEST (test_tooltip_shortcut_adds_keycaps, "/navigation/tooltip")
 {
-  GtkWidget *tip = omarchy_tooltip_new ("Save");
+  GtkWidget *tip = sigmaos_tooltip_new ("Save");
   gtk_widget_set_halign (tip, GTK_ALIGN_START);
   gtk_widget_set_valign (tip, GTK_ALIGN_START);
   GtkWidget *window = drive_window (tip, 300, 100);
   int plain = gtk_widget_get_width (tip);
-  omarchy_tooltip_set_shortcut (OMARCHY_TOOLTIP (tip), "Ctrl+S");
+  sigmaos_tooltip_set_shortcut (SIGMAOS_TOOLTIP (tip), "Ctrl+S");
   drive_wait (20);
   g_assert_cmpint (gtk_widget_get_width (tip), >, plain);
-  g_assert_nonnull (drive_find (tip, OMARCHY_TYPE_KEY_COMBO, 0));
-  omarchy_tooltip_set_shortcut (OMARCHY_TOOLTIP (tip), NULL);
+  g_assert_nonnull (drive_find (tip, SIGMAOS_TYPE_KEY_COMBO, 0));
+  sigmaos_tooltip_set_shortcut (SIGMAOS_TOOLTIP (tip), NULL);
   drive_wait (20);
   g_assert_cmpint (gtk_widget_get_width (tip), ==, plain);
-  g_assert_null (drive_find (tip, OMARCHY_TYPE_KEY_COMBO, 0));
+  g_assert_null (drive_find (tip, SIGMAOS_TYPE_KEY_COMBO, 0));
   drive_close (window);
 }
 
 TEST (test_shortcut_sheet_fills_columns, "/navigation/shortcut-sheet")
 {
-  GtkWidget *sheet = omarchy_shortcut_sheet_new ();
-  OmarchyShortcutSheet *s = OMARCHY_SHORTCUT_SHEET (sheet);
-  omarchy_shortcut_sheet_add_group (s, "File");
-  omarchy_shortcut_sheet_add_shortcut (s, "Ctrl+N", "New file");
-  omarchy_shortcut_sheet_add_group (s, "View");
-  omarchy_shortcut_sheet_add_shortcut (s, "F11", "Full screen");
-  omarchy_shortcut_sheet_add_group (s, "Go");
-  omarchy_shortcut_sheet_add_shortcut (s, "Ctrl+P", "Go to file");
+  GtkWidget *sheet = sigmaos_shortcut_sheet_new ();
+  SigmaOSShortcutSheet *s = SIGMAOS_SHORTCUT_SHEET (sheet);
+  sigmaos_shortcut_sheet_add_group (s, "File");
+  sigmaos_shortcut_sheet_add_shortcut (s, "Ctrl+N", "New file");
+  sigmaos_shortcut_sheet_add_group (s, "View");
+  sigmaos_shortcut_sheet_add_shortcut (s, "F11", "Full screen");
+  sigmaos_shortcut_sheet_add_group (s, "Go");
+  sigmaos_shortcut_sheet_add_shortcut (s, "Ctrl+P", "Go to file");
   GtkWidget *window = drive_window (sheet, 700, 300);
   /* Two columns: File and Go in the first, View in the second. */
   GtkWidget *first = gtk_widget_get_first_child (sheet);
   g_assert_nonnull (gtk_widget_get_next_sibling (first));
   g_assert_null (gtk_widget_get_next_sibling (gtk_widget_get_next_sibling (first)));
-  g_assert_cmpstr (omarchy_section_header_get_text (OMARCHY_SECTION_HEADER (drive_find (first, OMARCHY_TYPE_SECTION_HEADER, 1))), ==, "Go");
-  omarchy_shortcut_sheet_set_columns (s, 3);
+  g_assert_cmpstr (sigmaos_section_header_get_text (SIGMAOS_SECTION_HEADER (drive_find (first, SIGMAOS_TYPE_SECTION_HEADER, 1))), ==, "Go");
+  sigmaos_shortcut_sheet_set_columns (s, 3);
   g_assert_nonnull (gtk_widget_get_next_sibling (gtk_widget_get_next_sibling (gtk_widget_get_first_child (sheet))));
   drive_close (window);
 }
@@ -347,19 +347,19 @@ count_overflow (gpointer a, gpointer b)
 
 TEST (test_toolbar_overflow_clicks_and_keys, "/navigation/toolbar")
 {
-  GtkWidget *bar = omarchy_toolbar_new ();
-  OmarchyToolbar *tb = OMARCHY_TOOLBAR (bar);
-  GtkWidget *bold = omarchy_icon_button_new ("B");
-  omarchy_toolbar_append_leading (tb, bold);
-  omarchy_toolbar_append_separator (tb);
-  omarchy_toolbar_append_center (tb, omarchy_heading_new ("notes.md"));
-  GtkWidget *share = omarchy_button_new ("Share");
-  omarchy_toolbar_append_trailing (tb, share);
+  GtkWidget *bar = sigmaos_toolbar_new ();
+  SigmaOSToolbar *tb = SIGMAOS_TOOLBAR (bar);
+  GtkWidget *bold = sigmaos_icon_button_new ("B");
+  sigmaos_toolbar_append_leading (tb, bold);
+  sigmaos_toolbar_append_separator (tb);
+  sigmaos_toolbar_append_center (tb, sigmaos_heading_new ("notes.md"));
+  GtkWidget *share = sigmaos_button_new ("Share");
+  sigmaos_toolbar_append_trailing (tb, share);
   gtk_widget_set_valign (bar, GTK_ALIGN_START);
   GtkWidget *window = drive_window (bar, 600, 100);
-  GtkWidget *more = omarchy_toolbar_get_overflow_button (tb);
+  GtkWidget *more = sigmaos_toolbar_get_overflow_button (tb);
   g_assert_false (gtk_widget_get_visible (more));
-  omarchy_toolbar_set_overflow (tb, TRUE);
+  sigmaos_toolbar_set_overflow (tb, TRUE);
   drive_wait (20);
   overflowed = 0;
   g_signal_connect (bar, "overflow-triggered", G_CALLBACK (count_overflow), NULL);
@@ -370,9 +370,9 @@ TEST (test_toolbar_overflow_clicks_and_keys, "/navigation/toolbar")
   /* Slots: leading at the left edge, trailing ending at the right, sm inside. */
   graphene_point_t p;
   g_assert_true (gtk_widget_compute_point (bold, bar, &GRAPHENE_POINT_INIT (0, 0), &p));
-  g_assert_cmpfloat (p.x, ==, omarchy_theme_get_spacing (omarchy_theme_get_default (), "sm"));
+  g_assert_cmpfloat (p.x, ==, sigmaos_theme_get_spacing (sigmaos_theme_get_default (), "sm"));
   g_assert_true (gtk_widget_compute_point (more, bar, &GRAPHENE_POINT_INIT (gtk_widget_get_width (more), 0), &p));
-  g_assert_cmpfloat (p.x, ==, 600 - omarchy_theme_get_spacing (omarchy_theme_get_default (), "sm"));
+  g_assert_cmpfloat (p.x, ==, 600 - sigmaos_theme_get_spacing (sigmaos_theme_get_default (), "sm"));
   drive_close (window);
 }
 
@@ -388,9 +388,9 @@ on_activated (GtkWidget *w, int index, gpointer data)
 TEST (test_tabs_choose_on_click_and_keys, "/navigation/tabs")
 {
   static const char *const labels[] = { "General", "Display", "Audio", "Network", NULL };
-  GtkWidget *t = omarchy_tabs_new (labels);
-  OmarchyTabs *tabs = OMARCHY_TABS (t);
-  omarchy_tabs_set_current_index (tabs, 1);
+  GtkWidget *t = sigmaos_tabs_new (labels);
+  SigmaOSTabs *tabs = SIGMAOS_TABS (t);
+  sigmaos_tabs_set_current_index (tabs, 1);
   gtk_widget_set_valign (t, GTK_ALIGN_START);
   GtkWidget *window = drive_window (t, 600, 100);
   activated = 0;
@@ -399,14 +399,14 @@ TEST (test_tabs_choose_on_click_and_keys, "/navigation/tabs")
   int nat;
   gtk_widget_measure (t, GTK_ORIENTATION_HORIZONTAL, -1, NULL, &nat, NULL, NULL);
   drive_click (t, nat - 10, gtk_widget_get_height (t) / 2.0);
-  g_assert_cmpint (omarchy_tabs_get_current_index (tabs), ==, 3);
+  g_assert_cmpint (sigmaos_tabs_get_current_index (tabs), ==, 3);
   g_assert_cmpint (activated, ==, 1);
   g_assert_cmpint (activated_index, ==, 3);
   /* A click past the tabs, on the rule, chooses nothing. */
   drive_click (t, 590, gtk_widget_get_height (t) / 2.0);
   g_assert_cmpint (activated, ==, 1);
   g_assert_true (gtk_widget_has_focus (t));
-  omarchy_tabs_set_current_index (tabs, 1);
+  sigmaos_tabs_set_current_index (tabs, 1);
   static const struct {
     guint key;
     int want;
@@ -415,7 +415,7 @@ TEST (test_tabs_choose_on_click_and_keys, "/navigation/tabs")
   activated = 0;
   for (gsize i = 0; i < G_N_ELEMENTS (steps); i++) {
     drive_key (window, NULL, steps[i].key, 0);
-    g_assert_cmpint (omarchy_tabs_get_current_index (tabs), ==, steps[i].want);
+    g_assert_cmpint (sigmaos_tabs_get_current_index (tabs), ==, steps[i].want);
   }
   g_assert_cmpint (activated, ==, 6);
   drive_close (window);
@@ -423,22 +423,22 @@ TEST (test_tabs_choose_on_click_and_keys, "/navigation/tabs")
 
 TEST (test_rail_chooses_on_click_and_keys, "/navigation/icon-rail")
 {
-  GtkWidget *r = omarchy_icon_rail_new ();
-  OmarchyIconRail *rail = OMARCHY_ICON_RAIL (r);
+  GtkWidget *r = sigmaos_icon_rail_new ();
+  SigmaOSIconRail *rail = SIGMAOS_ICON_RAIL (r);
   const char *names[] = { "Files", "Search", "Source control", "Debug", "Settings" };
   for (int i = 0; i < 5; i++)
-    omarchy_icon_rail_append (rail, "x", names[i]);
+    sigmaos_icon_rail_append (rail, "x", names[i]);
   gtk_widget_set_halign (r, GTK_ALIGN_START);
   gtk_widget_set_valign (r, GTK_ALIGN_START);
   GtkWidget *window = drive_window (r, 200, 400);
   activated = 0;
   g_signal_connect (r, "activated", G_CALLBACK (on_activated), NULL);
-  int item = omarchy_icon_rail_get_item_size (rail);
+  int item = sigmaos_icon_rail_get_item_size (rail);
   drive_click (r, gtk_widget_get_width (r) / 2.0, gtk_widget_get_height (r) - item / 2.0 - 4);
-  g_assert_cmpint (omarchy_icon_rail_get_current_index (rail), ==, 4); /* a press on the last item */
+  g_assert_cmpint (sigmaos_icon_rail_get_current_index (rail), ==, 4); /* a press on the last item */
   g_assert_cmpint (activated, ==, 1);
   g_assert_true (gtk_widget_has_focus (r));
-  omarchy_icon_rail_set_current_index (rail, 0);
+  sigmaos_icon_rail_set_current_index (rail, 0);
   static const struct {
     guint key;
     int want;
@@ -446,7 +446,7 @@ TEST (test_rail_chooses_on_click_and_keys, "/navigation/icon-rail")
                 { GDK_KEY_End, 4 }, { GDK_KEY_Down, 4 }, { GDK_KEY_Home, 0 }, { GDK_KEY_Right, 0 }, { GDK_KEY_Left, 0 } };
   for (gsize i = 0; i < G_N_ELEMENTS (steps); i++) {
     drive_key (window, NULL, steps[i].key, 0);
-    g_assert_cmpint (omarchy_icon_rail_get_current_index (rail), ==, steps[i].want);
+    g_assert_cmpint (sigmaos_icon_rail_get_current_index (rail), ==, steps[i].want);
   }
   drive_close (window);
 }

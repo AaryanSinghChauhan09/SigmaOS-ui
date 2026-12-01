@@ -1,6 +1,6 @@
 #include "gallery.h"
 
-using namespace Omarchy;
+using namespace SigmaOS;
 
 namespace {
 
@@ -73,7 +73,7 @@ void build(Column *body, QWidget *parent) {
   Row *headings = Gallery::row(body, parent, huge, Qt::AlignTop);
   Column *left = Gallery::column(headings, parent, huge, Qt::AlignTop);
   left->parentWidget()->setFixedWidth(240);
-  auto *settings = new Heading(QStringLiteral("Settings"), QStringLiteral("Omarchy"));
+  auto *settings = new Heading(QStringLiteral("Settings"), QStringLiteral("SigmaOS"));
   settings->setLevel(QStringLiteral("display"));
   setFill(settings);
   left->addWidget(settings);

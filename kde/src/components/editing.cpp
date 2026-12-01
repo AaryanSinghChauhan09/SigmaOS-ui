@@ -1,13 +1,13 @@
-#include "Omarchy/Editing.h"
+#include "SigmaOS/Editing.h"
 
 #include <QKeyEvent>
 #include <QPainter>
 #include <QWheelEvent>
 #include <cmath>
 
-#include "Omarchy/Paint.h"
+#include "SigmaOS/Paint.h"
 
-namespace Omarchy {
+namespace SigmaOS {
 
 // JavaScript's Math.round: halves toward +∞.
 static qreal jsRound(qreal v) { return std::floor(v + 0.5); }
@@ -732,4 +732,4 @@ void DropIndicator::paintEvent(QPaintEvent *) {
   Paint::surface(p, QRectF(rect()), qMin<qreal>(tk.smallRadius(), height() / 2.0), tk.accent());
 }
 
-}  // namespace Omarchy
+}  // namespace SigmaOS

@@ -1,19 +1,19 @@
-//! A tiny Omarchy panel in Tauri, following the live theme (the Tauri twin of examples/web-electron
+//! A tiny SigmaOS panel in Tauri, following the live theme (the Tauri twin of examples/web-electron
 //! and examples/rune).
 //!
 //!   cargo run --release                          a window; switch themes while it runs
 //!   cargo run --release --features snap -- --snap out.png
 //!                                                render once, offscreen, to a PNG, and exit
 //!
-//! The whole adoption: `.plugin(tauri_plugin_omarchy::init())` here, and `import "@omarchy/ui"` in
+//! The whole adoption: `.plugin(tauri_plugin_sigmaos::init())` here, and `import "@sigmaos/ui"` in
 //! the page (dist/app.js).
 
 fn main() {
     #[cfg(feature = "snap")]
-    let snap = tauri_plugin_omarchy::snap::from_args(); // first: it starts a private display
+    let snap = tauri_plugin_sigmaos::snap::from_args(); // first: it starts a private display
 
     #[allow(unused_mut)]
-    let mut app = tauri::Builder::default().plugin(tauri_plugin_omarchy::init());
+    let mut app = tauri::Builder::default().plugin(tauri_plugin_sigmaos::init());
 
     #[cfg(feature = "snap")]
     if let Some(snap) = snap {

@@ -40,13 +40,13 @@ export function check(probe, { reduced }) {
   const call = probe.calls[0];
   if (call) {
     if (call.background !== "#eff1f5ff") fail.push(`the hook got palette.background ${call.background}, not #eff1f5ff`);
-    if (call.apiBackground !== "#eff1f5ff") fail.push(`omarchy.tokens read ${call.apiBackground} in the hook`);
+    if (call.apiBackground !== "#eff1f5ff") fail.push(`sigmaos.tokens read ${call.apiBackground} in the hook`);
     if (call.revision !== 1) fail.push(`revision ${call.revision} in the hook, not 1`);
-    if (call.radius !== "0px") fail.push(`--omarchy-radius read ${call.radius} in the hook`);
+    if (call.radius !== "0px") fail.push(`--sigmaos-radius read ${call.radius} in the hook`);
   }
   if (probe.revision !== 1) fail.push(`revision ${probe.revision} at the end, not 1`);
   const last = probe.samples[probe.samples.length - 1];
-  if (!last || !same(last.bg, TO)) fail.push(`--omarchy-background ended at ${last && last.bg}, not ${TO}`);
+  if (!last || !same(last.bg, TO)) fail.push(`--sigmaos-background ended at ${last && last.bg}, not ${TO}`);
   const mid = probe.samples.filter((s) => between(s.bg, FROM, TO));
   const fadingSeen = probe.samples.some((s) => s.fading);
   if (reduced) {

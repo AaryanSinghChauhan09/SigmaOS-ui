@@ -50,7 +50,7 @@ wheels = [
 ]
 
 [[package]]
-name = "omarchy-textual"
+name = "sigmaos-textual"
 version = "0.1.0"
 source = { editable = "../../tui/textual" }
 dependencies = [
@@ -67,15 +67,15 @@ requires-dist = [
 ]
 
 [[package]]
-name = "omarchy-ui-example-textual"
+name = "sigmaos-ui-example-textual"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
-    { name = "omarchy-textual" },
+    { name = "sigmaos-textual" },
 ]
 
 [package.metadata]
-requires-dist = [{ name = "omarchy-textual", editable = "../../tui/textual" }]
+requires-dist = [{ name = "sigmaos-textual", editable = "../../tui/textual" }]
 
 [[package]]
 name = "platformdirs"

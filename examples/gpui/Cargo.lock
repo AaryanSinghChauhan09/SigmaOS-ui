@@ -3475,7 +3475,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "omarchy-gpui"
+name = "sigmaos-gpui"
 version = "0.1.0"
 dependencies = [
  "anyhow",
@@ -3484,12 +3484,12 @@ dependencies = [
  "gpui-pre-platform",
  "gpui-pre-wgpu",
  "image",
- "omarchy-theme",
+ "sigmaos-theme",
  "unicode-segmentation",
 ]
 
 [[package]]
-name = "omarchy-theme"
+name = "sigmaos-theme"
 version = "0.1.0"
 dependencies = [
  "notify",
@@ -3498,10 +3498,10 @@ dependencies = [
 ]
 
 [[package]]
-name = "omarchy-ui-example-gpui"
+name = "sigmaos-ui-example-gpui"
 version = "0.1.0"
 dependencies = [
- "omarchy-gpui",
+ "sigmaos-gpui",
 ]
 
 [[package]]

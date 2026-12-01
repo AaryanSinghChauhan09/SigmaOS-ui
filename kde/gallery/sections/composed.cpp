@@ -1,6 +1,6 @@
 #include "gallery.h"
 
-using namespace Omarchy;
+using namespace SigmaOS;
 
 // Real UIs built only from kit components and tokens: the test that the kit is complete. No
 // painting of its own, only layout (qt/gallery/sections/composed.qml).

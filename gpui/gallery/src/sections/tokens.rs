@@ -1,8 +1,8 @@
 //! The `tokens` section (spec/gallery.md).
 
-use omarchy_gpui::gpui::{prelude::*, *};
-use omarchy_gpui::ui::{border, label};
-use omarchy_gpui::{Paint, color};
+use sigmaos_gpui::gpui::{prelude::*, *};
+use sigmaos_gpui::ui::{border, label};
+use sigmaos_gpui::{Paint, color};
 
 use crate::Gallery;
 

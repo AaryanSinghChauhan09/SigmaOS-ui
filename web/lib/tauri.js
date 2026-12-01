@@ -2,13 +2,13 @@
 // broadway display, no window on the desktop), for the Tauri tests:
 //
 //   const page = await openTauri("test/pages/live.html", { width: 400, height: 200 });
-//   await page.eval("omarchy.revision");          // awaited in the page, JSON back
+//   await page.eval("sigmaos.revision");          // awaited in the page, JSON back
 //   await page.snap("/abs/out.png");             // the page at its device scale
 //   await page.reload();
 //   await page.close();
 //
 // PAGE is a path under web/, served by the gallery's gallery: protocol. The app adopts the theme
-// as any Tauri app does (tauri-plugin-omarchy), under whatever OMARCHY_UI_* the caller's
+// as any Tauri app does (tauri-plugin-sigmaos), under whatever SIGMAOS_UI_* the caller's
 // environment has.
 
 import { spawn } from "node:child_process";
@@ -17,16 +17,16 @@ import { join } from "node:path";
 import { createInterface } from "node:readline";
 import { REPO } from "./core.js";
 
-/** The gallery app: $OMARCHY_TAURI_GALLERY, else this checkout's build (web/tauri/build). */
+/** The gallery app: $SIGMAOS_TAURI_GALLERY, else this checkout's build (web/tauri/build). */
 export function findTauriGallery(env = process.env) {
-  if (env.OMARCHY_TAURI_GALLERY) return env.OMARCHY_TAURI_GALLERY;
-  const p = join(REPO, "web/tauri/target/release/omarchy-tauri-gallery");
+  if (env.SIGMAOS_TAURI_GALLERY) return env.SIGMAOS_TAURI_GALLERY;
+  const p = join(REPO, "web/tauri/target/release/sigmaos-tauri-gallery");
   return existsSync(p) ? p : null;
 }
 
 export async function openTauri(page, { width = 400, height = 200, scale = 2, env = process.env, timeout = 30000 } = {}) {
   const bin = findTauriGallery(env);
-  if (!bin) throw new Error("no omarchy-tauri-gallery (web/tauri/build)");
+  if (!bin) throw new Error("no sigmaos-tauri-gallery (web/tauri/build)");
   const child = spawn(bin, ["--drive", page, "--size", `${width}x${height}`, "--scale", String(scale)], {
     env,
     stdio: ["pipe", "pipe", "pipe"],
@@ -39,7 +39,7 @@ export async function openTauri(page, { width = 400, height = 200, scale = 2, en
   let exited = false;
   child.on("exit", (code) => {
     exited = true;
-    const err = new Error(`omarchy-tauri-gallery exited (${code})\n${stderr.trim().split("\n").slice(-10).join("\n")}`);
+    const err = new Error(`sigmaos-tauri-gallery exited (${code})\n${stderr.trim().split("\n").slice(-10).join("\n")}`);
     ready.reject(err);
     for (const w of waiting.values()) w.reject(err);
     waiting.clear();
@@ -74,7 +74,7 @@ export async function openTauri(page, { width = 400, height = 200, scale = 2, en
 
   let next = 1;
   const request = (req) => {
-    if (exited) return Promise.reject(new Error("omarchy-tauri-gallery has exited"));
+    if (exited) return Promise.reject(new Error("sigmaos-tauri-gallery has exited"));
     const id = next++;
     return new Promise((resolve, reject) => {
       waiting.set(id, { resolve, reject });

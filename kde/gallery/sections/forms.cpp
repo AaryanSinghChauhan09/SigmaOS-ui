@@ -1,6 +1,6 @@
 #include "gallery.h"
 
-using namespace Omarchy;
+using namespace SigmaOS;
 
 namespace {
 
@@ -74,7 +74,7 @@ void build(Column *body, QWidget *parent) {
   wrong->setFixedWidth(220);
   secrets->addWidget(wrong, Qt::AlignTop);
 
-  auto *notes = new TextArea(QStringLiteral("Back up your dotfiles\nbefore switching themes,\nthen run omarchy update."));
+  auto *notes = new TextArea(QStringLiteral("Back up your dotfiles\nbefore switching themes,\nthen run sigmaos update."));
   notes->setFixedWidth(480);
   body->addWidget(notes);
 }

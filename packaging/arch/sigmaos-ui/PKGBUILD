@@ -1,0 +1,57 @@
+# SigmaOS UI for any app on the system: the Qt Quick modules (`import SigmaOS.Theme`,
+# `import SigmaOS.Ui`) installed into Qt's QML directory, the sigmaos-theme token CLI, and
+# libsigmaos-theme, the same resolver and live watch as a C library (sigmaos-theme.h,
+# `pkg-config sigmaos-theme`) for toolkits without a binding. Built from this checkout, as
+# SigmaOS's own apps package themselves (source=(), $startdir):
+#
+#   cd packaging/arch/sigmaos-ui && makepkg -fsi
+#
+# The Rust crates aren't packaged: Rust apps depend on them through Cargo (docs/using-rust.md).
+
+_root="$startdir/../../.."
+
+pkgname=sigmaos-ui
+# 0.1.0.r<commits>.g<hash>, so an installed build names the commit it came from. Worked out here
+# rather than in pkgver(), which would rewrite this line in the checkout on every build.
+pkgver=0.1.0.r$(git -C "$_root" rev-list --count HEAD).g$(git -C "$_root" rev-parse --short=7 HEAD)
+pkgrel=1
+pkgdesc='SigmaOS UI kit: Qt Quick modules that follow the live SigmaOS theme, the sigmaos-theme token CLI and C library'
+arch=('x86_64' 'aarch64')
+license=('MIT')
+# The plugin is built against the installed Qt and loads into that version or a newer 6.x:
+# rebuild it when Qt updates, like any package with a QML plugin.
+depends=('qt6-base' 'qt6-declarative')
+makedepends=('gcc' 'make' 'cargo' 'git')
+# makepkg turns this into the soname's versioned provide (libsigmaos-theme.so=0-64).
+provides=('libsigmaos-theme.so')
+source=()
+sha256sums=()
+
+build() {
+  mkdir -p "$srcdir/qt-module"
+  cd "$srcdir/qt-module"
+  qmake6 "$_root/qt/module/module.pro" \
+    QMAKE_CFLAGS_RELEASE="$CFLAGS" QMAKE_CXXFLAGS_RELEASE="$CXXFLAGS" QMAKE_LFLAGS_RELEASE="$LDFLAGS"
+  make
+
+  cd "$_root"
+  cargo build --release --locked -p sigmaos-theme -p sigmaos-theme-ffi --target-dir "$srcdir/target"
+}
+
+package() {
+  make -C "$srcdir/qt-module" install INSTALL_ROOT="$pkgdir"
+  install -Dm755 "$srcdir/target/release/sigmaos-theme" "$pkgdir/usr/bin/sigmaos-theme"
+  # /usr/lib/libsigmaos-theme.so.0 (+ the .so link), /usr/include/sigmaos-theme.h,
+  # /usr/lib/pkgconfig/sigmaos-theme.pc (docs/using-c.md).
+  "$_root/crates/sigmaos-theme-ffi/stage" "$srcdir/target/release/libsigmaos_theme_ffi.so" "$pkgdir" /usr
+
+  cd "$_root"
+  # snap.qml renders any QML window to a PNG with the qml tool (docs/using-qt.md).
+  install -Dm644 examples/qt-installed/snap.qml "$pkgdir/usr/share/sigmaos-ui/snap.qml"
+  install -Dm644 examples/qt-installed/main.qml "$pkgdir/usr/share/sigmaos-ui/examples/panel.qml"
+  install -Dm644 -t "$pkgdir/usr/share/doc/sigmaos-ui" docs/*.md
+  # Every SigmaOS theme rendered as sigmaos-theme-set would, for SIGMAOS_UI_THEME_DIR previews.
+  for dir in fixtures/themes/*/; do
+    install -Dm644 -t "$pkgdir/usr/share/sigmaos-ui/themes/$(basename "$dir")" "$dir"*
+  done
+}

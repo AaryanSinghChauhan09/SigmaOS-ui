@@ -2,11 +2,11 @@
 //! spec/terminal.md lists. A section is the page frame (2 columns, 1 row of padding, the title, a
 //! blank row) around its body.
 
-use omarchy_ratatui::layout::{Blank, Col, centered, col, custom, filled, row, sized};
-use omarchy_ratatui::paint::{self, Ink};
-use omarchy_ratatui::ratatui::layout::Rect;
-use omarchy_ratatui::ui::*;
-use omarchy_ratatui::{Draw, Theme};
+use sigmaos_ratatui::layout::{Blank, Col, centered, col, custom, filled, row, sized};
+use sigmaos_ratatui::paint::{self, Ink};
+use sigmaos_ratatui::ratatui::layout::Rect;
+use sigmaos_ratatui::ui::*;
+use sigmaos_ratatui::{Draw, Theme};
 
 use crate::state::{MODULES, NOTIFY, State, THEMES};
 
@@ -164,7 +164,7 @@ fn surfaces(s: &State) -> Col {
     let headings = row(2)
         .child(
             col(1)
-                .child(Heading::new("Settings").subtitle("Omarchy").level(HeadingLevel::Display).width(30))
+                .child(Heading::new("Settings").subtitle("SigmaOS").level(HeadingLevel::Display).width(30))
                 .child(Heading::new("Appearance").subtitle("Theme, font and rounding").level(HeadingLevel::Heading).width(30)),
         )
         .child(col(1).child(Heading::new("Frame").trailing(IconButton::new(g(0xF141))).width(30)).child(Heading::new("notes.md").subtitle("~/Documents").centered(true).width(30)));
@@ -239,7 +239,7 @@ fn tiles(s: &State) -> Col {
     let avatars = row(2)
         .child(Avatar::new("ada").size(AvatarSize::Small))
         .child(Avatar::new("Basecamp"))
-        .child(Avatar::new("Omarchy").size(AvatarSize::Large).round(true))
+        .child(Avatar::new("SigmaOS").size(AvatarSize::Large).round(true))
         .child(Avatar::new("").glyph(g(0xF06A9)))
         .child(Avatar::new("Picture").image(pic()).size(AvatarSize::Small))
         .child(Avatar::new("Picture").image(pic()).round(true))
@@ -290,12 +290,12 @@ fn messages(s: &State) -> Col {
         .child(boxes)
         .child(
             col(1)
-                .child(Banner::new("Omarchy 3.2 is available").tone(Tone::INFO).action("Update").dismissible(true).width(CONTENT))
+                .child(Banner::new("SigmaOS 3.2 is available").tone(Tone::INFO).action("Update").dismissible(true).width(CONTENT))
                 .child(Banner::new("Backup finished").tone(Tone::Success).dismissible(true).width(CONTENT))
                 .child(Banner::new("Battery is low (12%)").tone(Tone::Warning).dismissible(true).width(CONTENT))
                 .child(Banner::new("Could not reach the update server").tone(Tone::ERROR).dismissible(true).width(CONTENT)),
         )
-        .child(Toast::new("Export finished").text("omarchy-demo.mp4 · 42 MB").glyph(g(0xF012C)).action("Open").countdown(0.6).width(45))
+        .child(Toast::new("Export finished").text("sigmaos-demo.mp4 · 42 MB").glyph(g(0xF012C)).action("Open").countdown(0.6).width(45))
 }
 
 pub const MENU_ITEMS: [&str; 7] = ["New", "Open…", "Save", "Duplicate", "Sidebar", "Word wrap", "Export"];
@@ -386,7 +386,7 @@ fn forms(s: &State) -> Col {
         .child(settings)
         .child(row(4).child(checks).child(radios))
         .child(passwords)
-        .child(TextArea::new("Back up your dotfiles\nbefore switching themes,\nthen run omarchy update.").width(60))
+        .child(TextArea::new("Back up your dotfiles\nbefore switching themes,\nthen run sigmaos update.").width(60))
 }
 
 fn pickers(s: &State) -> Col {
@@ -420,7 +420,7 @@ fn pickers(s: &State) -> Col {
 
 pub fn tree_nodes() -> Vec<TreeNode> {
     let file = || g(0xF0219);
-    vec![TreeNode::new("root", "omarchy-ui").glyph(g(0xF0770)).children([
+    vec![TreeNode::new("root", "sigmaos-ui").glyph(g(0xF0770)).children([
         TreeNode::new("qt", "qt").glyph(g(0xF0770)).children([TreeNode::new("qt/button", "Button.qml").glyph(file()), TreeNode::new("qt/table", "Table.qml").glyph(file())]),
         TreeNode::new("rune", "rune").glyph(g(0xF024B)).children([TreeNode::new("rune/lib", "lib.rs").glyph(file())]),
         TreeNode::new("spec", "spec").glyph(g(0xF0770)).children([TreeNode::new("spec/tokens", "tokens.md").glyph(file())]),

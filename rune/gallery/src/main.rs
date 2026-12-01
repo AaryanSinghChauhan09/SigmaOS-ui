@@ -1,19 +1,19 @@
-//! The Rune gallery: every Omarchy UI primitive in the live theme, section for section with the
+//! The Rune gallery: every SigmaOS UI primitive in the live theme, section for section with the
 //! Qt gallery (spec/gallery.md), following theme switches live.
 //!
-//!   omarchy-rune-gallery                                      a window
-//!   omarchy-rune-gallery --snap out.png --scene buttons       one section, headless (Rune's tooling)
-//!   omarchy-rune-gallery --dump-tokens                        canonical token JSON
-//!   omarchy-rune-gallery --list-sections                      the sections, in order
-//!   OMARCHY_UI_THEME_DIR=fixtures/themes/nord omarchy-rune-gallery --snap nord.png --scene all
+//!   sigmaos-rune-gallery                                      a window
+//!   sigmaos-rune-gallery --snap out.png --scene buttons       one section, headless (Rune's tooling)
+//!   sigmaos-rune-gallery --dump-tokens                        canonical token JSON
+//!   sigmaos-rune-gallery --list-sections                      the sections, in order
+//!   SIGMAOS_UI_THEME_DIR=fixtures/themes/nord sigmaos-rune-gallery --snap nord.png --scene all
 //!
 //! Each section is `sections/<name>.rs` with `pub fn build(s, t, layer) -> Vec<El>`; `layer`
 //! collects overlays (open dropdowns, menus) mounted above the page. Adding a section: write the
 //! module, list it in `gallery!` below (same name as the Qt gallery's `sections/<name>.qml`), and
 //! keep any state it needs in its own struct, as a field of `State`.
 
-use omarchy_rune::ui::section_header;
-use omarchy_rune::{Theme, Themed};
+use sigmaos_rune::ui::section_header;
+use sigmaos_rune::{Theme, Themed};
 use rune::{AppSpec, Cx, El, TextEdit, col};
 
 mod sections;
@@ -68,7 +68,7 @@ pub(crate) fn init() -> State {
         wifi: true,
         bluetooth: false,
         search: TextEdit::new(""),
-        name: TextEdit::new("Omarchy"),
+        name: TextEdit::new("SigmaOS"),
         hovered: TextEdit::new("Hovered"),
         gaps: 10,
         theme_choice: "tokyo-night".into(),
@@ -167,17 +167,17 @@ fn view(s: &State, _cx: &mut Cx<State>) -> El {
 
 fn main() {
     if std::env::args().any(|a| a == "--dump-tokens") {
-        println!("{}", omarchy_theme::load().to_canonical_json());
+        println!("{}", sigmaos_theme::load().to_canonical_json());
         return;
     }
     if std::env::args().any(|a| a == "--list-sections") {
         println!("{}", SECTIONS.join("\n"));
         return;
     }
-    // Follows the theme (setup, poll, the per-frame apply and the font) through omarchy_rune.
-    omarchy_rune::run(AppSpec {
+    // Follows the theme (setup, poll, the per-frame apply and the font) through sigmaos_rune.
+    sigmaos_rune::run(AppSpec {
         scenes: SCENES,
-        ..AppSpec::new("Omarchy UI · Rune", (WIDTH, 900.0), init, view)
+        ..AppSpec::new("SigmaOS UI · Rune", (WIDTH, 900.0), init, view)
     });
 }
 
@@ -186,7 +186,7 @@ mod tests {
     use super::*;
     use rune::{Env, Runtime};
 
-    /// The view as `omarchy_rune::run` wraps it: the theme applied first.
+    /// The view as `sigmaos_rune::run` wraps it: the theme applied first.
     fn view(s: &State, cx: &mut Cx<State>) -> El {
         s.theme.apply(cx);
         super::view(s, cx)
@@ -197,9 +197,9 @@ mod tests {
             .join("../../fixtures/themes")
             .join(name);
         let read = |f: &str| std::fs::read_to_string(dir.join(f)).unwrap_or_default();
-        Theme::from_tokens(omarchy_theme::resolve(&omarchy_theme::Sources {
-            colors: omarchy_theme::parse::parse_colors(&read("colors.toml")),
-            shell: omarchy_theme::parse::parse_shell(&read("shell.toml")),
+        Theme::from_tokens(sigmaos_theme::resolve(&sigmaos_theme::Sources {
+            colors: sigmaos_theme::parse::parse_colors(&read("colors.toml")),
+            shell: sigmaos_theme::parse::parse_shell(&read("shell.toml")),
             font_family: "monospace".into(),
             resolved_font_family: "monospace".into(),
             ..Default::default()
@@ -230,7 +230,7 @@ mod tests {
         }
     }
 
-    /// Pressing a switch flips it through the Omarchy primitive's handler.
+    /// Pressing a switch flips it through the SigmaOS primitive's handler.
     #[test]
     fn toggles_toggle() {
         let mut s = init();
@@ -410,7 +410,7 @@ mod tests {
                 },
             );
             rt.frame(0.0);
-            let want = omarchy_theme::strings::lookup(language, "common.noMatchesFor")
+            let want = sigmaos_theme::strings::lookup(language, "common.noMatchesFor")
                 .unwrap()
                 .replace("%1", "zzz");
             if !line.is_empty() {
@@ -431,7 +431,7 @@ mod tests {
     /// steppers (pickers, layout).
     #[test]
     fn default_labels_follow_the_display_language() {
-        let lookup = |l: &str, k: &str| omarchy_theme::strings::lookup(l, k).unwrap().to_string();
+        let lookup = |l: &str, k: &str| sigmaos_theme::strings::lookup(l, k).unwrap().to_string();
         for language in ["en", "de", "ja"] {
             let shows = |section: &'static str, want: &[String]| {
                 let mut s = init();
@@ -868,7 +868,7 @@ mod tests {
         press(&mut rt, "cal-2026-11-20");
         assert_eq!(
             rt.state.layout.day,
-            omarchy_rune::ui::Date::new(2026, 11, 20)
+            sigmaos_rune::ui::Date::new(2026, 11, 20)
         );
         press(&mut rt, "cal-next");
         assert_eq!(rt.state.layout.month, (2026, 12));
@@ -879,7 +879,7 @@ mod tests {
     /// 840 ms (420 ms each way), and under reduced motion both stand still as text.
     #[test]
     fn spinners_turn_and_pulse_on_the_clock() {
-        use omarchy_rune::ui::Spinner;
+        use sigmaos_rune::ui::Spinner;
         let mut rt = runtime("progress");
         rt.frame(0.225);
         let els = rt.elements();
@@ -911,7 +911,7 @@ mod tests {
         }
 
         let mut s = init();
-        s.theme = Theme::from_tokens(omarchy_theme::Tokens {
+        s.theme = Theme::from_tokens(sigmaos_theme::Tokens {
             reduce_motion: true,
             ..fixture("tokyo-night").tokens().clone()
         });

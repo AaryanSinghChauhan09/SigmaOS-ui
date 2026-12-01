@@ -3,52 +3,52 @@ const g = (cp) => String.fromCodePoint(cp);
 // The sample picture, shared with the Qt and Rune galleries.
 const photo = new URL("../assets/avatar.png", import.meta.url).href;
 const missing = new URL("../assets/missing.png", import.meta.url).href;
-const ground = `ground="var(--omarchy-background)"`;
+const ground = `ground="var(--sigmaos-background)"`;
 
 export default {
   title: "Tiles",
   html: `
-<div class="row" style="gap: var(--omarchy-space-control-gap)">
-  <omarchy-badge text="New"></omarchy-badge>
-  <omarchy-badge text="3" tone="accent" filled></omarchy-badge>
-  <omarchy-badge text="12" tone="urgent" filled></omarchy-badge>
-  <omarchy-badge text="Online" tone="success"></omarchy-badge>
-  <omarchy-badge text="Low" tone="warning"></omarchy-badge>
-  <omarchy-badge text="Offline" tone="urgent"></omarchy-badge>
+<div class="row" style="gap: var(--sigmaos-space-control-gap)">
+  <sigmaos-badge text="New"></sigmaos-badge>
+  <sigmaos-badge text="3" tone="accent" filled></sigmaos-badge>
+  <sigmaos-badge text="12" tone="urgent" filled></sigmaos-badge>
+  <sigmaos-badge text="Online" tone="success"></sigmaos-badge>
+  <sigmaos-badge text="Low" tone="warning"></sigmaos-badge>
+  <sigmaos-badge text="Offline" tone="urgent"></sigmaos-badge>
 </div>
-<div class="row" style="gap: var(--omarchy-space-xxl)">
-  <omarchy-status-dot tone="success"></omarchy-status-dot>
-  <omarchy-status-dot tone="warning"></omarchy-status-dot>
-  <omarchy-status-dot tone="urgent"></omarchy-status-dot>
-  <omarchy-status-dot tone="muted"></omarchy-status-dot>
-  <omarchy-status-dot tone="accent"></omarchy-status-dot>
-  <omarchy-avatar name="Ryan" round status="success" ${ground}></omarchy-avatar>
-  <omarchy-avatar name="Photo" source="${photo}" status="warning" ${ground}></omarchy-avatar>
-  <omarchy-avatar name="Server" glyph="${g(0xf048b)}" status="urgent" ${ground}></omarchy-avatar>
+<div class="row" style="gap: var(--sigmaos-space-xxl)">
+  <sigmaos-status-dot tone="success"></sigmaos-status-dot>
+  <sigmaos-status-dot tone="warning"></sigmaos-status-dot>
+  <sigmaos-status-dot tone="urgent"></sigmaos-status-dot>
+  <sigmaos-status-dot tone="muted"></sigmaos-status-dot>
+  <sigmaos-status-dot tone="accent"></sigmaos-status-dot>
+  <sigmaos-avatar name="Ryan" round status="success" ${ground}></sigmaos-avatar>
+  <sigmaos-avatar name="Photo" source="${photo}" status="warning" ${ground}></sigmaos-avatar>
+  <sigmaos-avatar name="Server" glyph="${g(0xf048b)}" status="urgent" ${ground}></sigmaos-avatar>
 </div>
-<div class="row" style="gap: var(--omarchy-space-xxl)">
-  <omarchy-avatar name="ada" size="small"></omarchy-avatar>
-  <omarchy-avatar name="Basecamp"></omarchy-avatar>
-  <omarchy-avatar name="Omarchy" size="large" round></omarchy-avatar>
-  <omarchy-avatar name="Robot" glyph="${g(0xf06a9)}"></omarchy-avatar>
-  <omarchy-avatar name="Photo" source="${photo}" size="small"></omarchy-avatar>
-  <omarchy-avatar name="Photo" source="${photo}" round></omarchy-avatar>
-  <omarchy-avatar name="Photo" source="${photo}" size="large"></omarchy-avatar>
-  <omarchy-avatar name="Missing" source="${missing}"></omarchy-avatar>
+<div class="row" style="gap: var(--sigmaos-space-xxl)">
+  <sigmaos-avatar name="ada" size="small"></sigmaos-avatar>
+  <sigmaos-avatar name="Basecamp"></sigmaos-avatar>
+  <sigmaos-avatar name="SigmaOS" size="large" round></sigmaos-avatar>
+  <sigmaos-avatar name="Robot" glyph="${g(0xf06a9)}"></sigmaos-avatar>
+  <sigmaos-avatar name="Photo" source="${photo}" size="small"></sigmaos-avatar>
+  <sigmaos-avatar name="Photo" source="${photo}" round></sigmaos-avatar>
+  <sigmaos-avatar name="Photo" source="${photo}" size="large"></sigmaos-avatar>
+  <sigmaos-avatar name="Missing" source="${missing}"></sigmaos-avatar>
 </div>
-<div class="row" style="gap: var(--omarchy-space-xxl)">
-  <omarchy-avatar name="Files" icon-name="org.gnome.Nautilus"></omarchy-avatar>
-  <omarchy-avatar name="Terminal" icon-name="utilities-terminal"></omarchy-avatar>
-  <omarchy-avatar name="Firefox" icon-name="firefox"></omarchy-avatar>
-  <omarchy-avatar name="Chromium" icon-name="chromium" size="small"></omarchy-avatar>
-  <omarchy-avatar name="Steam" icon-name="steam" size="large"></omarchy-avatar>
-  <omarchy-avatar name="Btop" icon-name="btop" size="small"></omarchy-avatar>
-  <omarchy-avatar name="Nothing" icon-name="no-such-app" glyph="${g(0xf120)}"></omarchy-avatar>
+<div class="row" style="gap: var(--sigmaos-space-xxl)">
+  <sigmaos-avatar name="Files" icon-name="org.gnome.Nautilus"></sigmaos-avatar>
+  <sigmaos-avatar name="Terminal" icon-name="utilities-terminal"></sigmaos-avatar>
+  <sigmaos-avatar name="Firefox" icon-name="firefox"></sigmaos-avatar>
+  <sigmaos-avatar name="Chromium" icon-name="chromium" size="small"></sigmaos-avatar>
+  <sigmaos-avatar name="Steam" icon-name="steam" size="large"></sigmaos-avatar>
+  <sigmaos-avatar name="Btop" icon-name="btop" size="small"></sigmaos-avatar>
+  <sigmaos-avatar name="Nothing" icon-name="no-such-app" glyph="${g(0xf120)}"></sigmaos-avatar>
 </div>
-<omarchy-tile-grid columns="4" cursor-index="2"></omarchy-tile-grid>`,
+<sigmaos-tile-grid columns="4" cursor-index="2"></sigmaos-tile-grid>`,
 
   setup(body) {
-    body.querySelector("omarchy-tile-grid").tiles = [
+    body.querySelector("sigmaos-tile-grid").tiles = [
       { glyph: g(0xf120), label: "Terminal" },
       { glyph: g(0xf07b), label: "Files" },
       { glyph: g(0xf0ac), label: "Browser" },

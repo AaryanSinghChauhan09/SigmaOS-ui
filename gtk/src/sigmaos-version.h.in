@@ -1,0 +1,4 @@
+/* sigmaos-version.h: the library's version. */
+#pragma once
+
+#define SIGMAOS_GTK_VERSION "@VERSION@"

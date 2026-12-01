@@ -1,8 +1,8 @@
 //! The `progress` section (spec/gallery.md).
 
-use omarchy_gpui::Paint;
-use omarchy_gpui::gpui::{prelude::*, *};
-use omarchy_gpui::ui::{Meter, ProgressBar, Spinner};
+use sigmaos_gpui::Paint;
+use sigmaos_gpui::gpui::{prelude::*, *};
+use sigmaos_gpui::ui::{Meter, ProgressBar, Spinner};
 
 use crate::Gallery;
 

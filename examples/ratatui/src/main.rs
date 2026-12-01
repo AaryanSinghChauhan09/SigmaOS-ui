@@ -1,12 +1,12 @@
 //! A Wi-Fi panel in the terminal: a Card with a Hero and a list of networks under a keyboard
-//! cursor, following the Omarchy theme live. j/k or the arrows move, Return connects, the mouse
+//! cursor, following the SigmaOS theme live. j/k or the arrows move, Return connects, the mouse
 //! hovers and clicks, q quits. `--snap out.ans` writes it as an ANSI snapshot instead.
 
-use omarchy_ratatui::crossterm::event::{Event, KeyEventKind, MouseEventKind};
-use omarchy_ratatui::layout::col;
-use omarchy_ratatui::ratatui::Frame;
-use omarchy_ratatui::ui::*;
-use omarchy_ratatui::{App, Draw, Flow, Theme, Themed, Tokens};
+use sigmaos_ratatui::crossterm::event::{Event, KeyEventKind, MouseEventKind};
+use sigmaos_ratatui::layout::col;
+use sigmaos_ratatui::ratatui::Frame;
+use sigmaos_ratatui::ui::*;
+use sigmaos_ratatui::{App, Draw, Flow, Theme, Themed, Tokens};
 
 const NETWORKS: [(&str, &str, bool); 4] = [("Basecamp", "WPA2", true), ("Basecamp Guest", "Open", false), ("Coffee Shop", "WPA2", true), ("Library", "Saved", true)];
 
@@ -56,7 +56,7 @@ impl App for Wifi {
         frame.render_widget(view.with(&self.theme), frame.area());
     }
     fn event(&mut self, ev: &Event) -> Flow {
-        if omarchy_ratatui::is_quit(ev) {
+        if sigmaos_ratatui::is_quit(ev) {
             return Flow::Quit;
         }
         match ev {
@@ -86,9 +86,9 @@ fn main() -> std::io::Result<()> {
     cursor.set("", 1);
     let mut app = Wifi { theme: Theme::load(), cursor, connected: 0, changes: 0 };
     let view = app.view();
-    if omarchy_ratatui::snap::from_args(&mut app.theme, &view)? {
+    if sigmaos_ratatui::snap::from_args(&mut app.theme, &view)? {
         return Ok(());
     }
-    omarchy_ratatui::run(app)?;
+    sigmaos_ratatui::run(app)?;
     Ok(())
 }

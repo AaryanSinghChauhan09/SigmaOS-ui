@@ -9,10 +9,10 @@ import unittest
 
 from support import fixture_state, gallery, posted
 
-from omarchy_textual import Depth, Theme, Tokens, kit_of
-from omarchy_textual.cells import Spinner as SpinnerCells
-from omarchy_textual.cells.base import glyphs
-from omarchy_textual.widgets.feedback import Banner, EmptyState, Spinner, Toast
+from sigmaos_textual import Depth, Theme, Tokens, kit_of
+from sigmaos_textual.cells import Spinner as SpinnerCells
+from sigmaos_textual.cells.base import glyphs
+from sigmaos_textual.widgets.feedback import Banner, EmptyState, Spinner, Toast
 
 
 def part_offset(widget, part):
@@ -34,7 +34,7 @@ class SpinnersOnTheClock(unittest.TestCase):
 
 class SpinnersMove(unittest.IsolatedAsyncioTestCase):
     async def test_spinner_draws_the_clock_without_reduced_motion(self):
-        from omarchy_textual.gallery.app import GalleryApp
+        from sigmaos_textual.gallery.app import GalleryApp
 
         state = copy.deepcopy(fixture_state("tokyo-night"))
         state["tokens"]["reduceMotion"] = False

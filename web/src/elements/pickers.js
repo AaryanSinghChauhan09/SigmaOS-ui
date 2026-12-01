@@ -1,7 +1,7 @@
 // Pickers (spec/components/forms.md): MultiSelect, ColorWell, SwatchStrip, drawn as
-// qt/qml/Omarchy/Ui/{MultiSelect,ColorWell,SwatchStrip}.qml draw them.
+// qt/qml/SigmaOS/Ui/{MultiSelect,ColorWell,SwatchStrip}.qml draw them.
 
-import { OmarchyElement, esc, readingKey } from "./base.js";
+import { SigmaOSElement, esc, readingKey } from "./base.js";
 import { LOOK_CSS, alpha, clickOnKeys, darker, space, trackPointer } from "./looks.js";
 import { isOpen, place, popoverCss } from "./popup.js";
 
@@ -26,7 +26,7 @@ function normalize(options) {
 // MultiSelect: the shell's searchable multi-choice dropdown. The popup (top layer) holds a search
 // field, a rule and a checkbox row per option.
 
-export class MultiSelect extends OmarchyElement {
+export class MultiSelect extends SigmaOSElement {
   static props = {
     label: ["string", ""],
     values: ["json", () => []],
@@ -42,55 +42,55 @@ export class MultiSelect extends OmarchyElement {
     optionsError: ["string", ""],
   };
   static css = `${LOOK_CSS}${popoverCss("popups")}
-:host { display: inline-flex; flex-direction: column; gap: var(--omarchy-space-label-gap); width: var(--omarchy-space-searchable-dropdown-width); vertical-align: top; }
-:host(:not([hide-label])) { min-height: calc(var(--omarchy-space-control-height) + var(--omarchy-space-huge)); }
-.label { font-size: var(--omarchy-font-caption); line-height: var(--omarchy-line-caption, normal); font-weight: bold; color: var(--omarchy-text-dim); white-space: pre; }
+:host { display: inline-flex; flex-direction: column; gap: var(--sigmaos-space-label-gap); width: var(--sigmaos-space-searchable-dropdown-width); vertical-align: top; }
+:host(:not([hide-label])) { min-height: calc(var(--sigmaos-space-control-height) + var(--sigmaos-space-huge)); }
+.label { font-size: var(--sigmaos-font-caption); line-height: var(--sigmaos-line-caption, normal); font-weight: bold; color: var(--sigmaos-text-dim); white-space: pre; }
 .label:empty, :host([hide-label]) .label { display: none; }
 .trigger {
-  height: var(--omarchy-space-control-height); display: flex; align-items: center; outline: none; cursor: pointer;
-  padding: 0 var(--omarchy-space-control-gap) 0 var(--omarchy-space-control-padding-x); user-select: none; -webkit-user-select: none;
-  color: var(--omarchy-popups-text);
+  height: var(--sigmaos-space-control-height); display: flex; align-items: center; outline: none; cursor: pointer;
+  padding: 0 var(--sigmaos-space-control-gap) 0 var(--sigmaos-space-control-padding-x); user-select: none; -webkit-user-select: none;
+  color: var(--sigmaos-popups-text);
 }
-.value { flex: 1; min-width: 0; font-size: var(--omarchy-font-body); line-height: var(--omarchy-line-body, normal); white-space: pre; overflow: hidden; text-overflow: ellipsis; margin-right: var(--omarchy-space-md); }
-.value.none { color: var(--omarchy-text-dim); }
-.chev { font-size: var(--omarchy-font-body); line-height: var(--omarchy-line-body, normal); color: ${darker("var(--omarchy-popups-text)", 1.2)}; }
+.value { flex: 1; min-width: 0; font-size: var(--sigmaos-font-body); line-height: var(--sigmaos-line-body, normal); white-space: pre; overflow: hidden; text-overflow: ellipsis; margin-right: var(--sigmaos-space-md); }
+.value.none { color: var(--sigmaos-text-dim); }
+.chev { font-size: var(--sigmaos-font-body); line-height: var(--sigmaos-line-body, normal); color: ${darker("var(--sigmaos-popups-text)", 1.2)}; }
 .pop {
-  border-width: var(--omarchy-control-normal-border-width);
-  padding: var(--omarchy-space-hairline);
+  border-width: var(--sigmaos-control-normal-border-width);
+  padding: var(--sigmaos-space-hairline);
   overflow: hidden;
 }
 .pop:not(:popover-open) { display: none; }
-.head { height: calc(var(--omarchy-space-popup-row-height) + var(--omarchy-space-control-padding-x)); padding: var(--omarchy-space-md); display: flex; gap: var(--omarchy-space-row-gap); }
-.head omarchy-text-field { flex: 1; min-width: 0; height: 100%; }
-.head omarchy-text-field::part(box) { height: 100%; padding-top: 0; padding-bottom: 0; }
+.head { height: calc(var(--sigmaos-space-popup-row-height) + var(--sigmaos-space-control-padding-x)); padding: var(--sigmaos-space-md); display: flex; gap: var(--sigmaos-space-row-gap); }
+.head sigmaos-text-field { flex: 1; min-width: 0; height: 100%; }
+.head sigmaos-text-field::part(box) { height: 100%; padding-top: 0; padding-bottom: 0; }
 .refresh { flex: none; aspect-ratio: 1; height: 100%; display: none; align-items: center; justify-content: center; cursor: pointer;
-  font-size: var(--omarchy-font-body); line-height: var(--omarchy-line-body, normal); }
+  font-size: var(--sigmaos-font-body); line-height: var(--sigmaos-line-body, normal); }
 :host([refreshable]) .refresh { display: flex; }
-.rule { height: 1px; background: ${alpha("var(--omarchy-popups-text)", 0.1)}; }
-.list { position: relative; overflow-y: auto; scrollbar-width: none; display: flex; flex-direction: column; gap: var(--omarchy-space-label-gap); outline: none; }
+.rule { height: 1px; background: ${alpha("var(--sigmaos-popups-text)", 0.1)}; }
+.list { position: relative; overflow-y: auto; scrollbar-width: none; display: flex; flex-direction: column; gap: var(--sigmaos-space-label-gap); outline: none; }
 .row {
-  flex: none; display: flex; align-items: center; gap: var(--omarchy-space-row-gap);
-  min-height: var(--omarchy-space-popup-row-height); padding: calc(var(--omarchy-space-row-padding-x) / 2) var(--omarchy-space-control-padding-x);
+  flex: none; display: flex; align-items: center; gap: var(--sigmaos-space-row-gap);
+  min-height: var(--sigmaos-space-popup-row-height); padding: calc(var(--sigmaos-space-row-padding-x) / 2) var(--sigmaos-space-control-padding-x);
   cursor: pointer;
 }
-.row.cur { background: var(--omarchy-control-hover-fill); }
-.row .box { flex: none; width: ${space(16)}; height: ${space(16)}; border-radius: max(2px, calc(var(--omarchy-radius) / 2));
+.row.cur { background: var(--sigmaos-control-hover-fill); }
+.row .box { flex: none; width: ${space(16)}; height: ${space(16)}; border-radius: max(2px, calc(var(--sigmaos-radius) / 2));
   display: flex; align-items: center; justify-content: center; }
-.row .check { display: none; color: var(--omarchy-control-selected-text); font-weight: bold; font-size: round(calc(${space(16)} * 0.85), 1px); line-height: 1; }
+.row .check { display: none; color: var(--sigmaos-control-selected-text); font-weight: bold; font-size: round(calc(${space(16)} * 0.85), 1px); line-height: 1; }
 .row.on .check { display: block; }
-.words { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--omarchy-space-xxs); }
-.words .l { font-size: var(--omarchy-font-body); line-height: var(--omarchy-line-body, normal); white-space: pre; overflow: hidden; text-overflow: ellipsis; }
-.row.cur .l { color: var(--omarchy-control-hover-text, var(--omarchy-popups-text)); }
-.words .d { font-size: var(--omarchy-font-caption); line-height: var(--omarchy-line-caption, normal); color: var(--omarchy-text-dim); white-space: pre; overflow: hidden; text-overflow: ellipsis; }
+.words { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--sigmaos-space-xxs); }
+.words .l { font-size: var(--sigmaos-font-body); line-height: var(--sigmaos-line-body, normal); white-space: pre; overflow: hidden; text-overflow: ellipsis; }
+.row.cur .l { color: var(--sigmaos-control-hover-text, var(--sigmaos-popups-text)); }
+.words .d { font-size: var(--sigmaos-font-caption); line-height: var(--sigmaos-line-caption, normal); color: var(--sigmaos-text-dim); white-space: pre; overflow: hidden; text-overflow: ellipsis; }
 .words .d:empty { display: none; }
-.empty { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--omarchy-text-faint);
-  font-size: var(--omarchy-font-body); line-height: var(--omarchy-line-body, normal); }
+.empty { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--sigmaos-text-faint);
+  font-size: var(--sigmaos-font-body); line-height: var(--sigmaos-line-body, normal); }
 `;
   setup() {
-    this.shadowRoot.innerHTML = `<span class="label"></span><div class="trigger box" tabindex="0" role="combobox" aria-haspopup="listbox" aria-expanded="false"><span class="value"></span><span class="chev">\u{F0140}</span></div><div class="pop" popover="manual"><div class="head"><omarchy-text-field></omarchy-text-field><div class="refresh box" data-fill="normal" data-border="normal"></div></div><div class="rule"></div><div class="list" tabindex="-1" role="listbox" aria-multiselectable="true"></div></div>`;
+    this.shadowRoot.innerHTML = `<span class="label"></span><div class="trigger box" tabindex="0" role="combobox" aria-haspopup="listbox" aria-expanded="false"><span class="value"></span><span class="chev">\u{F0140}</span></div><div class="pop" popover="manual"><div class="head"><sigmaos-text-field></sigmaos-text-field><div class="refresh box" data-fill="normal" data-border="normal"></div></div><div class="rule"></div><div class="list" tabindex="-1" role="listbox" aria-multiselectable="true"></div></div>`;
     const trigger = (this.trigger = this.$(".trigger"));
     const pop = (this.pop = this.$(".pop"));
-    const search = (this.search = this.$("omarchy-text-field"));
+    const search = (this.search = this.$("sigmaos-text-field"));
     const list = (this.list = this.$(".list"));
     this._cur = -1;
     this._filtered = [];
@@ -220,10 +220,10 @@ export class MultiSelect extends OmarchyElement {
     this._cur = -1;
     this.filter();
     pop.showPopover();
-    const gap = px(this, "--omarchy-space-xxs", 2);
-    const row = px(this, "--omarchy-space-popup-row-height", 28);
-    const lgap = px(this, "--omarchy-space-label-gap", 4);
-    const scale = px(this, "--omarchy-space-scale", 1);
+    const gap = px(this, "--sigmaos-space-xxs", 2);
+    const row = px(this, "--sigmaos-space-popup-row-height", 28);
+    const lgap = px(this, "--sigmaos-space-label-gap", 4);
+    const scale = px(this, "--sigmaos-space-scale", 1);
     const extra = Math.max(1, Math.round(50 * scale));
     const rows = [...this.list.querySelectorAll(".row")];
     const content = rows.reduce((h, r) => h + r.offsetHeight, 0) + Math.max(0, rows.length - 1) * lgap;
@@ -289,22 +289,22 @@ export class MultiSelect extends OmarchyElement {
 // ---------------------------------------------------------------------------------------------
 // ColorWell: a bordered well with the color inset; a cursor ring outside it (sm away).
 
-export class ColorWell extends OmarchyElement {
+export class ColorWell extends SigmaOSElement {
   static focusable = true;
-  static props = { swatch: ["string", "var(--omarchy-accent)"], cursor: ["bool"] };
+  static props = { swatch: ["string", "var(--sigmaos-accent)"], cursor: ["bool"] };
   static css = `${LOOK_CSS}
 :host {
-  --ww: ${space(44)}; --wh: ${space(26)}; --pad: var(--omarchy-space-sm);
+  --ww: ${space(44)}; --wh: ${space(26)}; --pad: var(--sigmaos-space-sm);
   display: inline-block; position: relative; vertical-align: middle; flex: none;
   width: calc(var(--ww) + 2 * var(--pad)); height: calc(var(--wh) + 2 * var(--pad));
   cursor: pointer; outline: none;
 }
-.ring { position: absolute; inset: 0; display: none; border-radius: var(--omarchy-radius-small); }
+.ring { position: absolute; inset: 0; display: none; border-radius: var(--sigmaos-radius-small); }
 .ring.on { display: block; }
-.well { position: absolute; left: var(--pad); top: var(--pad); width: var(--ww); height: var(--wh); border-radius: var(--omarchy-radius-small);
-  padding: var(--omarchy-space-xxs); transition: transform var(--omarchy-motion-press) cubic-bezier(0.33, 1, 0.68, 1); }
+.well { position: absolute; left: var(--pad); top: var(--pad); width: var(--ww); height: var(--wh); border-radius: var(--sigmaos-radius-small);
+  padding: var(--sigmaos-space-xxs); transition: transform var(--sigmaos-motion-press) cubic-bezier(0.33, 1, 0.68, 1); }
 .well.down { transform: scale(0.97); }
-.color { width: 100%; height: 100%; border-radius: max(0px, calc(var(--omarchy-radius-small) - var(--omarchy-space-xxs))); }
+.color { width: 100%; height: 100%; border-radius: max(0px, calc(var(--sigmaos-radius-small) - var(--sigmaos-space-xxs))); }
 `;
   setup() {
     this.shadowRoot.innerHTML = `<div class="ring box" data-border="hover"></div><div class="well box" data-fill="normal" data-border="normal"><div class="color"></div></div>`;
@@ -324,21 +324,21 @@ export class ColorWell extends OmarchyElement {
 // ---------------------------------------------------------------------------------------------
 // SwatchStrip: color chips xxs apart; a ring around the chosen one (accent) or under the cursor.
 
-export class SwatchStrip extends OmarchyElement {
+export class SwatchStrip extends SigmaOSElement {
   static focusable = true;
   static props = { colors: ["json", () => []], currentIndex: ["number", -1], cursorIndex: ["number", -1] };
   static css = `
 :host {
-  --chip: ${space(22)}; --ring: max(1px, ${space(2)}); --gap: var(--omarchy-space-xxs);
-  display: inline-flex; gap: var(--omarchy-space-xxs); vertical-align: middle; outline: none;
+  --chip: ${space(22)}; --ring: max(1px, ${space(2)}); --gap: var(--sigmaos-space-xxs);
+  display: inline-flex; gap: var(--sigmaos-space-xxs); vertical-align: middle; outline: none;
 }
 .cell { position: relative; width: calc(var(--chip) + 2 * (var(--gap) + var(--ring))); aspect-ratio: 1; cursor: pointer; flex: none; }
-.ring { position: absolute; inset: 0; display: none; border: var(--ring) solid ${alpha("var(--omarchy-foreground)", "var(--omarchy-control-hover-border-alpha)")};
-  border-radius: calc((var(--omarchy-radius-small) + var(--gap)) * var(--omarchy-rounded)); }
-.cell.hot .ring { display: block; border-color: var(--omarchy-control-hover-border); }
-.cell.chosen .ring { display: block; border-color: var(--omarchy-accent); }
+.ring { position: absolute; inset: 0; display: none; border: var(--ring) solid ${alpha("var(--sigmaos-foreground)", "var(--sigmaos-control-hover-border-alpha)")};
+  border-radius: calc((var(--sigmaos-radius-small) + var(--gap)) * var(--sigmaos-rounded)); }
+.cell.hot .ring { display: block; border-color: var(--sigmaos-control-hover-border); }
+.cell.chosen .ring { display: block; border-color: var(--sigmaos-accent); }
 .chip { position: absolute; left: calc(var(--gap) + var(--ring)); top: calc(var(--gap) + var(--ring)); width: var(--chip); height: var(--chip);
-  border: 1px solid var(--omarchy-track); border-radius: var(--omarchy-radius-small); box-sizing: border-box; background-clip: padding-box; }
+  border: 1px solid var(--sigmaos-track); border-radius: var(--sigmaos-radius-small); box-sizing: border-box; background-clip: padding-box; }
 `;
   setup() {
     this.setAttribute("role", "listbox");
@@ -388,7 +388,7 @@ export class SwatchStrip extends OmarchyElement {
 }
 
 export const elements = {
-  "omarchy-multi-select": MultiSelect,
-  "omarchy-color-well": ColorWell,
-  "omarchy-swatch-strip": SwatchStrip,
+  "sigmaos-multi-select": MultiSelect,
+  "sigmaos-color-well": ColorWell,
+  "sigmaos-swatch-strip": SwatchStrip,
 };

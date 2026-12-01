@@ -1,8 +1,8 @@
 # The Ratatui binding, in a workspace of its own (as GPUI's is), so its tree stays out of
-# omarchy-ui's lock file. bin/build ratatui builds it into tui/ratatui/target.
+# sigmaos-ui's lock file. bin/build ratatui builds it into tui/ratatui/target.
 [workspace]
 resolver = "3"
-members = ["omarchy-ratatui", "gallery"]
+members = ["sigmaos-ratatui", "gallery"]
 
 [workspace.package]
 edition = "2024"
@@ -12,8 +12,8 @@ license = "MIT"
 # Pinned exactly; move them together (docs/using-ratatui.md).
 ratatui = { version = "=0.30.2" }
 crossterm = { version = "=0.29.0" }
-omarchy-theme = { path = "../../crates/omarchy-theme" }
-omarchy-ansi = { path = "../../crates/omarchy-ansi" }
+sigmaos-theme = { path = "../../crates/sigmaos-theme" }
+sigmaos-ansi = { path = "../../crates/sigmaos-ansi" }
 
 [profile.dev.package."*"]
 opt-level = 2

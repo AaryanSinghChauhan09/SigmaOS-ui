@@ -1,7 +1,7 @@
 /* gallery.h: the GTK gallery's sections (spec/gallery.md) and the helpers they're built with. */
 #pragma once
 
-#include <omarchy-gtk.h>
+#include <sigmaos-gtk.h>
 
 G_BEGIN_DECLS
 

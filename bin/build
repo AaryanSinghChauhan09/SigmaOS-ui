@@ -1,11 +1,11 @@
 #!/bin/bash
 
-# Build the core (the omarchy-theme CLI and the C library) and every binding in the registry
+# Build the core (the sigmaos-theme CLI and the C library) and every binding in the registry
 # (tools/bindings.d/*.json) into build/ and target/. A binding whose toolchain is missing is
 # skipped with a message.
 #
 #   bin/build              # the core, then every available binding
-#   bin/build core         # just the omarchy-theme CLI and the C library (build/ffi)
+#   bin/build core         # just the sigmaos-theme CLI and the C library (build/ffi)
 #   bin/build qt rune      # just these bindings (by registry name)
 
 set -euo pipefail
@@ -15,13 +15,13 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 core() {
   # The resolver for everything that isn't Rust: the CLI, and the C library staged as a package
   # lays it out (lib, include, pkgconfig), so PKG_CONFIG_PATH=build/ffi/lib/pkgconfig finds it.
-  # And omarchy-ansi, which bin/review renders and diffs the terminal bindings' snapshots with.
-  cargo build -q --release --manifest-path "$ROOT/Cargo.toml" -p omarchy-theme -p omarchy-theme-ffi -p omarchy-ansi
+  # And sigmaos-ansi, which bin/review renders and diffs the terminal bindings' snapshots with.
+  cargo build -q --release --manifest-path "$ROOT/Cargo.toml" -p sigmaos-theme -p sigmaos-theme-ffi -p sigmaos-ansi
   rm -rf "$ROOT/build/ffi"
-  "$ROOT/crates/omarchy-theme-ffi/stage" "$ROOT/target/release/libomarchy_theme_ffi.so" "" "$ROOT/build/ffi"
-  echo "target/release/omarchy-theme"
-  echo "build/ffi/lib/libomarchy-theme.so"
-  echo "target/release/omarchy-ansi"
+  "$ROOT/crates/sigmaos-theme-ffi/stage" "$ROOT/target/release/libsigmaos_theme_ffi.so" "" "$ROOT/build/ffi"
+  echo "target/release/sigmaos-theme"
+  echo "build/ffi/lib/libsigmaos-theme.so"
+  echo "target/release/sigmaos-ansi"
 }
 
 if (( $# == 0 )); then

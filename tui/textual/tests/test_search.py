@@ -7,8 +7,8 @@ import unittest
 
 from support import gallery, posted
 
-from omarchy_textual.widgets.lists import ScrollArea
-from omarchy_textual.widgets.search import SearchList
+from sigmaos_textual.widgets.lists import ScrollArea
+from sigmaos_textual.widgets.search import SearchList
 
 
 class Search(unittest.IsolatedAsyncioTestCase):

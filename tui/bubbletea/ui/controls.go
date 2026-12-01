@@ -7,7 +7,7 @@ import (
 
 	tea "charm.land/bubbletea/v2"
 
-	"omarchy-ui/tui/bubbletea/omarchy"
+	"sigmaos-ui/tui/bubbletea/sigmaos"
 )
 
 // One-row controls (spec/terminal.md, Controls): `[edge][pad] content [pad][edge]`, the edge cells
@@ -54,7 +54,7 @@ func (b Button) Draw(t *Theme, area Rect, buf *Buffer) {
 	if b.icon != "" {
 		content = b.icon + " " + b.label
 	}
-	omarchy.TextCenter(t, buf, area.X+2, area.Y, sub(area.W, 4), content, bold(l.Text, l.Bold))
+	sigmaos.TextCenter(t, buf, area.X+2, area.Y, sub(area.W, 4), content, bold(l.Text, l.Bold))
 	if b.key != "" {
 		t.Hit(b.key, area)
 	}
@@ -88,7 +88,7 @@ func (b IconButton) Draw(t *Theme, area Rect, buf *Buffer) {
 		l = LookOf(t, false, false, false, b.bordered)
 	}
 	control(t, buf, area.X, area.Y, area.W, l)
-	omarchy.Put(t, buf, area.X+2, area.Y, b.glyph, l.Text)
+	sigmaos.Put(t, buf, area.X+2, area.Y, b.glyph, l.Text)
 	if b.key != "" {
 		t.Hit(b.key, area)
 	}
@@ -182,9 +182,9 @@ func switchTrack(t *Theme, buf *Buffer, x, y int, on bool) {
 	if on {
 		f, knob, kx = c.Selected.Fill, c.Selected.Text, x+2
 	}
-	omarchy.Fill(t, buf, rect(x, y, 4, 1), f)
-	omarchy.Put(t, buf, kx, y, "█", knob)
-	omarchy.Put(t, buf, kx+1, y, "█", knob)
+	sigmaos.Fill(t, buf, rect(x, y, 4, 1), f)
+	sigmaos.Put(t, buf, kx, y, "█", knob)
+	sigmaos.Put(t, buf, kx+1, y, "█", knob)
 }
 
 func (s ToggleSwitch) Size(*Theme) (int, int) {
@@ -202,7 +202,7 @@ func (s ToggleSwitch) Draw(t *Theme, area Rect, buf *Buffer) {
 		if s.cursor {
 			ring = borderOf(t.Shown().Controls.Hover.Border)
 		}
-		omarchy.Edges(t, buf, area.X, area.Y, 6, ring)
+		sigmaos.Edges(t, buf, area.X, area.Y, 6, ring)
 		switchTrack(t, buf, area.X+1, area.Y, s.on)
 	}
 	if s.key != "" {
@@ -240,9 +240,9 @@ func (g Toggle) Draw(t *Theme, area Rect, buf *Buffer) {
 		control(t, buf, area.X, area.Y+dy, area.W, l)
 	}
 	words := sub(area.W, 4+4+1)
-	omarchy.TextFit(t, buf, area.X+2, area.Y, g.title, words, bold(t.Fg(), true))
+	sigmaos.TextFit(t, buf, area.X+2, area.Y, g.title, words, bold(t.Fg(), true))
 	if g.description != "" && area.H > 1 {
-		omarchy.TextFit(t, buf, area.X+2, area.Y+1, g.description, words, t.Dim())
+		sigmaos.TextFit(t, buf, area.X+2, area.Y+1, g.description, words, t.Dim())
 	}
 	switchTrack(t, buf, sub(area.Right(), 6), area.Y, g.on)
 	if g.key != "" {
@@ -276,15 +276,15 @@ func (f TextField) Key(k string) TextField { f.key = k; return f }
 
 func fieldText(t *Theme, buf *Buffer, x, y, w int, s, placeholder string, caret int, color Rgba) {
 	if s == "" {
-		omarchy.TextFit(t, buf, x, y, placeholder, w, t.Faint())
+		sigmaos.TextFit(t, buf, x, y, placeholder, w, t.Faint())
 	} else {
-		omarchy.TextFit(t, buf, x, y, s, w, color)
+		sigmaos.TextFit(t, buf, x, y, s, w, color)
 	}
 	if caret >= 0 {
 		r := []rune(s)
 		cx := x + min(width(string(r[:min(caret, len(r))])), sub(w, 1))
 		if c := buf.At(cx, y); c != nil {
-			c.Attrs |= omarchy.Reverse
+			c.Attrs |= sigmaos.Reverse
 		}
 	}
 }
@@ -342,7 +342,7 @@ func (f PasswordField) Draw(t *Theme, area Rect, buf *Buffer) {
 	if erring {
 		glyph = s.Surfaces.Polkit.TextError
 	}
-	omarchy.Put(t, buf, area.X+2, area.Y, "", glyph)
+	sigmaos.Put(t, buf, area.X+2, area.Y, "", glyph)
 	eye := 0
 	if f.revealable {
 		eye = 2
@@ -358,10 +358,10 @@ func (f PasswordField) Draw(t *Theme, area Rect, buf *Buffer) {
 		if f.revealed {
 			g = "\U000f0209"
 		}
-		omarchy.Put(t, buf, sub(area.Right(), 3), area.Y, g, t.Dim())
+		sigmaos.Put(t, buf, sub(area.Right(), 3), area.Y, g, t.Dim())
 	}
 	if erring && area.H > 1 {
-		omarchy.TextFit(t, buf, area.X+2, area.Y+1, f.err, sub(area.W, 2), s.Surfaces.Polkit.TextError)
+		sigmaos.TextFit(t, buf, area.X+2, area.Y+1, f.err, sub(area.W, 2), s.Surfaces.Polkit.TextError)
 	}
 	if f.key != "" {
 		t.Hit(f.key, rect(area.X, area.Y, area.W, 1))
@@ -388,7 +388,7 @@ func (a TextArea) Width(w int) TextArea          { a.width = w; return a }
 func (a TextArea) Rows(lo, hi int) TextArea      { a.minRows, a.maxRows = lo, max(hi, lo); return a }
 func (a TextArea) Cursor(on bool) TextArea       { a.cursor = on; return a }
 
-func (a TextArea) lines() []string { return omarchy.WrapText(a.text, sub(a.width, 4)) }
+func (a TextArea) lines() []string { return sigmaos.WrapText(a.text, sub(a.width, 4)) }
 
 func (a TextArea) Size(*Theme) (int, int) {
 	return a.width, max(a.minRows, min(a.maxRows, len(a.lines())))
@@ -401,13 +401,13 @@ func (a TextArea) Draw(t *Theme, area Rect, buf *Buffer) {
 	}
 	inner := sub(area.W, 4)
 	if a.text == "" {
-		omarchy.TextFit(t, buf, area.X+2, area.Y, a.placeholder, inner, t.Faint())
+		sigmaos.TextFit(t, buf, area.X+2, area.Y, a.placeholder, inner, t.Faint())
 	}
 	for i, line := range a.lines() {
 		if i >= area.H {
 			break
 		}
-		omarchy.TextFit(t, buf, area.X+2, area.Y+i, line, inner, t.Fg())
+		sigmaos.TextFit(t, buf, area.X+2, area.Y+i, line, inner, t.Fg())
 	}
 }
 
@@ -457,7 +457,7 @@ func (f NumberField) Size(*Theme) (int, int) {
 func (f NumberField) Draw(t *Theme, area Rect, buf *Buffer) {
 	y := area.Y
 	if f.label != "" {
-		omarchy.TextFit(t, buf, area.X, y, f.label, area.W, t.Dim())
+		sigmaos.TextFit(t, buf, area.X, y, f.label, area.W, t.Dim())
 		y++
 	}
 	control(t, buf, area.X, y, area.W, LookOf(t, f.cursor, false, true, true))
@@ -468,9 +468,9 @@ func (f NumberField) Draw(t *Theme, area Rect, buf *Buffer) {
 	if f.value < f.hi {
 		inc = t.Fg()
 	}
-	omarchy.Put(t, buf, area.X+2, y, "−", dec)
-	omarchy.Put(t, buf, sub(area.Right(), 3), y, "+", inc)
-	omarchy.TextCenter(t, buf, area.X+4, y, sub(area.W, 8), strconv.FormatInt(f.value, 10), t.Fg())
+	sigmaos.Put(t, buf, area.X+2, y, "−", dec)
+	sigmaos.Put(t, buf, sub(area.Right(), 3), y, "+", inc)
+	sigmaos.TextCenter(t, buf, area.X+4, y, sub(area.W, 8), strconv.FormatInt(f.value, 10), t.Fg())
 	if f.key != "" {
 		t.Hit(f.key, rect(area.X, y, area.W, 1))
 		t.Hit(f.key+"-dec", rect(area.X+1, y, 2, 1))
@@ -497,8 +497,8 @@ func (d Dropdown) Key(k string) Dropdown   { d.key = k; return d }
 
 func trigger(t *Theme, buf *Buffer, x, y, w int, hot bool, s string, color Rgba) {
 	control(t, buf, x, y, w, LookOf(t, hot, false, true, true))
-	omarchy.TextFit(t, buf, x+2, y, s, sub(w, 6), color)
-	omarchy.Put(t, buf, x+sub(w, 3), y, GlyphChevronDown, t.Fg().Darker(1.2))
+	sigmaos.TextFit(t, buf, x+2, y, s, sub(w, 6), color)
+	sigmaos.Put(t, buf, x+sub(w, 3), y, GlyphChevronDown, t.Fg().Darker(1.2))
 }
 
 func (d Dropdown) Size(*Theme) (int, int) {
@@ -511,7 +511,7 @@ func (d Dropdown) Size(*Theme) (int, int) {
 func (d Dropdown) Draw(t *Theme, area Rect, buf *Buffer) {
 	y := area.Y
 	if d.label != "" {
-		omarchy.TextFit(t, buf, area.X, y, d.label, area.W, bold(t.Dim(), true))
+		sigmaos.TextFit(t, buf, area.X, y, d.label, area.W, bold(t.Dim(), true))
 		y++
 	}
 	trigger(t, buf, area.X, y, area.W, d.cursor, d.value, t.Fg())
@@ -541,21 +541,21 @@ func (d DropdownList) Key(k string) DropdownList      { d.key = k; return d }
 func (d DropdownList) Size(*Theme) (int, int) { return d.width, len(d.options) + 2 }
 
 func (d DropdownList) Draw(t *Theme, area Rect, buf *Buffer) {
-	omarchy.Clear(buf, area)
+	sigmaos.Clear(buf, area)
 	s := t.Shown()
-	inner := omarchy.Frame(t, buf, area, s.Surfaces.Popups.Border.Color, "", Ink{})
+	inner := sigmaos.Frame(t, buf, area, s.Surfaces.Popups.Border.Color, "", Ink{})
 	for i, o := range d.options {
 		y := inner.Y + i
 		if y >= inner.Bottom() {
 			break
 		}
 		if d.highlighted == i {
-			omarchy.Fill(t, buf, rect(inner.X, y, inner.W, 1), s.Controls.Hover.Fill)
+			sigmaos.Fill(t, buf, rect(inner.X, y, inner.W, 1), s.Controls.Hover.Fill)
 		}
 		chosen := d.chosen == i
-		omarchy.TextFit(t, buf, inner.X+1, y, o, sub(inner.W, 4), bold(t.Fg(), chosen))
+		sigmaos.TextFit(t, buf, inner.X+1, y, o, sub(inner.W, 4), bold(t.Fg(), chosen))
 		if chosen {
-			omarchy.Put(t, buf, sub(inner.Right(), 2), y, GlyphCheck, bold(t.Accent(), true))
+			sigmaos.Put(t, buf, sub(inner.Right(), 2), y, GlyphCheck, bold(t.Accent(), true))
 		}
 		if d.key != "" {
 			t.Hit(d.key+"-"+strconv.Itoa(i), rect(inner.X, y, inner.W, 1))
@@ -626,7 +626,7 @@ func (s Slider) Draw(t *Theme, area Rect, buf *Buffer) {
 	if s.cursor {
 		ring = borderOf(t.Shown().Controls.Hover.Border)
 	}
-	omarchy.Edges(t, buf, area.X, area.Y, area.W, ring)
+	sigmaos.Edges(t, buf, area.X, area.Y, area.W, ring)
 	w := sub(area.W, 2)
 	if w < 2 {
 		return
@@ -650,16 +650,16 @@ func (s Slider) Draw(t *Theme, area Rect, buf *Buffer) {
 			if notch(i) {
 				sym = "╋"
 			}
-			omarchy.Put(t, buf, x, area.Y, sym, t.Fg())
+			sigmaos.Put(t, buf, x, area.Y, sym, t.Fg())
 		} else if i > knob {
 			sym := "─"
 			if notch(i) {
 				sym = "┼"
 			}
-			omarchy.Put(t, buf, x, area.Y, sym, t.Track())
+			sigmaos.Put(t, buf, x, area.Y, sym, t.Track())
 		}
 	}
-	omarchy.Put(t, buf, area.X+1+knob, area.Y, "●", t.Fg())
+	sigmaos.Put(t, buf, area.X+1+knob, area.Y, "●", t.Fg())
 	if s.key != "" {
 		t.Hit(s.key, area)
 	}
@@ -699,13 +699,13 @@ func checkBox(t *Theme, buf *Buffer, x, y int, checked, exclusive, hot, disabled
 	if disabled {
 		border, f = border.TimesAlpha(0.5), f.TimesAlpha(0.5)
 	}
-	omarchy.Fill(t, buf, rect(x, y, 3, 1), f)
+	sigmaos.Fill(t, buf, rect(x, y, 3, 1), f)
 	l, r := "[", "]"
 	if exclusive {
 		l, r = "(", ")"
 	}
-	omarchy.Put(t, buf, x, y, l, border)
-	omarchy.Put(t, buf, x+2, y, r, border)
+	sigmaos.Put(t, buf, x, y, l, border)
+	sigmaos.Put(t, buf, x+2, y, r, border)
 	if checked {
 		mark := GlyphCheck
 		if exclusive {
@@ -715,7 +715,7 @@ func checkBox(t *Theme, buf *Buffer, x, y int, checked, exclusive, hot, disabled
 		if disabled {
 			a = a.TimesAlpha(0.5)
 		}
-		omarchy.Put(t, buf, x+1, y, mark, bold(a, true))
+		sigmaos.Put(t, buf, x+1, y, mark, bold(a, true))
 	}
 }
 
@@ -734,9 +734,9 @@ func (c Checkbox) Draw(t *Theme, area Rect, buf *Buffer) {
 	if c.disabled {
 		fg, dim = t.Faint(), t.Faint()
 	}
-	omarchy.TextFit(t, buf, area.X+4, area.Y, c.label, words, fg)
+	sigmaos.TextFit(t, buf, area.X+4, area.Y, c.label, words, fg)
 	if c.description != "" && area.H > 1 {
-		omarchy.TextFit(t, buf, area.X+4, area.Y+1, c.description, words, dim)
+		sigmaos.TextFit(t, buf, area.X+4, area.Y+1, c.description, words, dim)
 	}
 	if c.key != "" && !c.disabled {
 		t.Hit(c.key, area)
@@ -822,11 +822,11 @@ func (w ColorWell) Size(*Theme) (int, int) { return 7, 1 }
 func (w ColorWell) Draw(t *Theme, area Rect, buf *Buffer) {
 	c := &t.Shown().Controls
 	if w.cursor {
-		omarchy.Edges(t, buf, area.X, area.Y, 7, some(c.Hover.Border.Color))
+		sigmaos.Edges(t, buf, area.X, area.Y, 7, some(c.Hover.Border.Color))
 	}
-	omarchy.Edges(t, buf, area.X+1, area.Y, 5, borderOf(c.Normal.Border))
+	sigmaos.Edges(t, buf, area.X+1, area.Y, 5, borderOf(c.Normal.Border))
 	for i := range 3 {
-		omarchy.Put(t, buf, area.X+2+i, area.Y, "█", w.color)
+		sigmaos.Put(t, buf, area.X+2+i, area.Y, "█", w.color)
 	}
 	if w.key != "" {
 		t.Hit(w.key, area)
@@ -853,8 +853,8 @@ func (s SwatchStrip) Size(*Theme) (int, int) { return sub(len(s.colors)*3, 1), 2
 func (s SwatchStrip) Draw(t *Theme, area Rect, buf *Buffer) {
 	for i, c := range s.colors {
 		x := area.X + i*3
-		omarchy.Put(t, buf, x, area.Y, "█", c)
-		omarchy.Put(t, buf, x+1, area.Y, "█", c)
+		sigmaos.Put(t, buf, x, area.Y, "█", c)
+		sigmaos.Put(t, buf, x+1, area.Y, "█", c)
 		var mark *Rgba
 		if s.chosen == i {
 			mark = some(t.Accent())
@@ -862,8 +862,8 @@ func (s SwatchStrip) Draw(t *Theme, area Rect, buf *Buffer) {
 			mark = some(t.Shown().Controls.Hover.Border.Color)
 		}
 		if mark != nil {
-			omarchy.Put(t, buf, x, area.Y+1, "▔", *mark)
-			omarchy.Put(t, buf, x+1, area.Y+1, "▔", *mark)
+			sigmaos.Put(t, buf, x, area.Y+1, "▔", *mark)
+			sigmaos.Put(t, buf, x+1, area.Y+1, "▔", *mark)
 		}
 		if s.key != "" {
 			t.Hit(s.key+"-"+strconv.Itoa(i), rect(x, area.Y, 2, 2))

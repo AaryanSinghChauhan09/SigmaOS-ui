@@ -1,14 +1,14 @@
-// A pure-QML Omarchy panel: no build, no C++. Needs the installed modules (qt/module, or the
-// omarchy-ui Arch package) and runs with the qml tool:
+// A pure-QML SigmaOS panel: no build, no C++. Needs the installed modules (qt/module, or the
+// sigmaos-ui Arch package) and runs with the qml tool:
 //
 //   QT_QUICK_CONTROLS_STYLE=Basic qml examples/qt-installed/main.qml
 //
-// Switch themes (or `omarchy font set`, or Hyprland's rounding) while it runs: it follows.
+// Switch themes (or `sigmaos font set`, or Hyprland's rounding) while it runs: it follows.
 
 import QtQuick
 import QtQuick.Layouts
-import Omarchy.Theme as Theme
-import Omarchy.Ui as O
+import SigmaOS.Theme as Theme
+import SigmaOS.Ui as O
 
 Window {
   id: root

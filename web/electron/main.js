@@ -1,12 +1,12 @@
-// Electron main process: follow the Omarchy theme for every window, with one call.
+// Electron main process: follow the SigmaOS theme for every window, with one call.
 //
-//   import { followOmarchy } from "@omarchy/ui/electron";
-//   followOmarchy();                       // before or after app.whenReady()
-//   new BrowserWindow({ webPreferences: { preload: omarchyPreload } });
+//   import { followSigmaOS } from "@sigmaos/ui/electron";
+//   followSigmaOS();                       // before or after app.whenReady()
+//   new BrowserWindow({ webPreferences: { preload: sigmaosPreload } });
 //
-// It reads the state now (`omarchy-theme --state`, a few ms), then follows
-// `omarchy-theme --watch --state` and pushes each change to every window's renderer, where the
-// preload (`@omarchy/ui/electron/preload`) and `@omarchy/ui` apply it. Icons and strings are
+// It reads the state now (`sigmaos-theme --state`, a few ms), then follows
+// `sigmaos-theme --watch --state` and pushes each change to every window's renderer, where the
+// preload (`@sigmaos/ui/electron/preload`) and `@sigmaos/ui` apply it. Icons and strings are
 // served over IPC. Windows also get the theme's background (no flash on open) and nativeTheme
 // follows the theme's mode, so native scrollbars, menus and dialogs match.
 
@@ -18,7 +18,7 @@ import { findThemeBin, lookupIconUrls, readState, watchState } from "../lib/core
 const here = dirname(fileURLToPath(import.meta.url));
 
 /** The preload's path, for `webPreferences.preload`. */
-export const omarchyPreload = join(here, "preload.cjs");
+export const sigmaosPreload = join(here, "preload.cjs");
 
 let follower = null;
 
@@ -28,13 +28,13 @@ const opaque = (hex) => (typeof hex === "string" && hex.length === 9 ? hex.slice
  * Follow the theme. Idempotent: a second call returns the first follower.
  *
  * @param {object} [options]
- * @param {string} [options.bin]  the omarchy-theme CLI (default: $OMARCHY_THEME_BIN, PATH, this checkout's build)
- * @param {object} [options.env]  its environment (default: process.env, so OMARCHY_UI_* overrides apply)
+ * @param {string} [options.bin]  the sigmaos-theme CLI (default: $SIGMAOS_THEME_BIN, PATH, this checkout's build)
+ * @param {object} [options.env]  its environment (default: process.env, so SIGMAOS_UI_* overrides apply)
  * @param {"data"|"file"|"path"} [options.icons]  how icon lookups answer (default "data": data: URLs)
  * @param {boolean} [options.windowBackground]  set each window's background to the theme's (default true)
  * @param {boolean} [options.nativeTheme]  set nativeTheme.themeSource to the theme's mode (default true)
  */
-export function followOmarchy(options = {}) {
+export function followSigmaOS(options = {}) {
   if (follower) return follower;
   const bin = options.bin || findThemeBin(options.env || process.env);
   const env = options.env || process.env;
@@ -54,16 +54,16 @@ export function followOmarchy(options = {}) {
 
   const broadcast = () => {
     for (const wc of webContents.getAllWebContents()) {
-      if (!wc.isDestroyed()) wc.send("omarchy:state", state);
+      if (!wc.isDestroyed()) wc.send("sigmaos:state", state);
     }
     for (const win of BrowserWindow.getAllWindows()) dress(win);
     native();
   };
 
-  ipcMain.on("omarchy:state-sync", (e) => {
+  ipcMain.on("sigmaos:state-sync", (e) => {
     e.returnValue = state;
   });
-  ipcMain.handle("omarchy:icons", (_e, size, names) => {
+  ipcMain.handle("sigmaos:icons", (_e, size, names) => {
     if (!Array.isArray(names)) return {};
     return lookupIconUrls(Number(size) || 48, names.slice(0, 256), { bin, env, as: iconsAs });
   });
@@ -109,8 +109,8 @@ export function followOmarchy(options = {}) {
     stop() {
       watch.stop();
       app.off("browser-window-created", onWindow);
-      ipcMain.removeAllListeners("omarchy:state-sync");
-      ipcMain.removeHandler("omarchy:icons");
+      ipcMain.removeAllListeners("sigmaos:state-sync");
+      ipcMain.removeHandler("sigmaos:icons");
       follower = null;
     },
   };

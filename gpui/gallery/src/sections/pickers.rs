@@ -1,8 +1,8 @@
 //! The `pickers` section (spec/components/forms.md).
 
-use omarchy_gpui::Paint;
-use omarchy_gpui::gpui::{prelude::*, *};
-use omarchy_gpui::ui::{Card, ColorWell, Dialog, MenuRow, MultiSelect, SwatchStrip};
+use sigmaos_gpui::Paint;
+use sigmaos_gpui::gpui::{prelude::*, *};
+use sigmaos_gpui::ui::{Card, ColorWell, Dialog, MenuRow, MultiSelect, SwatchStrip};
 
 use crate::Gallery;
 

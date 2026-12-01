@@ -32,7 +32,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 REGISTRY = ROOT / "tools/bindings.d"
-CORE_CLI = ROOT / "target/release/omarchy-theme"
+CORE_CLI = ROOT / "target/release/sigmaos-theme"
 FIXTURES = ROOT / "fixtures/themes"
 ICONS = ROOT / "fixtures/icons"
 # The gallery width every snap starts from (spec/gallery.md); others match the reference's size.
@@ -151,19 +151,19 @@ def fixture_env(theme, radius, base=None):
     """What a still render or a dump runs under: a fixture theme (or the live desktop), a
     rounding, no motion, and the fixture icon tree."""
     env = dict(os.environ if base is None else base)
-    for k in ("OMARCHY_UI_THEME_DIR", "OMARCHY_UI_ROUNDING", "OMARCHY_UI_REDUCE_MOTION", "OMARCHY_UI_ICON_DIRS", "OMARCHY_UI_ICON_THEME"):
+    for k in ("SIGMAOS_UI_THEME_DIR", "SIGMAOS_UI_ROUNDING", "SIGMAOS_UI_REDUCE_MOTION", "SIGMAOS_UI_ICON_DIRS", "SIGMAOS_UI_ICON_THEME"):
         env.pop(k, None)
     if theme != "live":
-        env["OMARCHY_UI_THEME_DIR"] = str(FIXTURES / theme)
+        env["SIGMAOS_UI_THEME_DIR"] = str(FIXTURES / theme)
     if radius is not None:
-        env["OMARCHY_UI_ROUNDING"] = str(radius)
-    env["OMARCHY_UI_REDUCE_MOTION"] = "1"
+        env["SIGMAOS_UI_ROUNDING"] = str(radius)
+    env["SIGMAOS_UI_REDUCE_MOTION"] = "1"
     env.update(icon_env())
     return env
 
 
 def icon_env():
-    return {"OMARCHY_UI_ICON_DIRS": ":".join(str(ICONS / d) for d in ("local", "system", "pixmaps")), "OMARCHY_UI_ICON_THEME": "Fixture-Accent"}
+    return {"SIGMAOS_UI_ICON_DIRS": ":".join(str(ICONS / d) for d in ("local", "system", "pixmaps")), "SIGMAOS_UI_ICON_THEME": "Fixture-Accent"}
 
 
 def canonical(text):

@@ -1,8 +1,8 @@
 //! The `menus` section (spec/gallery.md).
 
-use omarchy_gpui::Paint;
-use omarchy_gpui::gpui::{prelude::*, *};
-use omarchy_gpui::ui::{ContextMenu, KeyCombo, Keycap, Menu, MenuItem, ShortcutSheet, Tooltip};
+use sigmaos_gpui::Paint;
+use sigmaos_gpui::gpui::{prelude::*, *};
+use sigmaos_gpui::ui::{ContextMenu, KeyCombo, Keycap, Menu, MenuItem, ShortcutSheet, Tooltip};
 
 use crate::Gallery;
 

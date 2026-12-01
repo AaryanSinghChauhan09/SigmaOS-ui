@@ -296,13 +296,13 @@ headless_start (int scale)
     return FALSE;
   }
   g_autoptr (GError) error = NULL;
-  daemon_dir = g_dir_make_tmp ("omarchy-gtk-XXXXXX", &error);
+  daemon_dir = g_dir_make_tmp ("sigmaos-gtk-XXXXXX", &error);
   if (!daemon_dir) {
     g_printerr ("headless: %s\n", error->message);
     return FALSE;
   }
   /* The daemon's client socket lands in GLib's runtime dir: make that our temp directory (GLib
-   * caches it on first use) while the environment keeps the real one, which libomarchy-theme
+   * caches it on first use) while the environment keeps the real one, which libsigmaos-theme
    * reads to find Hyprland. Nothing is left in $XDG_RUNTIME_DIR, even after a crash. */
   g_autofree char *real_runtime = g_strdup (g_getenv ("XDG_RUNTIME_DIR"));
   g_setenv ("XDG_RUNTIME_DIR", daemon_dir, TRUE);

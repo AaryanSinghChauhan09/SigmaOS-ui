@@ -5,9 +5,9 @@
 static GtkWidget *
 switch_ (gboolean checked, gboolean cursor)
 {
-  GtkWidget *s = omarchy_toggle_switch_new ();
-  omarchy_toggle_switch_set_checked (OMARCHY_TOGGLE_SWITCH (s), checked);
-  omarchy_toggle_switch_set_cursor (OMARCHY_TOGGLE_SWITCH (s), cursor);
+  GtkWidget *s = sigmaos_toggle_switch_new ();
+  sigmaos_toggle_switch_set_checked (SIGMAOS_TOGGLE_SWITCH (s), checked);
+  sigmaos_toggle_switch_set_cursor (SIGMAOS_TOGGLE_SWITCH (s), cursor);
   return s;
 }
 
@@ -22,11 +22,11 @@ gallery_section_toggles (void)
   gallery_add (row, switch_ (TRUE, TRUE));
   gallery_add (section, row);
 
-  GtkWidget *wifi = omarchy_toggle_new ("Wi-Fi", "Connected to Basecamp");
-  omarchy_toggle_set_checked (OMARCHY_TOGGLE (wifi), TRUE);
+  GtkWidget *wifi = sigmaos_toggle_new ("Wi-Fi", "Connected to Basecamp");
+  sigmaos_toggle_set_checked (SIGMAOS_TOGGLE (wifi), TRUE);
   gallery_add (section, gallery_width (wifi, 360));
-  GtkWidget *bt = omarchy_toggle_new ("Bluetooth", "Off");
-  omarchy_toggle_set_cursor (OMARCHY_TOGGLE (bt), TRUE);
+  GtkWidget *bt = sigmaos_toggle_new ("Bluetooth", "Off");
+  sigmaos_toggle_set_cursor (SIGMAOS_TOGGLE (bt), TRUE);
   gallery_add (section, gallery_width (bt, 360));
   return section;
 }

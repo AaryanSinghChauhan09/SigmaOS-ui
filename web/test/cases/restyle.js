@@ -6,12 +6,12 @@ const token = (t, name) => t.eval(`(() => { const d = document.createElement("di
 export const tests = {
   async restyle_draws_plain_controls_with_the_tokens(t) {
     await t.mount(`<button id="b">Go</button><input id="i" placeholder="x"><input id="c" type="checkbox" checked><select id="s"><option>a</option></select><progress id="p" value="0.5"></progress>`);
-    t.assert.equal(await css(t, "#b", "borderTopColor"), await token(t, "--omarchy-control-normal-border"));
-    t.assert.equal(await css(t, "#b", "fontFamily"), await t.eval(`getComputedStyle(document.documentElement).getPropertyValue("--omarchy-font-family").trim()`));
-    t.assert.equal(await css(t, "#i", "backgroundColor"), await token(t, "--omarchy-control-normal-fill"));
+    t.assert.equal(await css(t, "#b", "borderTopColor"), await token(t, "--sigmaos-control-normal-border"));
+    t.assert.equal(await css(t, "#b", "fontFamily"), await t.eval(`getComputedStyle(document.documentElement).getPropertyValue("--sigmaos-font-family").trim()`));
+    t.assert.equal(await css(t, "#i", "backgroundColor"), await token(t, "--sigmaos-control-normal-fill"));
     t.assert.equal(await css(t, "#i", "borderTopLeftRadius"), "0px");
-    t.assert.equal(await css(t, "#c", "backgroundColor"), await token(t, "--omarchy-control-selected-fill"));
-    t.assert.equal(await css(t, "html", "backgroundColor"), await token(t, "--omarchy-background"));
+    t.assert.equal(await css(t, "#c", "backgroundColor"), await token(t, "--sigmaos-control-selected-fill"));
+    t.assert.equal(await css(t, "html", "backgroundColor"), await token(t, "--sigmaos-background"));
   },
 
   async restyle_hover_and_focus_look_alike(t) {
@@ -23,7 +23,7 @@ export const tests = {
     await t.click("#b");
     await t.page.move(500, 500);
     t.assert.equal(await css(t, "#b", "backgroundColor"), hover, "focus fills as hover");
-    t.assert.equal(hover, await token(t, "--omarchy-control-hover-fill"));
+    t.assert.equal(hover, await token(t, "--sigmaos-control-hover-fill"));
   },
 
   async restyle_loses_to_the_pages_own_rules(t) {

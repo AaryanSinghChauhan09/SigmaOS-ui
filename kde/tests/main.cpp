@@ -1,15 +1,15 @@
-// Runs every OMARCHY_TEST class (tests/tst_*.cpp), offscreen, on the tokyo-night fixture at
+// Runs every SIGMAOS_TEST class (tests/tst_*.cpp), offscreen, on the tokyo-night fixture at
 // radius 0 with motion off, so results don't depend on the desktop. Extra arguments go to QTest
 // (-silent, a function name, ...).
 //
-//   build/kde/omarchy-widgets-tests [-silent] [Class]
+//   build/kde/sigmaos-widgets-tests [-silent] [Class]
 
 #include <QApplication>
 #include <QDir>
 #include <QWidget>
 #include <cstdio>
 
-#include <Omarchy/Widgets.h>
+#include <SigmaOS/Widgets.h>
 
 #include "harness.h"
 
@@ -32,20 +32,20 @@ void show(QWidget *w, QSize size) {
 
 int main(int argc, char **argv) {
   qputenv("QT_QPA_PLATFORM", "offscreen");
-  if (!qEnvironmentVariableIsSet("OMARCHY_UI_THEME_DIR")) {
+  if (!qEnvironmentVariableIsSet("SIGMAOS_UI_THEME_DIR")) {
     // The checkout's fixtures, found from the binary (build/kde/..) or the working directory.
-    for (const QString &root : {QStringLiteral(OMARCHY_SOURCE_DIR "/.."), QDir::currentPath()}) {
+    for (const QString &root : {QStringLiteral(SIGMAOS_SOURCE_DIR "/.."), QDir::currentPath()}) {
       const QString dir = root + QStringLiteral("/fixtures/themes/tokyo-night");
       if (QDir(dir).exists()) {
-        qputenv("OMARCHY_UI_THEME_DIR", dir.toUtf8());
+        qputenv("SIGMAOS_UI_THEME_DIR", dir.toUtf8());
         break;
       }
     }
   }
-  qputenv("OMARCHY_UI_ROUNDING", "0");
-  qputenv("OMARCHY_UI_REDUCE_MOTION", "1");
+  qputenv("SIGMAOS_UI_ROUNDING", "0");
+  qputenv("SIGMAOS_UI_REDUCE_MOTION", "1");
   QApplication app(argc, argv);
-  Omarchy::Widgets::apply(app);
+  SigmaOS::Widgets::apply(app);
 
   QStringList args;
   for (int i = 0; i < argc; ++i) args << QString::fromLocal8Bit(argv[i]);

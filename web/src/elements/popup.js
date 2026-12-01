@@ -9,11 +9,11 @@ export function popoverCss(surface, sel = ".pop") {
 ${sel} {
   position: fixed; inset: auto; margin: 0; overflow: visible;
   box-sizing: border-box;
-  background: var(--omarchy-${surface}-background);
-  color: var(--omarchy-${surface}-text);
+  background: var(--sigmaos-${surface}-background);
+  color: var(--sigmaos-${surface}-text);
   ${surfaceBorder(surface)}
-  border-radius: var(--omarchy-radius);
-  font-family: var(--omarchy-font-family);
+  border-radius: var(--sigmaos-radius);
+  font-family: var(--sigmaos-font-family);
 }
 ${sel}:not(:popover-open) { display: none; }
 `;

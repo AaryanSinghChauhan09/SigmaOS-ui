@@ -3,24 +3,24 @@
 //! lists; and snapshots in the shared canonical format.
 
 use super::*;
-use omarchy_ratatui::crossterm::event::{KeyCode, KeyEvent, KeyModifiers};
-use omarchy_ratatui::ui::{Date, Dialog, SectionHeader, Spinner};
+use sigmaos_ratatui::crossterm::event::{KeyCode, KeyEvent, KeyModifiers};
+use sigmaos_ratatui::ui::{Date, Dialog, SectionHeader, Spinner};
 
 fn fixture(name: &str) -> Theme {
     let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../fixtures/themes").join(name);
     let read = |f: &str| std::fs::read_to_string(dir.join(f)).unwrap_or_default();
-    let mut t = Theme::from_tokens(omarchy_theme::resolve(&omarchy_theme::Sources {
-        colors: omarchy_theme::parse::parse_colors(&read("colors.toml")),
-        shell: omarchy_theme::parse::parse_shell(&read("shell.toml")),
+    let mut t = Theme::from_tokens(sigmaos_theme::resolve(&sigmaos_theme::Sources {
+        colors: sigmaos_theme::parse::parse_colors(&read("colors.toml")),
+        shell: sigmaos_theme::parse::parse_shell(&read("shell.toml")),
         font_family: "monospace".into(),
         resolved_font_family: "monospace".into(),
         ..Default::default()
     }));
-    t.set_depth(omarchy_ratatui::Depth::True);
+    t.set_depth(sigmaos_ratatui::Depth::True);
     t
 }
 
-use omarchy_ratatui::omarchy_theme;
+use sigmaos_ratatui::sigmaos_theme;
 
 /// A section of the gallery with its state, drawn so its keys can be found and clicked.
 struct Rt {
@@ -134,15 +134,15 @@ fn snapshots_are_canonical() {
         let mut t = fixture("catppuccin-latte");
         let s = State::init();
         let p = page(&s, &t, name);
-        let text = omarchy_ratatui::snap::render(&mut t, &p, COLS, 0);
-        let g = omarchy_ansi::parse(&text).unwrap_or_else(|e| panic!("{name}: {e}"));
+        let text = sigmaos_ratatui::snap::render(&mut t, &p, COLS, 0);
+        let g = sigmaos_ansi::parse(&text).unwrap_or_else(|e| panic!("{name}: {e}"));
         assert_eq!((g.cols, g.rows), (COLS as usize, *rows as usize), "{name}");
-        assert_eq!(omarchy_ansi::write_canonical(&g), text, "{name} is canonical");
+        assert_eq!(sigmaos_ansi::write_canonical(&g), text, "{name} is canonical");
         // The page background is the terminal's: never painted.
-        assert!(g.cells.iter().filter(|c| c.text == " ").any(|c| c.bg == omarchy_ansi::Color::Default));
+        assert!(g.cells.iter().filter(|c| c.text == " ").any(|c| c.bg == sigmaos_ansi::Color::Default));
         // An explicit size crops or pads.
-        let small = omarchy_ratatui::snap::render(&mut t, &p, 40, 5);
-        let g = omarchy_ansi::parse(&small).unwrap();
+        let small = sigmaos_ratatui::snap::render(&mut t, &p, 40, 5);
+        let g = sigmaos_ansi::parse(&small).unwrap();
         assert_eq!((g.cols, g.rows), (40, 5));
     }
 }
@@ -463,8 +463,8 @@ fn dialog_body_sits_a_row_under_the_message() {
 /// The Scrubber's knob is the Slider's: foreground, never bold, under the cursor too.
 #[test]
 fn scrubber_knob_is_never_bold() {
-    use omarchy_ratatui::ratatui::style::Modifier;
-    use omarchy_ratatui::ui::Scrubber;
+    use sigmaos_ratatui::ratatui::style::Modifier;
+    use sigmaos_ratatui::ui::Scrubber;
     let t = fixture("tokyo-night");
     let s = Scrubber::new(42.0, 130.0).width(45).cursor(true);
     let area = Rect::new(0, 0, 45, 1);
@@ -476,7 +476,7 @@ fn scrubber_knob_is_never_bold() {
 
 /// The reverse-video cells of a section as drawn now, relative to the keyed part's origin.
 fn reversed_cells(rt: &Rt, key: &str) -> Vec<(u16, u16)> {
-    use omarchy_ratatui::ratatui::style::Modifier;
+    use sigmaos_ratatui::ratatui::style::Modifier;
     rt.t.clear_hits();
     let buf = draw_page(&rt.s, &rt.t, rt.section);
     let r = rt.find(key);

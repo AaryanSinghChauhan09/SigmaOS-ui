@@ -7,7 +7,7 @@ import unittest
 
 from support import gallery, posted
 
-from omarchy_textual.widgets import IconRail, Menu, Tabs
+from sigmaos_textual.widgets import IconRail, Menu, Tabs
 
 
 async def click_part(pilot, widget, part) -> None:

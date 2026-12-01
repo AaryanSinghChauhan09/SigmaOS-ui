@@ -6,26 +6,26 @@
 #   tui/textual/dev/diff [--png] SECTION...      (no SECTION: every section)
 #
 # Prints one line per (section, theme, radius) with the cell diff; --png also writes
-# /tmp/omarchy-textual-diff/<section>-<theme>-<r>-{ref,mine,diff}.png to look at.
+# /tmp/sigmaos-textual-diff/<section>-<theme>-<r>-{ref,mine,diff}.png to look at.
 
 set -uo pipefail
 ROOT="$(cd "$(dirname "$0")/../../.." && pwd)"
-R="$ROOT/tui/ratatui/target/release/omarchy-ratatui-gallery"
-A="$ROOT/target/release/omarchy-ansi"
-G="$ROOT/build/textual/omarchy-textual-gallery"
+R="$ROOT/tui/ratatui/target/release/sigmaos-ratatui-gallery"
+A="$ROOT/target/release/sigmaos-ansi"
+G="$ROOT/build/textual/sigmaos-textual-gallery"
 png=0
 if [[ ${1:-} == --png ]]; then png=1; shift; fi
 sections=("$@")
 (( ${#sections[@]} )) || mapfile -t sections < <("$G" --list-sections)
-out=/tmp/omarchy-textual-diff
+out=/tmp/sigmaos-textual-diff
 mkdir -p "$out"
-export OMARCHY_UI_REDUCE_MOTION=1
+export SIGMAOS_UI_REDUCE_MOTION=1
 worst=0
 for s in "${sections[@]}"; do
   for th in live tokyo-night catppuccin-latte gruvbox rose-pine retro-82; do
     for rad in 0 8; do
-      if [[ $th == live ]]; then unset OMARCHY_UI_THEME_DIR; else export OMARCHY_UI_THEME_DIR="$ROOT/fixtures/themes/$th"; fi
-      export OMARCHY_UI_ROUNDING=$rad
+      if [[ $th == live ]]; then unset SIGMAOS_UI_THEME_DIR; else export SIGMAOS_UI_THEME_DIR="$ROOT/fixtures/themes/$th"; fi
+      export SIGMAOS_UI_ROUNDING=$rad
       b="$out/$s-$th-$rad"
       "$R" --snap "$b-ref.ans" --section "$s" --size 96x0
       size=$("$A" size "$b-ref.ans")

@@ -1,6 +1,6 @@
 // The live switch for a Kirigami app (spec/following.md, under tools/live/run): a plain Kirigami
 // item's Kirigami.Theme colors, and a Qt Quick Controls control drawn by KDE's desktop style,
-// follow a theme switch after nothing but Omarchy::Widgets::apply().
+// follow a theme switch after nothing but SigmaOS::Widgets::apply().
 
 #include <QApplication>
 #include <QElapsedTimer>
@@ -11,7 +11,7 @@
 #include <QTest>
 #include <cstdio>
 
-#include <Omarchy/Widgets.h>
+#include <SigmaOS/Widgets.h>
 
 static int failures = 0;
 static void check(bool ok, const char *what) {
@@ -22,13 +22,13 @@ static void check(bool ok, const char *what) {
 int main(int argc, char **argv) {
   qputenv("QT_QPA_PLATFORM", "offscreen");
   QApplication app(argc, argv);
-  const QByteArray home = qgetenv("OMARCHY_UI_LIVE_HOME"), sw = qgetenv("OMARCHY_UI_LIVE_SWITCH");
+  const QByteArray home = qgetenv("SIGMAOS_UI_LIVE_HOME"), sw = qgetenv("SIGMAOS_UI_LIVE_SWITCH");
   if (home.isEmpty() || sw.isEmpty()) {
     fprintf(stderr, "run me under tools/live/run\n");
     return 2;
   }
-  Omarchy::Widgets::apply(app);
-  check(qgetenv("QT_QUICK_CONTROLS_STYLE") == "org.kde.desktop", "Qt Quick Controls use KDE's desktop style (drawn by Omarchy::Style)");
+  SigmaOS::Widgets::apply(app);
+  check(qgetenv("QT_QUICK_CONTROLS_STYLE") == "org.kde.desktop", "Qt Quick Controls use KDE's desktop style (drawn by SigmaOS::Style)");
 
   QQmlEngine engine;
   QQmlComponent c(&engine);

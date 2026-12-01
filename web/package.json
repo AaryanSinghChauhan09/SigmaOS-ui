@@ -1,8 +1,8 @@
 {
-  "name": "@omarchy/ui",
+  "name": "@sigmaos/ui",
   "version": "0.1.0",
   "private": true,
-  "description": "Omarchy UI for Electron and the web: the live Omarchy theme as CSS custom properties, and the component kit as custom elements.",
+  "description": "SigmaOS UI for Electron and the web: the live SigmaOS theme as CSS custom properties, and the component kit as custom elements.",
   "type": "module",
   "main": "./src/index.js",
   "types": "./src/index.d.ts",
@@ -16,9 +16,9 @@
     "./package.json": "./package.json"
   },
   "bin": {
-    "omarchy-web-gallery": "./bin/omarchy-web-gallery",
-    "omarchy-web-css": "./bin/omarchy-web-css",
-    "omarchy-web-serve": "./dev/serve.js"
+    "sigmaos-web-gallery": "./bin/sigmaos-web-gallery",
+    "sigmaos-web-css": "./bin/sigmaos-web-css",
+    "sigmaos-web-serve": "./dev/serve.js"
   },
   "files": ["src", "electron", "lib", "dev", "bin", "gallery"],
   "engines": { "node": ">=22" },

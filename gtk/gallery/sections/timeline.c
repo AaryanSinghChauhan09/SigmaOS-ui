@@ -6,25 +6,25 @@
 #include "gallery.h"
 
 static void
-on_seek (OmarchyTimeline *tl, double time, gpointer data)
+on_seek (SigmaOSTimeline *tl, double time, gpointer data)
 {
-  omarchy_timeline_set_position (tl, time);
+  sigmaos_timeline_set_position (tl, time);
 }
 
 static GtkWidget *
 timeline (void)
 {
-  GtkWidget *w = omarchy_timeline_new (30);
-  OmarchyTimeline *tl = OMARCHY_TIMELINE (w);
-  omarchy_timeline_set_position (tl, 12);
-  int a = omarchy_timeline_add_track (tl);
-  omarchy_timeline_append_clip (tl, a, 0, 7.5, "Intro");
-  omarchy_timeline_append_clip (tl, a, 8, 18, "Demo");
-  omarchy_timeline_append_clip (tl, a, 18.5, 30, "Outro");
-  int b = omarchy_timeline_add_track (tl);
-  omarchy_timeline_append_clip (tl, b, 2, 12, "Voiceover");
-  omarchy_timeline_append_clip (tl, b, 14, 26, "Music");
-  omarchy_timeline_set_selected (tl, 0, 1);
+  GtkWidget *w = sigmaos_timeline_new (30);
+  SigmaOSTimeline *tl = SIGMAOS_TIMELINE (w);
+  sigmaos_timeline_set_position (tl, 12);
+  int a = sigmaos_timeline_add_track (tl);
+  sigmaos_timeline_append_clip (tl, a, 0, 7.5, "Intro");
+  sigmaos_timeline_append_clip (tl, a, 8, 18, "Demo");
+  sigmaos_timeline_append_clip (tl, a, 18.5, 30, "Outro");
+  int b = sigmaos_timeline_add_track (tl);
+  sigmaos_timeline_append_clip (tl, b, 2, 12, "Voiceover");
+  sigmaos_timeline_append_clip (tl, b, 14, 26, "Music");
+  sigmaos_timeline_set_selected (tl, 0, 1);
   g_signal_connect (w, "seek", G_CALLBACK (on_seek), NULL);
   gtk_widget_set_size_request (w, -1, 160);
   return gallery_width (w, 720);
@@ -34,23 +34,23 @@ timeline (void)
 static void
 place_indicator (GtkWidget *indicator)
 {
-  OmarchyTheme *theme = omarchy_theme_get_default ();
-  int row = omarchy_theme_get_spacing (theme, "popupRowHeight");
-  int h = omarchy_drop_indicator_get_thickness ();
+  SigmaOSTheme *theme = sigmaos_theme_get_default ();
+  int row = sigmaos_theme_get_spacing (theme, "popupRowHeight");
+  int h = sigmaos_drop_indicator_get_thickness ();
   gtk_widget_set_margin_top (indicator, row * 3 - (h + 1) / 2);
 }
 
 static void
 size_row (GtkWidget *row)
 {
-  gtk_widget_set_size_request (row, -1, omarchy_theme_get_spacing (omarchy_theme_get_default (), "popupRowHeight"));
+  gtk_widget_set_size_request (row, -1, sigmaos_theme_get_spacing (sigmaos_theme_get_default (), "popupRowHeight"));
 }
 
 static void
 space_row (GtkWidget *box)
 {
-  OmarchyTheme *theme = omarchy_theme_get_default ();
-  int sm = omarchy_theme_get_spacing (theme, "sm");
+  SigmaOSTheme *theme = sigmaos_theme_get_default ();
+  int sm = sigmaos_theme_get_spacing (theme, "sm");
   gtk_box_set_spacing (GTK_BOX (box), sm);
   gtk_widget_set_margin_start (box, sm);
 }
@@ -58,29 +58,29 @@ space_row (GtkWidget *box)
 static GtkWidget *
 reorder_list (void)
 {
-  OmarchyTheme *theme = omarchy_theme_get_default ();
+  SigmaOSTheme *theme = sigmaos_theme_get_default ();
   GtkWidget *rows = gtk_box_new (GTK_ORIENTATION_VERTICAL, 0);
   const char *labels[] = { "Workspaces", "Clock", "Battery", "Network" };
   for (int i = 0; i < 4; i++) {
-    GtkWidget *row = omarchy_surface_new (i == 1 ? "controls.hover.fill" : NULL, NULL);
+    GtkWidget *row = sigmaos_surface_new (i == 1 ? "controls.hover.fill" : NULL, NULL);
     GtkWidget *box = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 0);
     space_row (box);
     g_signal_connect_object (theme, "restyle", G_CALLBACK (space_row), box, G_CONNECT_SWAPPED);
-    GtkWidget *grip = omarchy_drag_handle_new ();
-    omarchy_drag_handle_set_cursor (OMARCHY_DRAG_HANDLE (grip), i == 1);
+    GtkWidget *grip = sigmaos_drag_handle_new ();
+    sigmaos_drag_handle_set_cursor (SIGMAOS_DRAG_HANDLE (grip), i == 1);
     gtk_widget_set_valign (grip, GTK_ALIGN_CENTER);
     gtk_box_append (GTK_BOX (box), grip);
     GtkWidget *label = gallery_text (labels[i], "body", NULL);
     gtk_widget_set_valign (label, GTK_ALIGN_CENTER);
     gtk_box_append (GTK_BOX (box), label);
-    omarchy_surface_set_child (OMARCHY_SURFACE (row), box);
+    sigmaos_surface_set_child (SIGMAOS_SURFACE (row), box);
     size_row (row);
     g_signal_connect_object (theme, "restyle", G_CALLBACK (size_row), row, G_CONNECT_SWAPPED);
     gtk_box_append (GTK_BOX (rows), row);
   }
   GtkWidget *overlay = gtk_overlay_new ();
   gtk_overlay_set_child (GTK_OVERLAY (overlay), rows);
-  GtkWidget *indicator = omarchy_drop_indicator_new ();
+  GtkWidget *indicator = sigmaos_drop_indicator_new ();
   gtk_widget_set_halign (indicator, GTK_ALIGN_FILL);
   gtk_widget_set_valign (indicator, GTK_ALIGN_START);
   place_indicator (indicator);
@@ -92,7 +92,7 @@ reorder_list (void)
 static void
 draw_normal_fill (GtkDrawingArea *area, cairo_t *cr, int width, int height, gpointer data)
 {
-  g_autoptr (GdkRGBA) c = omarchy_theme_get_paint_color (omarchy_theme_get_default (), "controls.normal.fill");
+  g_autoptr (GdkRGBA) c = sigmaos_theme_get_paint_color (sigmaos_theme_get_default (), "controls.normal.fill");
   if (!c)
     return;
   gdk_cairo_set_source_rgba (cr, c);
@@ -104,12 +104,12 @@ crop (void)
 {
   GtkWidget *image = gtk_drawing_area_new ();
   gtk_drawing_area_set_draw_func (GTK_DRAWING_AREA (image), draw_normal_fill, NULL, NULL);
-  g_signal_connect_object (omarchy_theme_get_default (), "repaint", G_CALLBACK (gtk_widget_queue_draw), image,
+  g_signal_connect_object (sigmaos_theme_get_default (), "repaint", G_CALLBACK (gtk_widget_queue_draw), image,
                            G_CONNECT_SWAPPED);
   gtk_widget_set_size_request (image, 240, 140);
   GtkWidget *overlay = gtk_overlay_new ();
   gtk_overlay_set_child (GTK_OVERLAY (overlay), image);
-  GtkWidget *frame = omarchy_crop_frame_new ();
+  GtkWidget *frame = sigmaos_crop_frame_new ();
   gtk_widget_set_size_request (frame, 0, 0);
   gtk_overlay_add_overlay (GTK_OVERLAY (overlay), frame);
   gtk_overlay_set_clip_overlay (GTK_OVERLAY (overlay), frame, FALSE);
@@ -121,7 +121,7 @@ gallery_section_timeline (void)
 {
   GtkWidget *section = gallery_section ("Timeline");
   gallery_add (section, timeline ());
-  gallery_add (section, gallery_width (omarchy_scrubber_new (42, 130), 360));
+  gallery_add (section, gallery_width (sigmaos_scrubber_new (42, 130), 360));
   GtkWidget *row = gallery_row ("huge");
   gallery_add (row, gallery_top (reorder_list ()));
   gallery_add (row, gallery_top (crop ()));

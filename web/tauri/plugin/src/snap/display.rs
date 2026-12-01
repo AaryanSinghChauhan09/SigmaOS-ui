@@ -30,7 +30,7 @@ impl Drop for Display {
 /// Start `broadwayd` on a free display and point GDK at it. Call before anything touches GLib or
 /// GTK (the first thing in `main`).
 pub fn start() -> Result<Display, String> {
-    let dir = std::env::temp_dir().join(format!("omarchy-tauri-{}", std::process::id()));
+    let dir = std::env::temp_dir().join(format!("sigmaos-tauri-{}", std::process::id()));
     std::fs::create_dir_all(&dir).map_err(|e| format!("headless: {e}"))?;
     let real = std::env::var_os("XDG_RUNTIME_DIR");
     // SAFETY: single-threaded, before GTK, GLib or Tauri start.
@@ -66,7 +66,7 @@ pub fn start() -> Result<Display, String> {
             .env("XDG_RUNTIME_DIR", &runtime)
             .stdin(Stdio::null())
             .stdout(Stdio::piped())
-            .stderr(if std::env::var_os("OMARCHY_TAURI_DEBUG").is_some() { Stdio::inherit() } else { Stdio::null() })
+            .stderr(if std::env::var_os("SIGMAOS_TAURI_DEBUG").is_some() { Stdio::inherit() } else { Stdio::null() })
             .spawn()
             .map_err(|e| format!("headless: broadwayd: {e} (it comes with gtk3)"))?;
         // Ready once it says where it listens; an exit means the number was taken.

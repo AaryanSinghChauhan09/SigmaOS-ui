@@ -3,16 +3,16 @@
 # The interactive gallery in a real pty (a private, detached tmux server: nothing shows on the
 # desktop): it starts in the alternate screen, draws the header and the first section, changes
 # section on `]`, flips a switch from the keyboard, quits on `q`; in truecolor it writes 24-bit
-# SGR, at 16 colors (OMARCHY_UI_COLORS=16) only ANSI indices.
+# SGR, at 16 colors (SIGMAOS_UI_COLORS=16) only ANSI indices.
 
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
-BIN="$ROOT/build/textual/omarchy-textual-gallery"
+BIN="$ROOT/build/textual/sigmaos-textual-gallery"
 command -v tmux >/dev/null || { echo "skipped (no tmux)"; exit 0; }
 [[ -x $BIN ]] || { echo "not built: $BIN" >&2; exit 1; }
 
-sock="omarchy-ui-pty-$$"
+sock="sigmaos-ui-pty-$$"
 t() { tmux -L "$sock" -f /dev/null "$@"; }
 trap 't kill-server 2>/dev/null || true' EXIT
 
@@ -30,12 +30,12 @@ wait_for() {
 start() {
   t kill-server 2>/dev/null || true
   t new-session -d -s g -x 100 -y 40 \
-    "env OMARCHY_UI_THEME_DIR='$ROOT/fixtures/themes/tokyo-night' OMARCHY_UI_ROUNDING=0 OMARCHY_UI_REDUCE_MOTION=1 TERM=xterm-256color $* '$BIN'; sleep 30"
+    "env SIGMAOS_UI_THEME_DIR='$ROOT/fixtures/themes/tokyo-night' SIGMAOS_UI_ROUNDING=0 SIGMAOS_UI_REDUCE_MOTION=1 TERM=xterm-256color $* '$BIN'; sleep 30"
   t set-option -t g -g default-terminal xterm-256color >/dev/null
 }
 
 start COLORTERM=truecolor
-wait_for "Omarchy UI · Textual"
+wait_for "SigmaOS UI · Textual"
 wait_for "Buttons  1/19"
 t send-keys -t g "]"
 wait_for "Toggles  2/19"
@@ -52,7 +52,7 @@ grep -q $'\e\\[[0-9;]*38;2;' <<<"$after" || { echo "pty: no 24-bit color in true
 t send-keys -t g q
 wait_for_gone() {
   for _ in $(seq 50); do
-    t capture-pane -p -t g | grep -qF "Omarchy UI · Textual" || return 0
+    t capture-pane -p -t g | grep -qF "SigmaOS UI · Textual" || return 0
     sleep 0.1
   done
   echo "pty: q didn't quit" >&2
@@ -60,7 +60,7 @@ wait_for_gone() {
 }
 wait_for_gone
 
-start OMARCHY_UI_COLORS=16
+start SIGMAOS_UI_COLORS=16
 wait_for "Buttons  1/19"
 t send-keys -t g "]" "]" "]" "]" "]"
 wait_for "Lists  6/19"

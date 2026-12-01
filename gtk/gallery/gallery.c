@@ -7,7 +7,7 @@
 static int
 spacing_px (const char *token)
 {
-  return omarchy_theme_get_spacing (omarchy_theme_get_default (), token);
+  return sigmaos_theme_get_spacing (sigmaos_theme_get_default (), token);
 }
 
 static void
@@ -23,7 +23,7 @@ spaced (GtkOrientation o, const char *token)
 {
   GtkWidget *box = gtk_box_new (o, spacing_px (token));
   g_object_set_data_full (G_OBJECT (box), "gallery-spacing", g_strdup (token), g_free);
-  g_signal_connect_object (omarchy_theme_get_default (), "restyle", G_CALLBACK (respace), box, G_CONNECT_SWAPPED);
+  g_signal_connect_object (sigmaos_theme_get_default (), "restyle", G_CALLBACK (respace), box, G_CONNECT_SWAPPED);
   return box;
 }
 
@@ -62,7 +62,7 @@ GtkWidget *
 gallery_section (const char *title)
 {
   GtkWidget *section = gallery_column ("lg");
-  GtkWidget *header = omarchy_section_header_new (title);
+  GtkWidget *header = sigmaos_section_header_new (title);
   gtk_box_append (GTK_BOX (section), header);
   GtkWidget *body = gallery_column ("xxl");
   gtk_box_append (GTK_BOX (section), body);
@@ -112,11 +112,11 @@ gallery_top (GtkWidget *w)
 GtkWidget *
 gallery_text (const char *text, const char *size, const char *role)
 {
-  GtkWidget *l = omarchy_label_new (text);
+  GtkWidget *l = sigmaos_label_new (text);
   if (size)
-    omarchy_label_set_size (OMARCHY_LABEL (l), size);
+    sigmaos_label_set_size (SIGMAOS_LABEL (l), size);
   if (role)
-    omarchy_label_set_role (OMARCHY_LABEL (l), role);
+    sigmaos_label_set_role (SIGMAOS_LABEL (l), role);
   return l;
 }
 

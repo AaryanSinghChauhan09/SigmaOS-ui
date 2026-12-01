@@ -6,7 +6,7 @@ Every binding ships a gallery with these sections, in this order, with these spe
 |---|---|
 | `buttons` | Plain; Bordered; Bordered + cursor ("Hover"); Bordered + selected; Bordered with icon `` ("Icon"); IconButton `` bordered; IconButton `` bordered + cursor. Then ButtonGroup Left / Center / Right with Center selected. |
 | `toggles` | Four ToggleSwitches: off, on, off + cursor, on + cursor. Toggle "Wi-Fi" / "Connected to Basecamp", on, 360 wide. Toggle "Bluetooth" / "Off", off, cursor, 360 wide. |
-| `inputs` | Three TextFields 220 wide: placeholder "Search…"; text "Omarchy"; text "Hovered" with cursor. Then NumberField "Gaps" 10 (0–40) and Dropdown "Theme" = Tokyo Night. |
+| `inputs` | Three TextFields 220 wide: placeholder "Search…"; text "SigmaOS"; text "Hovered" with cursor. Then NumberField "Gaps" 10 (0–40) and Dropdown "Theme" = Tokyo Night. |
 | `slider` | Slider at 0.35, 360 wide. Slider at 0.75 with 5 notches, 360 wide. |
 | `surfaces` | Card "Network" 300 wide: Toggle "Wi-Fi" / "Basecamp" on, Separator, MenuRows Basecamp (checked), Basecamp Guest (highlighted), Coffee Shop. Beside it: Tooltip "Restart Wi-Fi", and a ConfirmDialog "Remove the Coffee Shop network?" centered in a 340 × 170 box. |
 | `surfaces` (cont.) | Then Panes and Headings: see the Gallery part of [`components/surfaces.md`](components/surfaces.md). |

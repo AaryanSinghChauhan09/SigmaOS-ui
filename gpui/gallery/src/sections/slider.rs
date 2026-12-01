@@ -1,7 +1,7 @@
 //! The `slider` section (spec/gallery.md).
 
-use omarchy_gpui::gpui::{prelude::*, *};
-use omarchy_gpui::ui::Slider;
+use sigmaos_gpui::gpui::{prelude::*, *};
+use sigmaos_gpui::ui::Slider;
 
 use crate::Gallery;
 

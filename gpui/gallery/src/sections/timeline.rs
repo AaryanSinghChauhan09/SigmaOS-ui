@@ -1,8 +1,8 @@
 //! The `timeline` section (spec/gallery.md).
 
-use omarchy_gpui::gpui::{prelude::*, *};
-use omarchy_gpui::ui::{Clip, CropFrame, DragHandle, DropIndicator, Edge, Scrubber, Timeline, Trim, label};
-use omarchy_gpui::{Paint, color};
+use sigmaos_gpui::gpui::{prelude::*, *};
+use sigmaos_gpui::ui::{Clip, CropFrame, DragHandle, DropIndicator, Edge, Scrubber, Timeline, Trim, label};
+use sigmaos_gpui::{Paint, color};
 
 use crate::Gallery;
 

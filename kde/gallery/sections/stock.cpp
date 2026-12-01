@@ -1,4 +1,4 @@
-// Not a spec/gallery.md section: Qt's own widgets under Omarchy::Style, as any Qt Widgets or KDE
+// Not a spec/gallery.md section: Qt's own widgets under SigmaOS::Style, as any Qt Widgets or KDE
 // app gets them from the one call.
 
 #include <QCheckBox>
@@ -21,7 +21,7 @@
 
 #include "gallery.h"
 
-using namespace Omarchy;
+using namespace SigmaOS;
 
 namespace {
 

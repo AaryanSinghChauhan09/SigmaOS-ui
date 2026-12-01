@@ -8,9 +8,9 @@ import unittest
 
 from support import fixture, gallery, posted
 
-from omarchy_textual import OmarchyApp
-from omarchy_textual import cells as C
-from omarchy_textual.widgets import Button, ConfirmDialog, Dialog, SectionHeader, Toggle, ToggleSwitch
+from sigmaos_textual import SigmaOSApp
+from sigmaos_textual import cells as C
+from sigmaos_textual.widgets import Button, ConfirmDialog, Dialog, SectionHeader, Toggle, ToggleSwitch
 
 
 def rows_of(t, d) -> list[str]:
@@ -25,7 +25,7 @@ def row_with(rows: list[str], s: str) -> int:
     return next((i for i, r in enumerate(rows) if s in r), -1)
 
 
-class DialogBody(OmarchyApp):
+class DialogBody(SigmaOSApp):
     AUTO_FOCUS = None
 
     def compose(self):

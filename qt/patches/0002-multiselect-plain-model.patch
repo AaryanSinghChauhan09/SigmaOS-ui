@@ -1,12 +1,12 @@
---- a/qt/qml/Omarchy/Ui/MultiSelect.qml
-+++ b/qt/qml/Omarchy/Ui/MultiSelect.qml
+--- a/qt/qml/SigmaOS/Ui/MultiSelect.qml
++++ b/qt/qml/SigmaOS/Ui/MultiSelect.qml
 @@ -1,7 +1,6 @@
  import QtQuick
  import QtQuick.Controls as QQC
  import QtQuick.Window
 -import Quickshell.Io
- import Omarchy.Theme
- import Omarchy.Theme as Commons
+ import SigmaOS.Theme
+ import SigmaOS.Theme as Commons
  
 @@ -11,12 +10,12 @@
  // need to pick zero or more items from a (possibly long, possibly

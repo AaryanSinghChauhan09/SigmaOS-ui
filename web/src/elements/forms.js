@@ -1,30 +1,30 @@
-// Forms and pickers (spec/components/forms.md), drawn as qt/qml/Omarchy/Ui draws them.
+// Forms and pickers (spec/components/forms.md), drawn as qt/qml/SigmaOS/Ui draws them.
 
-import { OmarchyElement, esc, readingKey } from "./base.js";
+import { SigmaOSElement, esc, readingKey } from "./base.js";
 import { LOOK_CSS, alpha, clickOnKeys, fitGlyph, space, trackPointer } from "./looks.js";
 import { FIELD_CSS } from "./controls.js";
-import { omarchyApi } from "../runtime.js";
+import { sigmaosApi } from "../runtime.js";
 
 // ---------------------------------------------------------------------------------------------
 // SettingRow: words on the left, any control (the children) on the right.
 
-export class SettingRow extends OmarchyElement {
+export class SettingRow extends SigmaOSElement {
   static props = { label: ["string", ""], description: ["string", ""], cursor: ["bool"], disabled: ["bool"] };
   static css = `
 :host {
-  display: flex; align-items: center; gap: var(--omarchy-space-xxl); box-sizing: border-box;
+  display: flex; align-items: center; gap: var(--sigmaos-space-xxl); box-sizing: border-box;
   width: ${space(240)};
-  min-height: calc(var(--omarchy-space-control-height) + 2 * var(--omarchy-space-md));
-  padding: var(--omarchy-space-md) var(--omarchy-space-row-padding-x);
-  border-radius: var(--omarchy-radius);
+  min-height: calc(var(--sigmaos-space-control-height) + 2 * var(--sigmaos-space-md));
+  padding: var(--sigmaos-space-md) var(--sigmaos-space-row-padding-x);
+  border-radius: var(--sigmaos-radius);
 }
-:host([cursor]) { background: var(--omarchy-control-hover-fill); }
-.words { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--omarchy-space-xxs); }
-.label { font-size: var(--omarchy-font-body); line-height: var(--omarchy-line-body, normal); white-space: pre; overflow: hidden; text-overflow: ellipsis; }
-.desc { font-size: var(--omarchy-font-caption); line-height: var(--omarchy-line-caption, normal); color: var(--omarchy-text-dim); overflow-wrap: anywhere; }
+:host([cursor]) { background: var(--sigmaos-control-hover-fill); }
+.words { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--sigmaos-space-xxs); }
+.label { font-size: var(--sigmaos-font-body); line-height: var(--sigmaos-line-body, normal); white-space: pre; overflow: hidden; text-overflow: ellipsis; }
+.desc { font-size: var(--sigmaos-font-caption); line-height: var(--sigmaos-line-caption, normal); color: var(--sigmaos-text-dim); overflow-wrap: anywhere; }
 .desc:empty { display: none; }
-:host([disabled]) .label, :host([disabled]) .desc { color: var(--omarchy-text-faint); }
-.control { display: flex; align-items: center; gap: var(--omarchy-space-md); flex: none; }
+:host([disabled]) .label, :host([disabled]) .desc { color: var(--sigmaos-text-faint); }
+.control { display: flex; align-items: center; gap: var(--sigmaos-space-md); flex: none; }
 `;
   setup() {
     this.shadowRoot.innerHTML = `<div class="words"><div class="label" part="label"></div><div class="desc" part="description"></div></div><div class="control"><slot></slot></div>`;
@@ -43,34 +43,34 @@ export class SettingRow extends OmarchyElement {
 const CHECK_CSS = `${LOOK_CSS}
 :host {
   --box: ${space(16)};
-  display: inline-flex; align-items: flex-start; gap: var(--omarchy-space-row-gap);
+  display: inline-flex; align-items: flex-start; gap: var(--sigmaos-space-row-gap);
   vertical-align: top; cursor: pointer; outline: none; user-select: none; -webkit-user-select: none;
 }
 :host([disabled]) { cursor: default; pointer-events: none; }
 .box {
   flex: none; position: relative; width: var(--box); height: var(--box);
-  margin-top: max(0px, round(calc((var(--omarchy-line-body, 16px) - var(--box)) / 2), 1px));
-  border-radius: var(--omarchy-radius-small);
+  margin-top: max(0px, round(calc((var(--sigmaos-line-body, 16px) - var(--box)) / 2), 1px));
+  border-radius: var(--sigmaos-radius-small);
   display: flex; align-items: center; justify-content: center;
 }
 :host([disabled]) .box { opacity: 0.5; }
 :host([exclusive]) .box { border-radius: 50%; }
 .check {
-  display: none; color: var(--omarchy-accent); font-weight: bold;
+  display: none; color: var(--sigmaos-accent); font-weight: bold;
   font-size: round(calc(var(--box) * 0.85), 1px); line-height: 1;
 }
-.dot { display: none; width: round(calc(var(--box) / 2), 1px); height: round(calc(var(--box) / 2), 1px); border-radius: 50%; background: var(--omarchy-accent); }
+.dot { display: none; width: round(calc(var(--box) / 2), 1px); height: round(calc(var(--box) / 2), 1px); border-radius: 50%; background: var(--sigmaos-accent); }
 :host([checked]:not([exclusive])) .check { display: block; }
 :host([checked][exclusive]) .dot { display: block; }
-.words { min-width: 0; display: flex; flex-direction: column; gap: var(--omarchy-space-xxs);
-  margin-top: max(0px, round(calc((var(--box) - var(--omarchy-line-body, 16px)) / 2), 1px)); }
-.label { font-size: var(--omarchy-font-body); line-height: var(--omarchy-line-body, normal); white-space: pre; overflow: hidden; text-overflow: ellipsis; }
-.desc { font-size: var(--omarchy-font-caption); line-height: var(--omarchy-line-caption, normal); color: var(--omarchy-text-dim); overflow-wrap: anywhere; }
+.words { min-width: 0; display: flex; flex-direction: column; gap: var(--sigmaos-space-xxs);
+  margin-top: max(0px, round(calc((var(--box) - var(--sigmaos-line-body, 16px)) / 2), 1px)); }
+.label { font-size: var(--sigmaos-font-body); line-height: var(--sigmaos-line-body, normal); white-space: pre; overflow: hidden; text-overflow: ellipsis; }
+.desc { font-size: var(--sigmaos-font-caption); line-height: var(--sigmaos-line-caption, normal); color: var(--sigmaos-text-dim); overflow-wrap: anywhere; }
 .desc:empty { display: none; }
-:host([disabled]) .label, :host([disabled]) .desc { color: var(--omarchy-text-faint); }
+:host([disabled]) .label, :host([disabled]) .desc { color: var(--sigmaos-text-faint); }
 `;
 
-export class Checkbox extends OmarchyElement {
+export class Checkbox extends SigmaOSElement {
   static focusable = true;
   static props = { label: ["string", ""], description: ["string", ""], checked: ["bool"], exclusive: ["bool"], cursor: ["bool"], disabled: ["bool"] };
   static css = CHECK_CSS;
@@ -115,11 +115,11 @@ export class Radio extends Checkbox {
 // ---------------------------------------------------------------------------------------------
 // RadioGroup: Radios lg apart, one chosen. Up/Down/Left/Right and j/k move the choice.
 
-export class RadioGroup extends OmarchyElement {
+export class RadioGroup extends SigmaOSElement {
   static focusable = true;
   static props = { options: ["json", () => []], value: ["string", ""], cursorIndex: ["number", -1] };
   static css = `
-:host { display: inline-flex; flex-direction: column; align-items: stretch; gap: var(--omarchy-space-lg); outline: none; vertical-align: top; }
+:host { display: inline-flex; flex-direction: column; align-items: stretch; gap: var(--sigmaos-space-lg); outline: none; vertical-align: top; }
 `;
   setup() {
     this.setAttribute("role", "radiogroup");
@@ -134,7 +134,7 @@ export class RadioGroup extends OmarchyElement {
       e.preventDefault();
     });
     this.shadowRoot.addEventListener("toggle", (e) => {
-      const r = e.composedPath().find((n) => n.tagName === "OMARCHY-RADIO");
+      const r = e.composedPath().find((n) => n.tagName === "SIGMAOS-RADIO");
       if (r) this.choose(Number(r.dataset.i));
       e.stopPropagation();
     });
@@ -161,13 +161,13 @@ export class RadioGroup extends OmarchyElement {
           const obj = o && typeof o === "object";
           const label = obj ? String(o.label ?? o.value) : String(o);
           const desc = obj && o.description ? String(o.description) : "";
-          return `<omarchy-radio data-i="${i}" tabindex="-1" label="${esc(label)}" description="${esc(desc)}"></omarchy-radio>`;
+          return `<sigmaos-radio data-i="${i}" tabindex="-1" label="${esc(label)}" description="${esc(desc)}"></sigmaos-radio>`;
         })
         .join("");
-      for (const r of this.shadowRoot.querySelectorAll("omarchy-radio")) r._inGroup = true;
+      for (const r of this.shadowRoot.querySelectorAll("sigmaos-radio")) r._inGroup = true;
     }
     const cur = this.indexOfValue(this.value);
-    this.shadowRoot.querySelectorAll("omarchy-radio").forEach((r, i) => {
+    this.shadowRoot.querySelectorAll("sigmaos-radio").forEach((r, i) => {
       r.toggleAttribute("checked", i === cur);
       r.toggleAttribute("cursor", this.cursorIndex === i || (!!this._focused && i === cur));
     });
@@ -180,34 +180,34 @@ export class RadioGroup extends OmarchyElement {
 // under reduced motion).
 
 const reduced = () => {
-  const t = omarchyApi().tokens;
+  const t = sigmaosApi().tokens;
   return (t && t.reduceMotion) || (typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches);
 };
 
-export class PasswordField extends OmarchyElement {
+export class PasswordField extends SigmaOSElement {
   static delegatesFocus = true;
   static props = { text: ["string", ""], placeholder: ["string", ""], revealable: ["bool"], revealed: ["bool"], error: ["string", ""], cursor: ["bool"], disabled: ["bool"] };
   static css = `
-:host { display: inline-flex; flex-direction: column; gap: var(--omarchy-space-label-gap); width: ${space(240)}; vertical-align: top; }
+:host { display: inline-flex; flex-direction: column; gap: var(--sigmaos-space-label-gap); width: ${space(240)}; vertical-align: top; }
 .wrap { position: relative; }
-omarchy-text-field { display: block; width: 100%; }
-.glyph { font-size: var(--omarchy-font-body); line-height: var(--omarchy-line-body, normal); color: var(--omarchy-text-dim); flex: none; }
+sigmaos-text-field { display: block; width: 100%; }
+.glyph { font-size: var(--sigmaos-font-body); line-height: var(--sigmaos-line-body, normal); color: var(--sigmaos-text-dim); flex: none; }
 .eye { cursor: pointer; }
-.eye:hover { color: var(--omarchy-foreground); }
+.eye:hover { color: var(--sigmaos-foreground); }
 :host(:not([revealable])) .eye { display: none; }
-:host([error]:not([error=""])) .lock { color: var(--omarchy-polkit-text-error); }
-:host([error]:not([error=""])) omarchy-text-field::part(box) {
-  border-color: var(--omarchy-polkit-border-error);
-  border-width: max(1px, var(--omarchy-control-normal-border-top));
+:host([error]:not([error=""])) .lock { color: var(--sigmaos-polkit-text-error); }
+:host([error]:not([error=""])) sigmaos-text-field::part(box) {
+  border-color: var(--sigmaos-polkit-border-error);
+  border-width: max(1px, var(--sigmaos-control-normal-border-top));
 }
-.flash { position: absolute; inset: 0; pointer-events: none; border-radius: var(--omarchy-radius); opacity: 0;
-  background: ${alpha("var(--omarchy-polkit-text-error)", "var(--omarchy-control-selected-fill-alpha)")}; }
-.message { font-size: var(--omarchy-font-caption); line-height: var(--omarchy-line-caption, normal); color: var(--omarchy-polkit-text-error); overflow-wrap: anywhere; }
+.flash { position: absolute; inset: 0; pointer-events: none; border-radius: var(--sigmaos-radius); opacity: 0;
+  background: ${alpha("var(--sigmaos-polkit-text-error)", "var(--sigmaos-control-selected-fill-alpha)")}; }
+.message { font-size: var(--sigmaos-font-caption); line-height: var(--sigmaos-line-caption, normal); color: var(--sigmaos-polkit-text-error); overflow-wrap: anywhere; }
 .message:empty { display: none; }
 `;
   setup() {
-    this.shadowRoot.innerHTML = `<div class="wrap"><omarchy-text-field password><span class="glyph lock" slot="start">\u{F023}</span><span class="glyph eye" slot="end" role="button"></span></omarchy-text-field><div class="flash"></div></div><div class="message" role="alert"></div>`;
-    const field = (this.field = this.$("omarchy-text-field"));
+    this.shadowRoot.innerHTML = `<div class="wrap"><sigmaos-text-field password><span class="glyph lock" slot="start">\u{F023}</span><span class="glyph eye" slot="end" role="button"></span></sigmaos-text-field><div class="flash"></div></div><div class="message" role="alert"></div>`;
+    const field = (this.field = this.$("sigmaos-text-field"));
     field.addEventListener("input", () => {
       this._typing = true;
       this.text = field.value;
@@ -231,7 +231,7 @@ omarchy-text-field { display: block; width: 100%; }
   /** Replay the error animation (polkit's shake and an urgent flash). */
   shake() {
     if (reduced() || !this.isConnected) return;
-    const s = parseFloat(getComputedStyle(this).getPropertyValue("--omarchy-space-scale")) || 1;
+    const s = parseFloat(getComputedStyle(this).getPropertyValue("--sigmaos-space-scale")) || 1;
     const d = Math.max(1, Math.round(8 * s));
     this.$(".wrap").animate(
       [{ transform: "translateX(0)" }, { transform: `translateX(${-d}px)`, offset: 35 / 140 }, { transform: `translateX(${d}px)`, offset: 85 / 140 }, { transform: "translateX(0)" }],
@@ -262,7 +262,7 @@ omarchy-text-field { display: block; width: 100%; }
 // TextArea: TextField's chrome around wrapped text, growing from minRows to maxRows lines, then a
 // thin scrollbar.
 
-export class TextArea extends OmarchyElement {
+export class TextArea extends SigmaOSElement {
   static delegatesFocus = true;
   static props = { text: ["string", ""], placeholder: ["string", ""], minRows: ["number", 3], maxRows: ["number", 6], cursor: ["bool"], disabled: ["bool"] };
   static css = `${FIELD_CSS}
@@ -270,14 +270,14 @@ export class TextArea extends OmarchyElement {
 .box { display: block; padding: 0; cursor: text; }
 textarea {
   display: block; width: 100%; resize: none; field-sizing: content; overflow-y: auto; white-space: pre-wrap; overflow-wrap: break-word;
-  padding: var(--omarchy-space-input-padding-y) var(--omarchy-space-control-padding-x);
-  min-height: calc(var(--rows-min) * var(--omarchy-line-body, 16px) + 2 * var(--omarchy-space-input-padding-y));
-  max-height: calc(var(--rows-max) * var(--omarchy-line-body, 16px) + 2 * var(--omarchy-space-input-padding-y));
-  line-height: var(--omarchy-line-body, normal);
-  scrollbar-width: thin; scrollbar-color: var(--omarchy-text-faint) transparent;
+  padding: var(--sigmaos-space-input-padding-y) var(--sigmaos-space-control-padding-x);
+  min-height: calc(var(--rows-min) * var(--sigmaos-line-body, 16px) + 2 * var(--sigmaos-space-input-padding-y));
+  max-height: calc(var(--rows-max) * var(--sigmaos-line-body, 16px) + 2 * var(--sigmaos-space-input-padding-y));
+  line-height: var(--sigmaos-line-body, normal);
+  scrollbar-width: thin; scrollbar-color: var(--sigmaos-text-faint) transparent;
 }
-textarea::-webkit-scrollbar { width: var(--omarchy-space-scrollbar-thickness); }
-textarea::-webkit-scrollbar-thumb { background: var(--omarchy-text-faint); border-radius: var(--omarchy-radius-small); }
+textarea::-webkit-scrollbar { width: var(--sigmaos-space-scrollbar-thickness); }
+textarea::-webkit-scrollbar-thumb { background: var(--sigmaos-text-faint); border-radius: var(--sigmaos-radius-small); }
 `;
   setup() {
     this.shadowRoot.innerHTML = `<div class="box" part="box"><textarea part="input" spellcheck="false"></textarea></div>`;
@@ -314,10 +314,10 @@ textarea::-webkit-scrollbar-thumb { background: var(--omarchy-text-faint); borde
 }
 
 export const elements = {
-  "omarchy-setting-row": SettingRow,
-  "omarchy-checkbox": Checkbox,
-  "omarchy-radio": Radio,
-  "omarchy-radio-group": RadioGroup,
-  "omarchy-password-field": PasswordField,
-  "omarchy-text-area": TextArea,
+  "sigmaos-setting-row": SettingRow,
+  "sigmaos-checkbox": Checkbox,
+  "sigmaos-radio": Radio,
+  "sigmaos-radio-group": RadioGroup,
+  "sigmaos-password-field": PasswordField,
+  "sigmaos-text-area": TextArea,
 };

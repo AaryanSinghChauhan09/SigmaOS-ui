@@ -7,11 +7,11 @@
 #include <QSignalSpy>
 #include <QTest>
 
-#include <Omarchy/Widgets.h>
+#include <SigmaOS/Widgets.h>
 
 #include "harness.h"
 
-using namespace Omarchy;
+using namespace SigmaOS;
 
 namespace {
 
@@ -330,6 +330,6 @@ private Q_SLOTS:
   }
 };
 
-OMARCHY_TEST(Navigation)
+SIGMAOS_TEST(Navigation)
 
 #include "tst_navigation.moc"

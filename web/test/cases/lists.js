@@ -125,7 +125,7 @@ export const tests = {
     await t.page.goto(await t.eval(`new URL("../../gallery/index.html?section=lists", location.href).href`));
     await t.page.waitFor("window.__galleryReady || window.__galleryError", { timeout: 15000 });
     t.assert.equal(await t.eval("window.__galleryError || ''"), "");
-    const rows = "document.querySelectorAll('#lists-scroll omarchy-list-row')";
+    const rows = "document.querySelectorAll('#lists-scroll sigmaos-list-row')";
     t.assert.equal(await t.eval(`[...${rows}].findIndex((r) => r.cursor)`), 1);
     const b = await t.eval(`(() => { const r = ${rows}[4].getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; })()`);
     await t.page.move(b.x, b.y);
@@ -146,10 +146,10 @@ export const tests = {
 
   async list_row_clicks_and_action(t) {
     await t.mount(`
-      <omarchy-list-row id="a" style="width: 400px" glyph="x" title="Office" trailing-glyph="L" action-glyph="F" action-urgent></omarchy-list-row>
-      <omarchy-list-row id="d" style="width: 400px" title="Neighbor" disabled action-glyph="F"></omarchy-list-row>`);
+      <sigmaos-list-row id="a" style="width: 400px" glyph="x" title="Office" trailing-glyph="L" action-glyph="F" action-urgent></sigmaos-list-row>
+      <sigmaos-list-row id="d" style="width: 400px" title="Neighbor" disabled action-glyph="F"></sigmaos-list-row>`);
     // As an app listens: bubbling, on the rows' container.
-    await t.eval(`window.seen = []; for (const type of ["click", "action"]) document.body.addEventListener(type, (e) => e.target.tagName === "OMARCHY-LIST-ROW" && seen.push(e.target.id + ":" + type))`);
+    await t.eval(`window.seen = []; for (const type of ["click", "action"]) document.body.addEventListener(type, (e) => e.target.tagName === "SIGMAOS-LIST-ROW" && seen.push(e.target.id + ":" + type))`);
     t.assert.ok(await t.eval(`__q("#a >>> .act").classList.contains("hidden")`), "the action hides at rest");
     t.assert.ok(!(await t.eval(`__q("#a >>> .tg").classList.contains("hidden")`)), "the trailing glyph shows at rest");
     await t.click("#a >>> .title");
@@ -161,9 +161,9 @@ export const tests = {
   },
 
   async list_row_cursor_and_current_looks(t) {
-    await t.mount(`<omarchy-list-row id="c" title="A" cursor current></omarchy-list-row><omarchy-list-row id="s" title="B" current></omarchy-list-row>`);
+    await t.mount(`<sigmaos-list-row id="c" title="A" cursor current></sigmaos-list-row><sigmaos-list-row id="s" title="B" current></sigmaos-list-row>`);
     const fill = (sel) => t.eval(`getComputedStyle(__q("${sel} >>> .surface")).backgroundColor`);
-    const tokens = await t.eval("omarchy.tokens.controls");
+    const tokens = await t.eval("sigmaos.tokens.controls");
     const rgba = (hex) => {
       const n = (i) => parseInt(hex.slice(i, i + 2), 16);
       const a = +(n(7) / 255).toFixed(3);
@@ -176,7 +176,7 @@ export const tests = {
   },
 
   async tile_grid_activates_on_click(t) {
-    await t.mount(`<omarchy-tile-grid id="g" columns="2" tiles='[{"glyph":"a","label":"One"},{"glyph":"b","label":"Two"},{"glyph":"c","label":"Three"}]'></omarchy-tile-grid>`);
+    await t.mount(`<sigmaos-tile-grid id="g" columns="2" tiles='[{"glyph":"a","label":"One"},{"glyph":"b","label":"Two"},{"glyph":"c","label":"Three"}]'></sigmaos-tile-grid>`);
     await t.click("#g >>> .tile[data-index='2']");
     const ev = (await t.events()).filter((e) => e[1] === "activate");
     t.assert.deepEqual(ev[0][2], { index: 2 });
@@ -185,7 +185,7 @@ export const tests = {
   },
 
   async scroll_area_bar_drags(t) {
-    await t.mount(`<omarchy-scroll-area id="s" style="width: 200px" max-height="100">${Array.from({ length: 10 }, (_, i) => `<div style="height: 40px">${i}</div>`).join("")}</omarchy-scroll-area>`);
+    await t.mount(`<sigmaos-scroll-area id="s" style="width: 200px" max-height="100">${Array.from({ length: 10 }, (_, i) => `<div style="height: 40px">${i}</div>`).join("")}</sigmaos-scroll-area>`);
     await t.frame();
     t.assert.equal(await t.prop("#s", "overflowing"), true);
     const bar = await t.box("#s >>> .bar");
@@ -201,8 +201,8 @@ export const tests = {
   },
 
   async avatar_falls_back_in_order(t) {
-    await t.mount(`<omarchy-avatar id="m" name="missing" source="file:///nope/missing.png"></omarchy-avatar><omarchy-avatar id="g" name="x" glyph="G"></omarchy-avatar>`);
-    await t.page.waitFor(`!(window.__omarchyPending > 0)`);
+    await t.mount(`<sigmaos-avatar id="m" name="missing" source="file:///nope/missing.png"></sigmaos-avatar><sigmaos-avatar id="g" name="x" glyph="G"></sigmaos-avatar>`);
+    await t.page.waitFor(`!(window.__sigmaosPending > 0)`);
     t.assert.equal(await t.eval(`__q("#m >>> .mark").textContent`), "M", "a picture that fails gives way to the initial");
     t.assert.ok(await t.eval(`__q("#m >>> .tile").classList.contains("show")`));
     t.assert.equal(await t.eval(`__q("#g >>> .mark").textContent`), "G");

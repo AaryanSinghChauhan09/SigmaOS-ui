@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
-import Omarchy.Theme
+import SigmaOS.Theme
 
 // Every section of spec/gallery.md, in order. Each is sections/<name>.qml (a Section), loaded only
 // when the gallery shows it, so `--section <name>` renders one alone. Adding a section: write the

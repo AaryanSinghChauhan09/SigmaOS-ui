@@ -1,4 +1,4 @@
-#include "Omarchy/Theme.h"
+#include "SigmaOS/Theme.h"
 
 #include <QCoreApplication>
 #include <QEasingCurve>
@@ -11,10 +11,10 @@
 #include <cmath>
 
 extern "C" {
-#include <omarchy-theme.h>
+#include <sigmaos-theme.h>
 }
 
-namespace Omarchy {
+namespace SigmaOS {
 
 // ---------------------------------------------------------------------------------------- Border
 
@@ -151,7 +151,7 @@ QString Tokens::fontFamily() const {
   const QJsonObject f = m_json.value(QStringLiteral("font")).toObject();
   const QString family = f.value(QStringLiteral("family")).toString();
   // The kit binds to the alias itself ("monospace"), as Qt Quick does, so fontconfig picks the
-  // same face; an explicit OMARCHY_UI_FONT_FAMILY comes through as the family.
+  // same face; an explicit SIGMAOS_UI_FONT_FAMILY comes through as the family.
   return family.isEmpty() ? QStringLiteral("monospace") : family;
 }
 
@@ -228,7 +228,7 @@ Tokens Tokens::mix(const Tokens &a, const Tokens &b, qreal t) {
 static QString takeString(char *s) {
   if (!s) return QString();
   const QString out = QString::fromUtf8(s);
-  omarchy_theme_free(s);
+  sigmaos_theme_free(s);
   return out;
 }
 
@@ -236,7 +236,7 @@ static QPointer<Theme> s_theme;
 
 Theme *Theme::instance() {
   if (!s_theme) {
-    Q_ASSERT_X(QCoreApplication::instance(), "Omarchy::Theme", "create the application first");
+    Q_ASSERT_X(QCoreApplication::instance(), "SigmaOS::Theme", "create the application first");
     s_theme = new Theme(QCoreApplication::instance());
   }
   return s_theme;
@@ -244,12 +244,12 @@ Theme *Theme::instance() {
 
 Theme::Theme(QObject *parent) : QObject(parent) {
   // The watch first, then its current tokens, so no change can fall in between (docs/using-c.md).
-  auto *watch = omarchy_theme_watch_new();
+  auto *watch = sigmaos_theme_watch_new();
   m_watch = watch;
-  m_tokens = Tokens::fromJson(takeString(omarchy_theme_watch_current_json(watch)).toUtf8());
+  m_tokens = Tokens::fromJson(takeString(sigmaos_theme_watch_current_json(watch)).toUtf8());
   m_shown = m_tokens;
   readExtras();
-  const int fd = omarchy_theme_watch_fd(watch);
+  const int fd = sigmaos_theme_watch_fd(watch);
   if (fd >= 0) {
     m_notifier = new QSocketNotifier(fd, QSocketNotifier::Read, this);
     connect(m_notifier, &QSocketNotifier::activated, this, &Theme::onReadable);
@@ -266,15 +266,15 @@ Theme::Theme(QObject *parent) : QObject(parent) {
 }
 
 Theme::~Theme() {
-  if (m_watch) omarchy_theme_watch_free(static_cast<OmarchyThemeWatch *>(m_watch));
+  if (m_watch) sigmaos_theme_watch_free(static_cast<SigmaOSThemeWatch *>(m_watch));
 }
 
 bool Theme::fading() const { return m_fade && m_fade->state() == QAbstractAnimation::Running; }
 
 void Theme::readExtras() {
-  m_name = takeString(omarchy_theme_name());
-  m_iconTheme = takeString(omarchy_theme_icon_theme());
-  const QJsonObject s = QJsonDocument::fromJson(takeString(omarchy_theme_strings_json()).toUtf8()).object();
+  m_name = takeString(sigmaos_theme_name());
+  m_iconTheme = takeString(sigmaos_theme_icon_theme());
+  const QJsonObject s = QJsonDocument::fromJson(takeString(sigmaos_theme_strings_json()).toUtf8()).object();
   m_language = s.value(QStringLiteral("language")).toString();
   m_strings.clear();
   const QJsonObject strings = s.value(QStringLiteral("strings")).toObject();
@@ -283,7 +283,7 @@ void Theme::readExtras() {
 }
 
 void Theme::onReadable() {
-  const QString json = takeString(omarchy_theme_watch_take(static_cast<OmarchyThemeWatch *>(m_watch)));
+  const QString json = takeString(sigmaos_theme_watch_take(static_cast<SigmaOSThemeWatch *>(m_watch)));
   if (!json.isEmpty()) deliver(json.toUtf8());
 }
 
@@ -344,7 +344,7 @@ QString Theme::iconPath(const QString &name, int size) const {
   const QString key = name + QLatin1Char('@') + QString::number(size);
   const auto it = m_iconCache.constFind(key);
   if (it != m_iconCache.constEnd()) return it.value();
-  const QString path = takeString(omarchy_theme_icon_lookup(name.toUtf8().constData(), size));
+  const QString path = takeString(sigmaos_theme_icon_lookup(name.toUtf8().constData(), size));
   m_iconCache.insert(key, path);
   return path;
 }
@@ -354,4 +354,4 @@ QIcon Theme::icon(const QString &name, int size) const {
   return path.isEmpty() ? QIcon() : QIcon(path);
 }
 
-}  // namespace Omarchy
+}  // namespace SigmaOS

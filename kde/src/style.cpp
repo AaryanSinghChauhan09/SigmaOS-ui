@@ -1,4 +1,4 @@
-#include "Omarchy/Style.h"
+#include "SigmaOS/Style.h"
 
 #include <QAbstractItemView>
 #include <QAbstractScrollArea>
@@ -24,9 +24,9 @@
 #include <QToolButton>
 #include <cmath>
 
-#include "Omarchy/Paint.h"
+#include "SigmaOS/Paint.h"
 
-namespace Omarchy {
+namespace SigmaOS {
 
 namespace {
 
@@ -57,7 +57,7 @@ void input(QPainter *p, const QRect &r, const QStyleOption *opt, bool keyboardOn
   const bool enabled = s & QStyle::State_Enabled;
   const bool focus = enabled && (s & QStyle::State_HasFocus) && (!keyboardOnlyFocus || (s & QStyle::State_KeyboardFocusChange));
   const bool hot = enabled && (s & QStyle::State_MouseOver);
-  const Omarchy::State st = focus ? Omarchy::State::Focus : hot ? Omarchy::State::Hover : Omarchy::State::Normal;
+  const SigmaOS::State st = focus ? SigmaOS::State::Focus : hot ? SigmaOS::State::Hover : SigmaOS::State::Normal;
   QColor fill = t.fill(st);
   if (!enabled) fill = Paint::alpha(fill, fill.alphaF() * 0.5);
   Paint::surface(*p, QRectF(r), t.radius(), fill, t.border(st));
@@ -69,13 +69,13 @@ void button(QPainter *p, const QRect &r, const QStyleOption *opt, bool bordered)
   const Look l = look(opt);
   QColor fill = Qt::transparent;
   Border border;
-  if (l.pressed) fill = t.fill(Omarchy::State::Pressed);
-  else if (l.focus) fill = t.fill(Omarchy::State::Focus);
-  else if (l.hot) fill = t.fill(Omarchy::State::Hover);
-  else if (l.on) fill = t.fill(Omarchy::State::Selected);
-  if (l.focus) border = t.border(Omarchy::State::Focus);
-  else if (l.hot) border = t.border(Omarchy::State::Hover);
-  else if (bordered) border = t.border(Omarchy::State::Normal);
+  if (l.pressed) fill = t.fill(SigmaOS::State::Pressed);
+  else if (l.focus) fill = t.fill(SigmaOS::State::Focus);
+  else if (l.hot) fill = t.fill(SigmaOS::State::Hover);
+  else if (l.on) fill = t.fill(SigmaOS::State::Selected);
+  if (l.focus) border = t.border(SigmaOS::State::Focus);
+  else if (l.hot) border = t.border(SigmaOS::State::Hover);
+  else if (bordered) border = t.border(SigmaOS::State::Normal);
   Paint::surface(*p, QRectF(r), t.radius(), fill, border);
 }
 
@@ -111,7 +111,7 @@ void chevron(QPainter *p, const QRectF &r, int dir, const QColor &c) {
 }
 
 // A label without its mnemonic marks ("&Save" -> "Save", "&&" -> "&"): shortcuts aren't
-// underlined (SH_UnderlineShortcut), as in the rest of Omarchy.
+// underlined (SH_UnderlineShortcut), as in the rest of SigmaOS.
 QString plain(const QString &text) {
   QString out;
   out.reserve(text.size());
@@ -123,7 +123,7 @@ QString plain(const QString &text) {
 }
 
 int controlHeight() { return tk().spacing("controlHeight"); }
-int borderWidth() { return qMax(tk().border(Omarchy::State::Normal).maxWidth(), tk().border(Omarchy::State::Hover).maxWidth()); }
+int borderWidth() { return qMax(tk().border(SigmaOS::State::Normal).maxWidth(), tk().border(SigmaOS::State::Hover).maxWidth()); }
 
 bool isPopup(const QWidget *w) {
   return w && (qobject_cast<const QMenu *>(w) || w->inherits("QTipLabel") || w->inherits("QComboBoxPrivateContainer"));
@@ -132,7 +132,7 @@ bool isPopup(const QWidget *w) {
 }  // namespace
 
 Style::Style() : QProxyStyle(QStyleFactory::create(QStringLiteral("Fusion"))) {
-  setObjectName(QStringLiteral("omarchy"));
+  setObjectName(QStringLiteral("sigmaos"));
 }
 
 void Style::polish(QPalette &pal) { QProxyStyle::polish(pal); }
@@ -490,7 +490,7 @@ void Style::drawPrimitive(PrimitiveElement pe, const QStyleOption *opt, QPainter
     const bool checked = s & (State_On | State_NoChange);
     const int box = qMin(opt->rect.width(), opt->rect.height());
     const QRect r(opt->rect.x() + (opt->rect.width() - box) / 2, opt->rect.y() + (opt->rect.height() - box) / 2, box, box);
-    const Omarchy::State st = hot ? Omarchy::State::Hover : checked ? Omarchy::State::Selected : Omarchy::State::Normal;
+    const SigmaOS::State st = hot ? SigmaOS::State::Hover : checked ? SigmaOS::State::Selected : SigmaOS::State::Normal;
     p->save();
     if (!enabled) p->setOpacity(0.5);
     Paint::surface(*p, QRectF(r), exclusive ? box / 2.0 : t.smallRadius(), t.fill(st), t.border(st));
@@ -526,14 +526,14 @@ void Style::drawPrimitive(PrimitiveElement pe, const QStyleOption *opt, QPainter
   case PE_FrameWindow: {
     if (w && w->inherits("QComboBoxPrivateContainer")) {
       // The Dropdown's list: the popups surface.
-      Paint::surface(*p, QRectF(opt->rect), t.radius(), t.color(QStringLiteral("surfaces.popups.background")), t.border(QStringLiteral("surfaces.popups.border")).withWidth(t.border(Omarchy::State::Normal).top));
+      Paint::surface(*p, QRectF(opt->rect), t.radius(), t.color(QStringLiteral("surfaces.popups.background")), t.border(QStringLiteral("surfaces.popups.border")).withWidth(t.border(SigmaOS::State::Normal).top));
       return;
     }
-    Paint::surface(*p, QRectF(opt->rect), t.radius(), Qt::transparent, t.border(Omarchy::State::Normal));
+    Paint::surface(*p, QRectF(opt->rect), t.radius(), Qt::transparent, t.border(SigmaOS::State::Normal));
     return;
   }
   case PE_FrameGroupBox: {
-    Paint::surface(*p, QRectF(opt->rect), t.radius(), t.fill(Omarchy::State::Normal), t.border(Omarchy::State::Normal));
+    Paint::surface(*p, QRectF(opt->rect), t.radius(), t.fill(SigmaOS::State::Normal), t.border(SigmaOS::State::Normal));
     return;
   }
   case PE_FrameTabWidget: {
@@ -557,7 +557,7 @@ void Style::drawPrimitive(PrimitiveElement pe, const QStyleOption *opt, QPainter
   case PE_PanelItemViewRow: {
     const auto *v = qstyleoption_cast<const QStyleOptionViewItem *>(opt);
     if (pe == PE_PanelItemViewRow) {
-      if (v && (v->features & QStyleOptionViewItem::Alternate)) p->fillRect(opt->rect, t.fill(Omarchy::State::Normal));
+      if (v && (v->features & QStyleOptionViewItem::Alternate)) p->fillRect(opt->rect, t.fill(SigmaOS::State::Normal));
       if (!(opt->state & State_Selected) && !(opt->state & State_MouseOver)) return;
       if (w && !static_cast<const QAbstractItemView *>(w)->selectionBehavior()) return;
     }
@@ -566,8 +566,8 @@ void Style::drawPrimitive(PrimitiveElement pe, const QStyleOption *opt, QPainter
     QColor fill = Qt::transparent;
     if (selected) fill = t.color(QStringLiteral("surfaces.menu.selectedBackground"));
     const qreal cellRadius = pe == PE_PanelItemViewRow ? t.smallRadius() : 0;
-    if (hot) fill = t.fill(Omarchy::State::Hover);
-    if (selected && hot) fill = t.fill(Omarchy::State::Selected);
+    if (hot) fill = t.fill(SigmaOS::State::Hover);
+    if (selected && hot) fill = t.fill(SigmaOS::State::Selected);
     if (fill.alpha()) Paint::surface(*p, QRectF(opt->rect), cellRadius, fill);
     return;
   }
@@ -650,7 +650,7 @@ void Style::drawControl(ControlElement ce, const QStyleOption *opt, QPainter *p,
     const bool enabled = mi->state & State_Enabled;
     const bool hot = enabled && (mi->state & State_Selected);
     const bool pressed = hot && (mi->state & State_Sunken);
-    if (pressed || hot) Paint::surface(*p, QRectF(r), t.smallRadius(), pressed ? t.fill(Omarchy::State::Pressed) : t.color(QStringLiteral("surfaces.menu.selectedBackground")));
+    if (pressed || hot) Paint::surface(*p, QRectF(r), t.smallRadius(), pressed ? t.fill(SigmaOS::State::Pressed) : t.color(QStringLiteral("surfaces.menu.selectedBackground")));
     const QColor ink = !enabled ? t.textFaint() : hot ? t.color(QStringLiteral("surfaces.menu.selectedText")) : t.color(QStringLiteral("surfaces.menu.text"));
     const int pad = t.spacing("controlPaddingX"), gap = t.spacing("controlGap"), box = t.fontSize("icon");
     const QFont f = t.font("body");
@@ -687,7 +687,7 @@ void Style::drawControl(ControlElement ce, const QStyleOption *opt, QPainter *p,
     p->fillRect(opt->rect, t.background());
     const bool hot = (mi->state & State_Selected) && (mi->state & State_Enabled);
     const bool pressed = mi->state & State_Sunken;
-    if (hot || pressed) Paint::surface(*p, QRectF(opt->rect), t.smallRadius(), pressed ? t.fill(Omarchy::State::Pressed) : t.fill(Omarchy::State::Hover));
+    if (hot || pressed) Paint::surface(*p, QRectF(opt->rect), t.smallRadius(), pressed ? t.fill(SigmaOS::State::Pressed) : t.fill(SigmaOS::State::Hover));
     const QFont f = w ? w->font() : t.font("body");
     const QString text = plain(mi->text);
     Paint::textIn(*p, QRectF(opt->rect), Qt::AlignCenter, f, textColor(opt), text);
@@ -702,7 +702,7 @@ void Style::drawControl(ControlElement ce, const QStyleOption *opt, QPainter *p,
     const bool pressed = tab->state & State_Sunken;
     const int ul = t.spacing("xxs");
     QRect r = tab->rect.adjusted(0, 0, 0, -ul);
-    if (pressed || hot) Paint::surface(*p, QRectF(r), t.smallRadius(), pressed ? t.fill(Omarchy::State::Pressed) : t.fill(Omarchy::State::Hover));
+    if (pressed || hot) Paint::surface(*p, QRectF(r), t.smallRadius(), pressed ? t.fill(SigmaOS::State::Pressed) : t.fill(SigmaOS::State::Hover));
     p->fillRect(QRect(tab->rect.x(), tab->rect.bottom(), tab->rect.width(), 1), t.track());
     if (selected) p->fillRect(QRect(tab->rect.x(), tab->rect.bottom() + 1 - ul, tab->rect.width(), ul), t.accent());
     return;
@@ -774,7 +774,7 @@ void Style::drawControl(ControlElement ce, const QStyleOption *opt, QPainter *p,
   case CE_HeaderSection: {
     p->fillRect(opt->rect, t.background());
     p->fillRect(QRect(opt->rect.x(), opt->rect.bottom(), opt->rect.width(), 1), t.track());
-    if ((opt->state & State_MouseOver) && (opt->state & State_Enabled)) p->fillRect(opt->rect.adjusted(0, 0, 0, -1), t.fill(Omarchy::State::Hover));
+    if ((opt->state & State_MouseOver) && (opt->state & State_Enabled)) p->fillRect(opt->rect.adjusted(0, 0, 0, -1), t.fill(SigmaOS::State::Hover));
     return;
   }
   case CE_HeaderLabel: {
@@ -850,7 +850,7 @@ void Style::drawComplexControl(ComplexControl cc, const QStyleOptionComplex *opt
       const bool enabled = (sb->state & State_Enabled) && (sb->stepEnabled & (up ? QAbstractSpinBox::StepUpEnabled : QAbstractSpinBox::StepDownEnabled));
       const bool pressed = enabled && (sb->activeSubControls & part) && (sb->state & State_Sunken);
       const bool hot = enabled && (sb->activeSubControls & part) && (sb->state & State_MouseOver);
-      if (pressed || hot) Paint::surface(*p, QRectF(r), t.smallRadius(), pressed ? t.fill(Omarchy::State::Pressed) : t.fill(Omarchy::State::Hover));
+      if (pressed || hot) Paint::surface(*p, QRectF(r), t.smallRadius(), pressed ? t.fill(SigmaOS::State::Pressed) : t.fill(SigmaOS::State::Hover));
       p->save();
       if (!enabled) p->setOpacity(0.4);
       glyph(p, r, up ? QStringLiteral("+") : QStringLiteral("−"), t.foreground(), w ? w->font().pixelSize() > 0 ? w->font().pixelSize() : t.fontSize("body") : t.fontSize("body"));
@@ -865,7 +865,7 @@ void Style::drawComplexControl(ComplexControl cc, const QStyleOptionComplex *opt
     Paint::surface(*p, QRectF(sb->rect), t.smallRadius(), t.track());
     const QRect handle = subControlRect(cc, sb, SC_ScrollBarSlider, w);
     const bool hot = (sb->state & State_MouseOver) || (sb->state & State_Sunken);
-    if (sb->maximum > sb->minimum) Paint::surface(*p, QRectF(handle), t.smallRadius(), hot ? t.textDim() : t.border(Omarchy::State::Normal).color);
+    if (sb->maximum > sb->minimum) Paint::surface(*p, QRectF(handle), t.smallRadius(), hot ? t.textDim() : t.border(SigmaOS::State::Normal).color);
     return;
   }
   case CC_Slider: {
@@ -879,7 +879,7 @@ void Style::drawComplexControl(ComplexControl cc, const QStyleOptionComplex *opt
     const qreal th = horiz ? groove.height() : groove.width();
     p->save();
     if (!(sl->state & State_Enabled)) p->setOpacity(0.5);
-    Paint::surface(*p, QRectF(groove), th / 2, t.fill(Omarchy::State::Selected));
+    Paint::surface(*p, QRectF(groove), th / 2, t.fill(SigmaOS::State::Selected));
     QRectF fill = QRectF(groove);
     if (horiz) fill.setRight(handle.center().x() + 0.5);
     else fill.setTop(handle.center().y());
@@ -944,4 +944,4 @@ void Style::drawComplexControl(ComplexControl cc, const QStyleOptionComplex *opt
 
 QPixmap Style::standardPixmap(StandardPixmap sp, const QStyleOption *opt, const QWidget *w) const { return QProxyStyle::standardPixmap(sp, opt, w); }
 
-}  // namespace Omarchy
+}  // namespace SigmaOS

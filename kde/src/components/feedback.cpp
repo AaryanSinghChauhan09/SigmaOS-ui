@@ -1,13 +1,13 @@
-#include "Omarchy/Feedback.h"
+#include "SigmaOS/Feedback.h"
 
 #include <QFontMetricsF>
 #include <QPainter>
 #include <cmath>
 
-#include "Omarchy/Button.h"
-#include "Omarchy/Paint.h"
+#include "SigmaOS/Button.h"
+#include "SigmaOS/Paint.h"
 
-namespace Omarchy {
+namespace SigmaOS {
 
 static int ceilPx(qreal v) { return int(std::ceil(v - 1e-6)); }
 
@@ -674,4 +674,4 @@ void Toast::paintEvent(QPaintEvent *) {
   }
 }
 
-}  // namespace Omarchy
+}  // namespace SigmaOS

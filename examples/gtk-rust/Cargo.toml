@@ -1,5 +1,5 @@
 [package]
-name = "omarchy-ui-example-gtk"
+name = "sigmaos-ui-example-gtk"
 version = "0.1.0"
 edition = "2024"
 publish = false
@@ -8,5 +8,5 @@ publish = false
 [workspace]
 
 [dependencies]
-# From a checkout: a path dependency. From git: omarchy-gtk = { git = "https://github.com/omacom/omarchy-ui" }.
-omarchy-gtk = { path = "../../gtk/rust/omarchy-gtk" }
+# From a checkout: a path dependency. From git: sigmaos-gtk = { git = "https://github.com/omacom/sigmaos-ui" }.
+sigmaos-gtk = { path = "../../gtk/rust/sigmaos-gtk" }

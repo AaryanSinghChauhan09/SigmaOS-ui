@@ -1,12 +1,12 @@
-#include "Omarchy/Toggle.h"
+#include "SigmaOS/Toggle.h"
 
 #include <QKeyEvent>
 #include <QPainter>
 #include <cmath>
 
-#include "Omarchy/Paint.h"
+#include "SigmaOS/Paint.h"
 
-namespace Omarchy {
+namespace SigmaOS {
 
 static bool isActivateKey(const QKeyEvent *e) {
   return e->key() == Qt::Key_Return || e->key() == Qt::Key_Enter || e->key() == Qt::Key_Space;
@@ -220,4 +220,4 @@ void Toggle::activate(Qt::MouseButton b) {
   if (m_auto) setChecked(!isChecked());
 }
 
-}  // namespace Omarchy
+}  // namespace SigmaOS

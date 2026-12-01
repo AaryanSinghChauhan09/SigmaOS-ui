@@ -1,10 +1,10 @@
 [workspace]
 resolver = "3"
 members = [
-    "crates/omarchy-theme",
-    "crates/omarchy-theme-ffi",
-    "crates/omarchy-ansi",
-    "rune/omarchy-rune",
+    "crates/sigmaos-theme",
+    "crates/sigmaos-theme-ffi",
+    "crates/sigmaos-ansi",
+    "rune/sigmaos-rune",
     "rune/gallery",
 ]
 # Built as an app outside the workspace would be (bin/test-examples).
@@ -18,7 +18,7 @@ license = "MIT"
 # Rune is pre-release and asks apps to pin a rev of `dev`, which is never rewritten.
 rune = { git = "https://github.com/anomalyco/rune", rev = "59e7c017b968fdcfe289b6bdfc6eaffc09388b11" }
 rune-kit = { git = "https://github.com/anomalyco/rune", rev = "59e7c017b968fdcfe289b6bdfc6eaffc09388b11" }
-omarchy-theme = { path = "crates/omarchy-theme" }
+sigmaos-theme = { path = "crates/sigmaos-theme" }
 
 [profile.dev.package."*"]
 opt-level = 2

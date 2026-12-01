@@ -1,19 +1,19 @@
 // Table, Tree, Calendar, Sidebar and SplitView, as qt/tests/tst_data.qml drives Qt's: a press
 // selects a row or folds a branch, a header press asks to sort, keys move the cursor and choose.
 
-const TABLE = `<omarchy-table id="t" style="width: 480px"
+const TABLE = `<sigmaos-table id="t" style="width: 480px"
   columns='[{"title":"Name"},{"title":"Kind","width":90},{"title":"Size","width":70,"align":"right"}]'
   rows='[["assets","Folder","—"],["Cargo.toml","TOML","1.2 KB"],["README.md","Markdown","4.8 KB"],["src","Folder","—"],["target","Folder","—"]]'
-  sort-column="0"></omarchy-table>`;
+  sort-column="0"></sigmaos-table>`;
 
 // The app owns sort, expanded and selection, as the Qt tests' components do.
 const TABLE_APP = `(() => { const t = __q("#t"); t.addEventListener("sort", (e) => {
   const c = e.detail.column; if (c === t.sortColumn) t.sortAscending = !t.sortAscending; else { t.sortColumn = c; t.sortAscending = true; } }); })()`;
 
-const TREE = `<omarchy-tree id="tr" style="width: 220px" expanded='["root","qt","spec"]' nodes='[{"id":"root","label":"omarchy-ui","children":[
+const TREE = `<sigmaos-tree id="tr" style="width: 220px" expanded='["root","qt","spec"]' nodes='[{"id":"root","label":"sigmaos-ui","children":[
   {"id":"qt","label":"qt","children":[{"id":"qt/button","label":"Button.qml"},{"id":"qt/table","label":"Table.qml"}]},
   {"id":"rune","label":"rune","children":[{"id":"rune/lib","label":"lib.rs"}]},
-  {"id":"spec","label":"spec","children":[{"id":"spec/tokens","label":"tokens.md"}]}]}]'></omarchy-tree>`;
+  {"id":"spec","label":"spec","children":[{"id":"spec/tokens","label":"tokens.md"}]}]}]'></sigmaos-tree>`;
 
 const TREE_APP = `(() => { const t = __q("#tr");
   t.addEventListener("toggle", (e) => { const id = e.detail.id; const x = t.expanded.slice(); const i = x.indexOf(id); if (i >= 0) x.splice(i, 1); else x.push(id); t.expanded = x; });
@@ -62,7 +62,7 @@ export const tests = {
     t.assert.equal(await t.prop("#t", "cursorRow"), 0, "stops at the first row");
     await t.key("Enter");
     t.assert.equal(await t.prop("#t", "selectedRow"), 0);
-    const acts = (await t.events()).filter((e) => e[0] === "omarchy-table" && e[1] === "activate");
+    const acts = (await t.events()).filter((e) => e[0] === "sigmaos-table" && e[1] === "activate");
     t.assert.equal(acts.length, 3);
     t.assert.ok(await t.eval(`__q("#t >>> .row[data-i='0']").classList.contains("cur")`), "focus shows the cursor");
   },
@@ -107,7 +107,7 @@ export const tests = {
   },
 
   async calendar_keys_move_pick_and_follow_months(t) {
-    await t.mount(`<omarchy-calendar id="c" year="2026" month="11" today="2026-11-08" selected="2026-11-14"></omarchy-calendar>`);
+    await t.mount(`<sigmaos-calendar id="c" year="2026" month="11" today="2026-11-08" selected="2026-11-14"></sigmaos-calendar>`);
     await t.focus("#c");
     await t.key("ArrowRight");
     t.assert.equal(await t.prop("#c", "cursorDate"), "2026-11-15", "the cursor starts from the selected day");
@@ -131,7 +131,7 @@ export const tests = {
   },
 
   async calendar_clicks_pick_and_step(t) {
-    await t.mount(`<omarchy-calendar id="c" year="2026" month="11" today="2026-11-08"></omarchy-calendar>`);
+    await t.mount(`<sigmaos-calendar id="c" year="2026" month="11" today="2026-11-08"></sigmaos-calendar>`);
     await t.click(`#c >>> .day[data-date="2026-11-20"]`);
     t.assert.equal(await t.prop("#c", "selected"), "2026-11-20");
     await t.click(`#c >>> .prev`);
@@ -144,7 +144,7 @@ export const tests = {
   },
 
   async sidebar_walks_sections_and_chooses(t) {
-    await t.mount(`<omarchy-sidebar id="s" sections='[{"title":"Library","items":[{"id":"all","label":"All files"},{"id":"recent","label":"Recent"}]},{"title":"Places","items":[{"id":"docs","label":"Documents"}]}]'></omarchy-sidebar>`);
+    await t.mount(`<sigmaos-sidebar id="s" sections='[{"title":"Library","items":[{"id":"all","label":"All files"},{"id":"recent","label":"Recent"}]},{"title":"Places","items":[{"id":"docs","label":"Documents"}]}]'></sigmaos-sidebar>`);
     await t.focus("#s");
     await t.key("ArrowDown");
     await t.key("ArrowDown");
@@ -163,8 +163,8 @@ export const tests = {
   },
 
   async split_drags_the_handle_within_limits(t) {
-    await t.mount(`<omarchy-split-view id="v" style="width: 600px; height: 200px">
-      <div id="a" preferred-width="200" minimum-width="120" maximum-width="400"></div><div id="b"></div></omarchy-split-view>`);
+    await t.mount(`<sigmaos-split-view id="v" style="width: 600px; height: 200px">
+      <div id="a" preferred-width="200" minimum-width="120" maximum-width="400"></div><div id="b"></div></sigmaos-split-view>`);
     await t.frame();
     // The harness doesn't record "resize" (a window event name too): listen here.
     await t.eval(`window.sizes = []; __q("#v").addEventListener("resize", (e) => sizes.push(e.detail.size))`);

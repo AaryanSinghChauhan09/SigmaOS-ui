@@ -1,8 +1,8 @@
 //! The `layout` section (spec/gallery.md): a SplitView with a Sidebar, and a Calendar.
 
-use omarchy_gpui::Paint;
-use omarchy_gpui::gpui::{prelude::*, *};
-use omarchy_gpui::ui::{Calendar, Date, Sidebar, SidebarItem, SidebarSection, SplitPane, SplitView, label};
+use sigmaos_gpui::Paint;
+use sigmaos_gpui::gpui::{prelude::*, *};
+use sigmaos_gpui::ui::{Calendar, Date, Sidebar, SidebarItem, SidebarSection, SplitPane, SplitView, label};
 
 use crate::Gallery;
 

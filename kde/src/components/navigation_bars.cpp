@@ -7,11 +7,11 @@
 #include <QVariantAnimation>
 #include <cmath>
 
-#include "Omarchy/Button.h"
-#include "Omarchy/Navigation.h"
-#include "Omarchy/Paint.h"
+#include "SigmaOS/Button.h"
+#include "SigmaOS/Navigation.h"
+#include "SigmaOS/Paint.h"
 
-namespace Omarchy {
+namespace SigmaOS {
 
 namespace NavDetail {
 void glyphByInk(QPainter &p, const QRectF &box, const QString &text, qreal fontSize, const QColor &color);
@@ -472,4 +472,4 @@ void IconRail::focusOutEvent(QFocusEvent *e) {
   update();
 }
 
-}  // namespace Omarchy
+}  // namespace SigmaOS

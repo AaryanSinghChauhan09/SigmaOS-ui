@@ -1,4 +1,4 @@
-#include "Omarchy/Paint.h"
+#include "SigmaOS/Paint.h"
 
 #include <QFontMetricsF>
 #include <QLinearGradient>
@@ -6,7 +6,7 @@
 #include <QTextLayout>
 #include <cmath>
 
-namespace Omarchy::Paint {
+namespace SigmaOS::Paint {
 
 QPainterPath roundedRect(const QRectF &r, qreal radius) {
   QPainterPath path;
@@ -170,4 +170,4 @@ void wrapped(QPainter &p, const QRectF &r, const QFont &font, const QColor &colo
   p.restore();
 }
 
-}  // namespace Omarchy::Paint
+}  // namespace SigmaOS::Paint

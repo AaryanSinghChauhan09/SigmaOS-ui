@@ -1,7 +1,7 @@
 //! The `pickers` section (spec/components/forms.md).
 
-use omarchy_rune::Theme;
-use omarchy_rune::ui::{Card, ColorWell, Dialog, MenuRow, MultiSelect, SwatchStrip};
+use sigmaos_rune::Theme;
+use sigmaos_rune::ui::{Card, ColorWell, Dialog, MenuRow, MultiSelect, SwatchStrip};
 use rune::{El, TextEdit, col, el, row};
 
 use crate::State;

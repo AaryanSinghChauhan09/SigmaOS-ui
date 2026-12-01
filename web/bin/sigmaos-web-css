@@ -1,0 +1,22 @@
+#!/usr/bin/env node
+// A static snapshot of the SigmaOS theme for a page that can't follow it live (a static site, a
+// shell with no Node): the core's tokens now, as CSS custom properties or as an embeddable state.
+//
+//   sigmaos-web-css > sigmaos-theme.css         :root { --sigmaos-background: #1a1b26ff; … }
+//   sigmaos-web-css --state > state.json        the core's state (for setSigmaOSState)
+//   sigmaos-web-css --html                      <script type="application/json" id="sigmaos-state">…
+//                                               (@sigmaos/ui picks it up on import)
+
+import { readState } from "../lib/core.js";
+import { tokensToCssText } from "../src/tokens.js";
+
+const state = readState();
+const a = process.argv.slice(2);
+if (a.includes("--state")) {
+  console.log(JSON.stringify(state));
+} else if (a.includes("--html")) {
+  console.log(`<script type="application/json" id="sigmaos-state">${JSON.stringify(state).replace(/</g, "\\u003c")}</script>`);
+} else {
+  process.stdout.write(`/* sigmaos-web-css: the "${state.theme}" SigmaOS theme, a snapshot (it won't follow a switch). */\n`);
+  process.stdout.write(tokensToCssText(state.tokens));
+}

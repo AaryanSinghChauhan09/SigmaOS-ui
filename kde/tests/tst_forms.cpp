@@ -5,11 +5,11 @@
 #include <QSignalSpy>
 #include <QTest>
 
-#include <Omarchy/Widgets.h>
+#include <SigmaOS/Widgets.h>
 
 #include "harness.h"
 
-using namespace Omarchy;
+using namespace SigmaOS;
 
 // Show a host window and make it the active one, so focus moves as it would on a desktop.
 static void showActive(QWidget *w, QSize size) {
@@ -282,6 +282,6 @@ private Q_SLOTS:
   }
 };
 
-OMARCHY_TEST(Forms)
+SIGMAOS_TEST(Forms)
 
 #include "tst_forms.moc"

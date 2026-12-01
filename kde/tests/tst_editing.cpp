@@ -5,11 +5,11 @@
 #include <QTest>
 #include <QWheelEvent>
 
-#include <Omarchy/Widgets.h>
+#include <SigmaOS/Widgets.h>
 
 #include "harness.h"
 
-using namespace Omarchy;
+using namespace SigmaOS;
 
 static void setupTimeline(Timeline &t) {
   t.setDuration(30);
@@ -298,6 +298,6 @@ private Q_SLOTS:
   }
 };
 
-OMARCHY_TEST(Editing)
+SIGMAOS_TEST(Editing)
 
 #include "tst_editing.moc"

@@ -1,11 +1,11 @@
-//! The Ratatui gallery: every Omarchy UI component in the live theme, section for section with the
+//! The Ratatui gallery: every SigmaOS UI component in the live theme, section for section with the
 //! other galleries (spec/gallery.md), at the cell sizes spec/terminal.md lists; the reference of
 //! the terminal family in `bin/review`.
 //!
-//!   omarchy-ratatui-gallery                                   the gallery in this terminal
-//!   omarchy-ratatui-gallery --section lists                   ...starting on a section
-//!   omarchy-ratatui-gallery --list-sections                   the sections, in order
-//!   omarchy-ratatui-gallery --snap out.ans --section buttons [--size 96x0]
+//!   sigmaos-ratatui-gallery                                   the gallery in this terminal
+//!   sigmaos-ratatui-gallery --section lists                   ...starting on a section
+//!   sigmaos-ratatui-gallery --list-sections                   the sections, in order
+//!   sigmaos-ratatui-gallery --snap out.ans --section buttons [--size 96x0]
 //!                                                             one section as an ANSI snapshot
 //!
 //! In the window: `[` and `]` (or Ctrl+←/→) change section, Tab and Shift+Tab walk the section's
@@ -16,14 +16,14 @@ mod interact;
 mod sections;
 mod state;
 
-use omarchy_ratatui::crossterm::event::{Event, KeyCode, KeyEventKind, KeyModifiers, MouseButton, MouseEventKind};
-use omarchy_ratatui::layout::Col;
-use omarchy_ratatui::paint::{self, Ink};
-use omarchy_ratatui::ratatui::Frame;
-use omarchy_ratatui::ratatui::buffer::Buffer;
-use omarchy_ratatui::ratatui::layout::Rect;
-use omarchy_ratatui::ui::{DropdownList, KeyCombo};
-use omarchy_ratatui::{App, Draw, Flow, Theme, Themed};
+use sigmaos_ratatui::crossterm::event::{Event, KeyCode, KeyEventKind, KeyModifiers, MouseButton, MouseEventKind};
+use sigmaos_ratatui::layout::Col;
+use sigmaos_ratatui::paint::{self, Ink};
+use sigmaos_ratatui::ratatui::Frame;
+use sigmaos_ratatui::ratatui::buffer::Buffer;
+use sigmaos_ratatui::ratatui::layout::Rect;
+use sigmaos_ratatui::ui::{DropdownList, KeyCombo};
+use sigmaos_ratatui::{App, Draw, Flow, Theme, Themed};
 
 use sections::{COLS, SECTIONS, page};
 use state::{State, THEMES};
@@ -98,7 +98,7 @@ impl App for Gallery {
         let area = frame.area();
         let buf = frame.buffer_mut();
         // Header: the gallery, the section and where it is in the list.
-        paint::text(t, buf, 1, 0, "Omarchy UI · Ratatui", area.width, Ink::new(t.fg()).bold(true));
+        paint::text(t, buf, 1, 0, "SigmaOS UI · Ratatui", area.width, Ink::new(t.fg()).bold(true));
         let (_, title) = SECTIONS[self.section];
         let right = format!("{title}  {}/{}", self.section + 1, SECTIONS.len());
         paint::text_right(t, buf, area.width.saturating_sub(1), 0, &right, t.dim());
@@ -138,7 +138,7 @@ impl App for Gallery {
     }
 
     fn event(&mut self, ev: &Event) -> Flow {
-        if omarchy_ratatui::is_quit(ev) && !matches!(self.state.focus, Some("search" | "name" | "password" | "searchlist")) {
+        if sigmaos_ratatui::is_quit(ev) && !matches!(self.state.focus, Some("search" | "name" | "password" | "searchlist")) {
             return Flow::Quit;
         }
         match ev {
@@ -216,15 +216,15 @@ fn main() -> std::io::Result<()> {
     }
     if let Some(out) = arg(&args, "--snap") {
         let name = section.unwrap_or_else(|| "buttons".into());
-        let (cols, rows) = omarchy_ratatui::snap::size_arg(&args).unwrap_or((COLS, 0));
+        let (cols, rows) = sigmaos_ratatui::snap::size_arg(&args).unwrap_or((COLS, 0));
         let mut theme = Theme::load();
         let state = State::init();
         let view = page(&state, &theme, &name);
-        std::fs::write(out, omarchy_ratatui::snap::render(&mut theme, &view, cols, rows))?;
+        std::fs::write(out, sigmaos_ratatui::snap::render(&mut theme, &view, cols, rows))?;
         return Ok(());
     }
     let start = section.and_then(|s| SECTIONS.iter().position(|(n, _)| *n == s)).unwrap_or(0);
-    omarchy_ratatui::run(Gallery { theme: Theme::load(), state: State::init(), section: start, scroll: 0, body: (0, 0) })?;
+    sigmaos_ratatui::run(Gallery { theme: Theme::load(), state: State::init(), section: start, scroll: 0, body: (0, 0) })?;
     Ok(())
 }
 

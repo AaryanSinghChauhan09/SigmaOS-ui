@@ -1,7 +1,7 @@
 //! The gallery's state: everything a section's specimens show that the keys and the pointer can
 //! change. The initial values are the specimens spec/terminal.md (and spec/gallery.md) list.
 
-use omarchy_ratatui::ui::{AvatarImage, CursorModel, Date, Hsva, MultiSelectState};
+use sigmaos_ratatui::ui::{AvatarImage, CursorModel, Date, Hsva, MultiSelectState};
 
 pub struct State {
     /// The interactive window's focused control in the current section (None in snapshots).
@@ -104,7 +104,7 @@ impl State {
             wifi: true,
             bluetooth: false,
             search: String::new(),
-            name: "Omarchy".into(),
+            name: "SigmaOS".into(),
             gaps: 10,
             theme_choice: 0,
             dropdown_open: false,

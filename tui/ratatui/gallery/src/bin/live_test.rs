@@ -1,17 +1,17 @@
 //! The live-switch test (spec/following.md), run under `tools/live/run`: an app on the kit's own
-//! loop (`omarchy_ratatui::run_on`, a `TestBackend` instead of the terminal) follows the theme, the
-//! theme is switched the way `omarchy theme set` does it, and the app must see catppuccin-latte
+//! loop (`sigmaos_ratatui::run_on`, a `TestBackend` instead of the terminal) follows the theme, the
+//! theme is switched the way `sigmaos theme set` does it, and the app must see catppuccin-latte
 //! through the public API, the changed hook once with the new tokens, revision 1, a fade that ran
-//! and landed exactly (the frame's painted cell too); under `OMARCHY_UI_REDUCE_MOTION=1`, no fade.
+//! and landed exactly (the frame's painted cell too); under `SIGMAOS_UI_REDUCE_MOTION=1`, no fade.
 
 use std::time::{Duration, Instant};
 
-use omarchy_ratatui::crossterm::event::Event;
-use omarchy_ratatui::omarchy_theme::Rgba;
-use omarchy_ratatui::ratatui::backend::TestBackend;
-use omarchy_ratatui::ratatui::style::Color;
-use omarchy_ratatui::ratatui::{Frame, Terminal};
-use omarchy_ratatui::{App, Depth, Flow, Theme, Themed, Tokens, paint};
+use sigmaos_ratatui::crossterm::event::Event;
+use sigmaos_ratatui::sigmaos_theme::Rgba;
+use sigmaos_ratatui::ratatui::backend::TestBackend;
+use sigmaos_ratatui::ratatui::style::Color;
+use sigmaos_ratatui::ratatui::{Frame, Terminal};
+use sigmaos_ratatui::{App, Depth, Flow, Theme, Themed, Tokens, paint};
 
 const LATTE: &str = "#eff1f5ff";
 
@@ -87,9 +87,9 @@ impl App for Live {
 }
 
 fn main() {
-    let home = std::env::var("OMARCHY_UI_LIVE_HOME").unwrap_or_else(|_| fail("run me under tools/live/run".into()));
-    let switch = std::env::var("OMARCHY_UI_LIVE_SWITCH").unwrap_or_else(|_| fail("no OMARCHY_UI_LIVE_SWITCH".into()));
-    let reduced = std::env::var("OMARCHY_UI_REDUCE_MOTION").is_ok_and(|v| v == "1");
+    let home = std::env::var("SIGMAOS_UI_LIVE_HOME").unwrap_or_else(|_| fail("run me under tools/live/run".into()));
+    let switch = std::env::var("SIGMAOS_UI_LIVE_SWITCH").unwrap_or_else(|_| fail("no SIGMAOS_UI_LIVE_SWITCH".into()));
+    let reduced = std::env::var("SIGMAOS_UI_REDUCE_MOTION").is_ok_and(|v| v == "1");
     let mut theme = Theme::load();
     theme.set_depth(Depth::True);
     theme.follow();
@@ -100,7 +100,7 @@ fn main() {
         std::thread::sleep(timeout);
         Ok(None)
     };
-    omarchy_ratatui::run_on(&mut term, &mut app, &mut next).unwrap_or_else(|e| fail(e.to_string()));
+    sigmaos_ratatui::run_on(&mut term, &mut app, &mut next).unwrap_or_else(|e| fail(e.to_string()));
     // The last frame drawn: the accent cell holds the new accent exactly.
     app.painted = Some(term.backend().buffer()[(0, 0)].fg);
     let t = &app.theme;

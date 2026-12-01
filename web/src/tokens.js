@@ -1,18 +1,18 @@
-// The canonical token JSON (spec/tokens.md), as the omarchy-theme CLI resolves it, mapped onto CSS
+// The canonical token JSON (spec/tokens.md), as the sigmaos-theme CLI resolves it, mapped onto CSS
 // custom properties. Nothing here resolves a theme: every value comes from the core as it is, and
 // this file only names it for CSS (`#rrggbbaa` is CSS as it is, numbers get their unit).
 //
-//   palette.accent                 --omarchy-accent
-//   roles.textDim                  --omarchy-text-dim
-//   controls.hover.fill            --omarchy-control-hover-fill (+ -fill-alpha, a number)
-//   controls.normal.border         --omarchy-control-normal-border (color), -border-width
+//   palette.accent                 --sigmaos-accent
+//   roles.textDim                  --sigmaos-text-dim
+//   controls.hover.fill            --sigmaos-control-hover-fill (+ -fill-alpha, a number)
+//   controls.normal.border         --sigmaos-control-normal-border (color), -border-width
 //                                  ("1px 1px 1px 1px"), -border-top|right|bottom|left, -border-image
 //                                  (a gradient or none), -border-solid (transparent under a gradient)
 //   surfaces.menu.selectedText     --sigmaos-menu-selected-text
-//   radius                         --omarchy-radius, --omarchy-radius-small (min(4, radius))
-//   spacing.controlPaddingX        --omarchy-space-control-padding-x; spacing.scale --omarchy-space-scale
-//   font.caption                   --omarchy-font-caption; font.resolvedFamily --omarchy-font-family
-//   motion.theme                   --omarchy-motion-theme (0ms under reduceMotion), motion.ease --omarchy-ease
+//   radius                         --sigmaos-radius, --sigmaos-radius-small (min(4, radius))
+//   spacing.controlPaddingX        --sigmaos-space-control-padding-x; spacing.scale --sigmaos-space-scale
+//   font.caption                   --sigmaos-font-caption; font.resolvedFamily --sigmaos-font-family
+//   motion.theme                   --sigmaos-motion-theme (0ms under reduceMotion), motion.ease --sigmaos-ease
 
 const kebab = (s) => s.replace(/[A-Z]/g, (c) => "-" + c.toLowerCase());
 
@@ -51,13 +51,13 @@ function fontStack(family) {
 }
 
 /**
- * Every custom property for one token set, as `{ "--omarchy-…": "value" }`, plus the names that hold
+ * Every custom property for one token set, as `{ "--sigmaos-…": "value" }`, plus the names that hold
  * colors (`colors`), which are the ones that fade on a theme switch.
  */
 export function tokensToCss(tokens) {
   const out = {};
   const colors = new Set();
-  const p = (k) => `--omarchy-${k}`;
+  const p = (k) => `--sigmaos-${k}`;
   const color = (k, v) => {
     out[p(k)] = v;
     colors.add(p(k));
@@ -114,7 +114,7 @@ export function tokensToCss(tokens) {
   return { props: out, colors: [...colors] };
 }
 
-/** The same as a CSS rule, for a static snapshot (`:root { --omarchy-…: …; }`). */
+/** The same as a CSS rule, for a static snapshot (`:root { --sigmaos-…: …; }`). */
 export function tokensToCssText(tokens, selector = ":root") {
   const { props } = tokensToCss(tokens);
   const lines = Object.entries(props).map(([k, v]) => `  ${k}: ${v};`);

@@ -6,9 +6,9 @@ GtkWidget *
 gallery_section_slider (void)
 {
   GtkWidget *section = gallery_section ("Slider");
-  gallery_add (section, gallery_width (omarchy_slider_new (0.35), 360));
-  GtkWidget *notched = omarchy_slider_new (0.75);
-  omarchy_slider_set_tick_count (OMARCHY_SLIDER (notched), 5);
+  gallery_add (section, gallery_width (sigmaos_slider_new (0.35), 360));
+  GtkWidget *notched = sigmaos_slider_new (0.75);
+  sigmaos_slider_set_tick_count (SIGMAOS_SLIDER (notched), 5);
   gallery_add (section, gallery_width (notched, 360));
   return section;
 }

@@ -8,5 +8,5 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
-cargo build -q --release --manifest-path "$ROOT/web/tauri/Cargo.toml" -p omarchy-tauri-gallery
-echo "web/tauri/target/release/omarchy-tauri-gallery"
+cargo build -q --release --manifest-path "$ROOT/web/tauri/Cargo.toml" -p sigmaos-tauri-gallery
+echo "web/tauri/target/release/sigmaos-tauri-gallery"

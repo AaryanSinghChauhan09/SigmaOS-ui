@@ -2,7 +2,7 @@
 
 #include "gallery.h"
 
-using namespace Omarchy;
+using namespace SigmaOS;
 
 namespace {
 
@@ -54,7 +54,7 @@ void build(Column *body, QWidget *parent) {
   Row *faces = Gallery::row(body, parent, xxl);
   faces->addWidget(avatar(QStringLiteral("ada"), Avatar::Small));
   faces->addWidget(avatar(QStringLiteral("Basecamp")));
-  a = avatar(QStringLiteral("Omarchy"), Avatar::Large);
+  a = avatar(QStringLiteral("SigmaOS"), Avatar::Large);
   a->setRound(true);
   faces->addWidget(a);
   a = avatar(QStringLiteral("Robot"));

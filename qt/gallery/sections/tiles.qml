@@ -1,8 +1,8 @@
 import QtQuick
 import QtQuick.Layouts
-import Omarchy.Theme
-import Omarchy.Theme as Commons
-import Omarchy.Ui
+import SigmaOS.Theme
+import SigmaOS.Theme as Commons
+import SigmaOS.Ui
 import ".."
 
 Section {
@@ -39,7 +39,7 @@ Section {
     spacing: Style.spacing.xxl
     Avatar { name: "ada"; size: "small" }
     Avatar { name: "Basecamp" }
-    Avatar { name: "Omarchy"; size: "large"; round: true }
+    Avatar { name: "SigmaOS"; size: "large"; round: true }
     Avatar { name: "Robot"; glyph: section.g(0xF06A9) }
     Avatar { name: "Photo"; source: section.photo; size: "small" }
     Avatar { name: "Photo"; source: section.photo; round: true }

@@ -1,7 +1,7 @@
-// A tiny Omarchy panel, vendoring the kit through qt/omarchy-ui.pri.
+// A tiny SigmaOS panel, vendoring the kit through qt/sigmaos-ui.pri.
 //
-//   omarchy-ui-example-vendored                  a window, following the desktop theme
-//   omarchy-ui-example-vendored --snap out.png   render once offscreen at 2x and exit
+//   sigmaos-ui-example-vendored                  a window, following the desktop theme
+//   sigmaos-ui-example-vendored --snap out.png   render once offscreen at 2x and exit
 
 #include <QGuiApplication>
 #include <QImage>
@@ -9,7 +9,7 @@
 #include <QQuickWindow>
 #include <QTimer>
 
-#include "omarchyui.h"
+#include "sigmaosui.h"
 
 int main(int argc, char **argv) {
   const QStringList args(argv, argv + argc);
@@ -22,7 +22,7 @@ int main(int argc, char **argv) {
   qputenv("QT_QUICK_CONTROLS_STYLE", "Basic");
 
   QGuiApplication app(argc, argv);
-  OmarchyUi::registerTypes();  // before the engine loads anything
+  SigmaOSUi::registerTypes();  // before the engine loads anything
 
   QQmlApplicationEngine engine;
   engine.load(QUrl("qrc:/example/Main.qml"));

@@ -1,12 +1,12 @@
-#include "Omarchy/Surfaces.h"
+#include "SigmaOS/Surfaces.h"
 
 #include <QKeyEvent>
 #include <QPainter>
 #include <cmath>
 
-#include "Omarchy/Paint.h"
+#include "SigmaOS/Paint.h"
 
-namespace Omarchy {
+namespace SigmaOS {
 
 static int ceilPx(qreal v) { return int(std::ceil(v - 1e-6)); }
 
@@ -573,4 +573,4 @@ void ConfirmDialog::mouseReleaseEvent(QMouseEvent *e) {
   else if (!cardRect().contains(pt)) emit canceled();
 }
 
-}  // namespace Omarchy
+}  // namespace SigmaOS

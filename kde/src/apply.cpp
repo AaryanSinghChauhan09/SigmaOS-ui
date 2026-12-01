@@ -1,4 +1,4 @@
-// Omarchy::Widgets::apply: the palette, the style, the font and (with KF6) KDE's color scheme,
+// SigmaOS::Widgets::apply: the palette, the style, the font and (with KF6) KDE's color scheme,
 // from the live tokens, kept following them.
 
 #include <QApplication>
@@ -11,14 +11,14 @@
 #include <QStandardPaths>
 #include <QWidget>
 
-#include "Omarchy/Widgets.h"
+#include "SigmaOS/Widgets.h"
 
-#ifdef OMARCHY_WITH_KF6
+#ifdef SIGMAOS_WITH_KF6
 #include <KConfigGroup>
 #include <KSharedConfig>
 #endif
 
-namespace Omarchy::Widgets {
+namespace SigmaOS::Widgets {
 
 namespace {
 
@@ -47,7 +47,7 @@ void applyColors() {
   Applied &s = state();
   if (!s.app) return;
   const Tokens &t = Theme::instance()->shown();
-#ifdef OMARCHY_WITH_KF6
+#ifdef SIGMAOS_WITH_KF6
   if (s.options.kdeColorScheme && !s.schemePath.isEmpty()) {
     QSaveFile f(s.schemePath);
     if (f.open(QIODevice::WriteOnly)) {
@@ -138,10 +138,10 @@ QByteArray kdeColorScheme(const Tokens &t) {
     out += "ForegroundNeutral=" + rgb(t.warning()) + "\n";
     out += "ForegroundPositive=" + rgb(t.success()) + "\n\n";
   };
-  out += "[General]\nColorScheme=Omarchy\nName=Omarchy\nshadeSortColumn=false\n\n";
+  out += "[General]\nColorScheme=SigmaOS\nName=SigmaOS\nshadeSortColumn=false\n\n";
   out += "[KDE]\ncontrast=0\n\n";
   // Disabled: the faint text color is already in the scheme; keep the effects mild. No inactive
-  // window effect: Omarchy windows don't dim when they lose focus.
+  // window effect: SigmaOS windows don't dim when they lose focus.
   out += "[ColorEffects:Disabled]\nColor=" + rgb(bg) + "\nColorAmount=0\nColorEffect=0\nContrastAmount=0.65\nContrastEffect=1\nIntensityAmount=0.1\nIntensityEffect=2\n\n";
   out += "[ColorEffects:Inactive]\nChangeSelectionColor=false\nEnable=false\n\n";
   set("Window", bg, t.fill(State::Normal), fg);
@@ -157,10 +157,10 @@ QByteArray kdeColorScheme(const Tokens &t) {
 }
 
 QString kdeColorSchemePath() {
-#ifdef OMARCHY_WITH_KF6
+#ifdef SIGMAOS_WITH_KF6
   QString dir = QStandardPaths::writableLocation(QStandardPaths::RuntimeLocation);
   if (dir.isEmpty()) dir = QDir::tempPath();
-  return dir + QStringLiteral("/omarchy-ui/Omarchy-") + QString::number(QCoreApplication::applicationPid()) + QStringLiteral(".colors");
+  return dir + QStringLiteral("/sigmaos-ui/SigmaOS-") + QString::number(QCoreApplication::applicationPid()) + QStringLiteral(".colors");
 #else
   return QString();
 #endif
@@ -181,7 +181,7 @@ Theme *apply(QApplication &app, const Options &options) {
     if (QFile::exists(qml + QStringLiteral("/org/kde/desktop/qmldir"))) qputenv("QT_QUICK_CONTROLS_STYLE", "org.kde.desktop");
   }
 
-#ifdef OMARCHY_WITH_KF6
+#ifdef SIGMAOS_WITH_KF6
   if (options.kdeColorScheme) {
     s.schemePath = kdeColorSchemePath();
     QDir().mkpath(QFileInfo(s.schemePath).absolutePath());
@@ -207,4 +207,4 @@ Theme *apply(QApplication &app, const Options &options) {
   return theme;
 }
 
-}  // namespace Omarchy::Widgets
+}  // namespace SigmaOS::Widgets

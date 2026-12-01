@@ -7,12 +7,12 @@ import unittest
 
 from support import fixture
 
-from omarchy_textual import OmarchyApp
-from omarchy_textual.color import over
-from omarchy_textual.widgets import Button, Dialog, DialogScreen
+from sigmaos_textual import SigmaOSApp
+from sigmaos_textual.color import over
+from sigmaos_textual.widgets import Button, Dialog, DialogScreen
 
 
-class Under(OmarchyApp):
+class Under(SigmaOSApp):
     AUTO_FOCUS = None
 
     def compose(self):

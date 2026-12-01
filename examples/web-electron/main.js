@@ -1,22 +1,22 @@
-// A tiny Omarchy panel in Electron, following the live theme (the Electron twin of examples/rune).
+// A tiny SigmaOS panel in Electron, following the live theme (the Electron twin of examples/rune).
 //
 //   npm install && npm start                  a window; switch themes while it runs
 //   npm start -- --snap out.png               render once, offscreen, to a PNG, and quit
 //
-// The whole adoption: followOmarchy() here, the preload in webPreferences, and
-// `import "@omarchy/ui"` in the page.
+// The whole adoption: followSigmaOS() here, the preload in webPreferences, and
+// `import "@sigmaos/ui"` in the page.
 
 import { app, BrowserWindow } from "electron";
 import { writeFileSync } from "node:fs";
-import { followOmarchy, omarchyPreload } from "@omarchy/ui/electron";
+import { followSigmaOS, sigmaosPreload } from "@sigmaos/ui/electron";
 
 const WIDTH = 400;
 const HEIGHT = 283;
 const snapAt = process.argv.indexOf("--snap");
 const snap = snapAt >= 0 ? process.argv[snapAt + 1] : null;
 
-// The one call: spawn omarchy-theme --watch --state and push every change to every window.
-followOmarchy();
+// The one call: spawn sigmaos-theme --watch --state and push every change to every window.
+followSigmaOS();
 
 app.whenReady().then(async () => {
   const win = new BrowserWindow({
@@ -27,7 +27,7 @@ app.whenReady().then(async () => {
     useContentSize: true,
     autoHideMenuBar: true,
     webPreferences: {
-      preload: omarchyPreload,
+      preload: sigmaosPreload,
       contextIsolation: true,
       sandbox: true,
       nodeIntegration: false,

@@ -3,8 +3,8 @@ dark_foreground (spec/tokens.md Roles) instead of Qt.darker(foreground, 1.4-2.0)
 light theme is stronger than the text. Upstream candidate: the shell's Color.qml would grow the
 same two roles.
 
---- a/qt/qml/Omarchy/Ui/TextField.qml
-+++ b/qt/qml/Omarchy/Ui/TextField.qml
+--- a/qt/qml/SigmaOS/Ui/TextField.qml
++++ b/qt/qml/SigmaOS/Ui/TextField.qml
 @@ -43,7 +43,7 @@
    color: foreground
    selectionColor: selectionTint
@@ -14,8 +14,8 @@ same two roles.
  
    leftPadding: horizontalPadding + Border.left(_borderSpec)
    rightPadding: horizontalPadding + Border.right(_borderSpec)
---- a/qt/qml/Omarchy/Ui/Toggle.qml
-+++ b/qt/qml/Omarchy/Ui/Toggle.qml
+--- a/qt/qml/SigmaOS/Ui/Toggle.qml
++++ b/qt/qml/SigmaOS/Ui/Toggle.qml
 @@ -84,7 +84,7 @@
          textFormat: Text.PlainText
          visible: root.description !== ""
@@ -25,8 +25,8 @@ same two roles.
          font.family: root.fontFamily
          font.pixelSize: root.descriptionSize
          wrapMode: Text.WordWrap
---- a/qt/qml/Omarchy/Ui/PanelSectionHeader.qml
-+++ b/qt/qml/Omarchy/Ui/PanelSectionHeader.qml
+--- a/qt/qml/SigmaOS/Ui/PanelSectionHeader.qml
++++ b/qt/qml/SigmaOS/Ui/PanelSectionHeader.qml
 @@ -16,7 +16,7 @@
    // here. AutoText would let a section title that happens to carry a device or
    // network name promote itself to rich text.
@@ -36,8 +36,8 @@ same two roles.
    font.family: fontFamily
    font.pixelSize: fontSize
    font.bold: true
---- a/qt/qml/Omarchy/Ui/PanelHero.qml
-+++ b/qt/qml/Omarchy/Ui/PanelHero.qml
+--- a/qt/qml/SigmaOS/Ui/PanelHero.qml
++++ b/qt/qml/SigmaOS/Ui/PanelHero.qml
 @@ -20,7 +20,7 @@
    // space itself, so callers never do the geometry.
    property Component trailingControl: null
@@ -47,8 +47,8 @@ same two roles.
    readonly property real trailingInset: trailingLoader.item && trailingLoader.item.visible ? trailingLoader.width + Style.space(12) : 0
  
    width: parent ? parent.width : implicitWidth
---- a/qt/qml/Omarchy/Ui/PanelActionButton.qml
-+++ b/qt/qml/Omarchy/Ui/PanelActionButton.qml
+--- a/qt/qml/SigmaOS/Ui/PanelActionButton.qml
++++ b/qt/qml/SigmaOS/Ui/PanelActionButton.qml
 @@ -79,7 +79,7 @@
      text: root.iconText
      color: root.enabled
@@ -58,8 +58,8 @@ same two roles.
      font.family: root.fontFamily
      font.pixelSize: root.fontSize
    }
---- a/qt/qml/Omarchy/Ui/NumberField.qml
-+++ b/qt/qml/Omarchy/Ui/NumberField.qml
+--- a/qt/qml/SigmaOS/Ui/NumberField.qml
++++ b/qt/qml/SigmaOS/Ui/NumberField.qml
 @@ -29,7 +29,7 @@
      textFormat: Text.PlainText
      visible: root.label !== ""
@@ -69,8 +69,8 @@ same two roles.
      font.family: root.fontFamily
      font.pixelSize: Style.font.bodySmall
    }
---- a/qt/qml/Omarchy/Ui/Dropdown.qml
-+++ b/qt/qml/Omarchy/Ui/Dropdown.qml
+--- a/qt/qml/SigmaOS/Ui/Dropdown.qml
++++ b/qt/qml/SigmaOS/Ui/Dropdown.qml
 @@ -75,7 +75,7 @@
        textFormat: Text.PlainText
        visible: root.showLabel && root.label !== ""
@@ -80,8 +80,8 @@ same two roles.
        font.family: root.fontFamily
        font.pixelSize: Style.font.caption
        font.bold: true
---- a/qt/qml/Omarchy/Ui/MultiSelect.qml
-+++ b/qt/qml/Omarchy/Ui/MultiSelect.qml
+--- a/qt/qml/SigmaOS/Ui/MultiSelect.qml
++++ b/qt/qml/SigmaOS/Ui/MultiSelect.qml
 @@ -168,7 +168,7 @@
        textFormat: Text.PlainText
        visible: root.showLabel && root.label !== ""
@@ -118,8 +118,8 @@ same two roles.
                        font.family: root.fontFamily
                        font.pixelSize: Style.font.caption
                        elide: Text.ElideRight
---- a/qt/qml/Omarchy/Ui/SearchableDropdown.qml
-+++ b/qt/qml/Omarchy/Ui/SearchableDropdown.qml
+--- a/qt/qml/SigmaOS/Ui/SearchableDropdown.qml
++++ b/qt/qml/SigmaOS/Ui/SearchableDropdown.qml
 @@ -97,7 +97,7 @@
        textFormat: Text.PlainText
        visible: root.showLabel && root.label !== ""

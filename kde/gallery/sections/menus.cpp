@@ -1,6 +1,6 @@
 #include "gallery.h"
 
-using namespace Omarchy;
+using namespace SigmaOS;
 
 namespace {
 

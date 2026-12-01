@@ -4,11 +4,11 @@
 #include <QSignalSpy>
 #include <QTest>
 
-#include <Omarchy/Widgets.h>
+#include <SigmaOS/Widgets.h>
 
 #include "harness.h"
 
-using namespace Omarchy;
+using namespace SigmaOS;
 
 class Surfaces : public QObject {
   Q_OBJECT
@@ -187,12 +187,12 @@ private Q_SLOTS:
     f.setPlaceholderText(QStringLiteral("Search…"));
     Harness::show(&f, QSize(220, f.sizeHint().height()));
     f.setFocus();
-    QTest::keyClicks(&f, QStringLiteral("omarchy"));
-    QCOMPARE(f.text(), QStringLiteral("omarchy"));
+    QTest::keyClicks(&f, QStringLiteral("sigmaos"));
+    QCOMPARE(f.text(), QStringLiteral("sigmaos"));
     QCOMPARE(f.sizeHint().height(), 32);
   }
 };
 
-OMARCHY_TEST(Surfaces)
+SIGMAOS_TEST(Surfaces)
 
 #include "tst_surfaces.moc"

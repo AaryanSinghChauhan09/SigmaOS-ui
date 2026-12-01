@@ -1,8 +1,8 @@
-# Omarchy UI components
+# SigmaOS UI components
 
-The primitives every binding provides, under the same names, with the same states and metrics. The Qt binding is the Omarchy shell's own kit (`qt/HARVEST.md`); the others are drawn to match it, and `bin/review` shows how closely. Token names refer to `spec/tokens.md`.
+The primitives every binding provides, under the same names, with the same states and metrics. The Qt binding is the SigmaOS shell's own kit (`qt/HARVEST.md`); the others are drawn to match it, and `bin/review` shows how closely. Token names refer to `spec/tokens.md`.
 
-| Component | Qt (`import Omarchy.Ui`) | Rune (`omarchy_rune::ui`) | What it is |
+| Component | Qt (`import SigmaOS.Ui`) | Rune (`sigmaos_rune::ui`) | What it is |
 |---|---|---|---|
 | Button | `Button` | `Button` | Label, optional icon glyph. Borderless at rest unless `bordered`. `selected` fills and bolds. |
 | IconButton | `IconButton` (`PanelActionButton`) | `IconButton` | Square, odd-sized, one glyph. |
@@ -24,7 +24,7 @@ Qt also carries the rest of the shell's kit (`SearchableDropdown`, `FilterInput`
 
 ## The rest of the kit
 
-Each group has its own file with every component's anatomy, API in both bindings, states, metrics and gallery specimens. The names are the same in Qt (`import Omarchy.Ui`) and Rune (`omarchy_rune::ui`).
+Each group has its own file with every component's anatomy, API in both bindings, states, metrics and gallery specimens. The names are the same in Qt (`import SigmaOS.Ui`) and Rune (`sigmaos_rune::ui`).
 
 | Group | Spec | Components | Gallery sections |
 |---|---|---|---|
@@ -41,7 +41,7 @@ Terminal bindings draw every component here on the cell grid as [`terminal.md`](
 
 ## Shared rules
 
-- **Strings** a component shows by default (Cancel, Confirm, Search..., None selected, No matches for “%1”, Previous month) come from one catalog in both bindings: `qt/qml/Omarchy/Theme/Strings.js`, harvested from Omarchy's `default/i18n` for every key a Qt kit file asks for (`I18n.t`), read by Rust through `omarchy_theme::strings` (`Tokens::string`). Both follow `~/.config/omarchy/language`. A component that adds one asks for it with `I18n.t(key, english)` in Qt and `tk.string(key, english)` in Rune, then `bin/harvest-qt` carries it.
+- **Strings** a component shows by default (Cancel, Confirm, Search..., None selected, No matches for “%1”, Previous month) come from one catalog in both bindings: `qt/qml/SigmaOS/Theme/Strings.js`, harvested from SigmaOS's `default/i18n` for every key a Qt kit file asks for (`I18n.t`), read by Rust through `sigmaos_theme::strings` (`Tokens::string`). Both follow `~/.config/sigmaos/language`. A component that adds one asks for it with `I18n.t(key, english)` in Qt and `tk.string(key, english)` in Rune, then `bin/harvest-qt` carries it.
 
 - **States** follow `[controls]`: pressed > focus > hover-cursor > selected > normal. Focus looks like hover unless the theme says otherwise. Every component takes a `cursor` / `hasCursor` flag that forces the hover-cursor look, for keyboard-driven lists and for still renders.
 - **No relayout on state change.** A component reserves the widest border any of its states paints.

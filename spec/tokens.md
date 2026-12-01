@@ -1,19 +1,19 @@
-# Omarchy UI tokens
+# SigmaOS UI tokens
 
 This is the contract every framework binding implements. A binding reads the same sources, resolves them by the same rules, and can print the result as the canonical JSON below (`--dump-tokens`). `bin/review` diffs those dumps across bindings for every fixture theme, so drift shows up as a failing parity check rather than as an app that looks slightly off.
 
-The rules are lifted from the Omarchy shell (`shell/Commons/Color.qml`, `Style.qml`, `Border.qml`, `BorderGeometry.js` on `quattro`), which is the reference implementation. When the shell changes, this file and both bindings change with it.
+The rules are lifted from the SigmaOS shell (`shell/Commons/Color.qml`, `Style.qml`, `Border.qml`, `BorderGeometry.js` on `quattro`), which is the reference implementation. When the shell changes, this file and both bindings change with it.
 
 ## Sources
 
 | Source | Default location | Provides |
 |---|---|---|
-| Theme palette | `~/.local/state/omarchy/current/theme/colors.toml` | `foreground`, `background`, `accent`, `muted`, `red` (urgent), `green` (success), `yellow` (warning), every named color, `mode` |
-| Theme shell tokens | `~/.local/state/omarchy/current/theme/shell.toml` | `[controls]` state tokens, `[spacing]`, `[font]`, per-surface roles (`[popups]`, `[tooltip]`, `[menu]`, …), `[hyprland]` border refs |
-| User shell overrides | `~/.config/omarchy/shell.toml` | Same keys as above; user keys win over the theme's (this is where `omarchy display text size` writes `[font] base-size`) |
+| Theme palette | `~/.local/state/sigmaos/current/theme/colors.toml` | `foreground`, `background`, `accent`, `muted`, `red` (urgent), `green` (success), `yellow` (warning), every named color, `mode` |
+| Theme shell tokens | `~/.local/state/sigmaos/current/theme/shell.toml` | `[controls]` state tokens, `[spacing]`, `[font]`, per-surface roles (`[popups]`, `[tooltip]`, `[menu]`, …), `[hyprland]` border refs |
+| User shell overrides | `~/.config/sigmaos/shell.toml` | Same keys as above; user keys win over the theme's (this is where `sigmaos display text size` writes `[font] base-size`) |
 | Hyprland | `j/getoption` on the instance socket | `decoration:rounding` → `radius`, `general:gaps_out` → `gapsOut` (halved), `animations:enabled` → `reduceMotion`, `general:border_size` → `windowBorder` |
 | Fontconfig | `fc-match monospace` | The concrete family (and file) the `monospace` alias resolves to |
-| Icon theme | `~/.local/state/omarchy/current/theme/icons.theme` | The freedesktop icon theme Avatar's icons by name come from: its first non-empty line, else `Yaru-blue` (as `omarchy-theme-set-gnome` applies it). Rust `Tokens::icon_theme`, Qt `ThemeSource.iconTheme`; not in the canonical JSON. Lookup rules: `components/lists.md`, Avatar |
+| Icon theme | `~/.local/state/sigmaos/current/theme/icons.theme` | The freedesktop icon theme Avatar's icons by name come from: its first non-empty line, else `Yaru-blue` (as `sigmaos-theme-set-gnome` applies it). Rust `Tokens::icon_theme`, Qt `ThemeSource.iconTheme`; not in the canonical JSON. Lookup rules: `components/lists.md`, Avatar |
 
 A theme switch replaces the whole `current/theme` directory and rewrites `current/theme.name`, so bindings watch the `current/` directory, not files inside the theme. They also watch the theme directory itself, re-armed after every change (a swap leaves a watch on the old directory), so an edit inside it, such as to `icons.theme`, is followed too (Qt watches `icons.theme` as a file as well: `QFileSystemWatcher`'s directory watch misses a file rewritten in place). Hyprland announces `configreloaded` on `.socket2.sock` once new rounding and gaps are in effect. When `HYPRLAND_INSTANCE_SIGNATURE` is unset, bindings use the most recently modified instance under `$XDG_RUNTIME_DIR/hypr/`.
 
@@ -25,13 +25,13 @@ Every binding honors these, so a gallery can render any fixture without touching
 
 | Variable | Effect |
 |---|---|
-| `OMARCHY_UI_THEME_DIR` | Read `colors.toml` / `shell.toml` from this directory instead. The user's `~/.config/omarchy/shell.toml` is then ignored, so renders are deterministic. |
-| `OMARCHY_UI_ROUNDING` | Use this instead of `decoration:rounding`. |
-| `OMARCHY_UI_GAPS_OUT` | Use this instead of `general:gaps_out` (raw Hyprland value; still halved). |
-| `OMARCHY_UI_REDUCE_MOTION` | `1` forces reduced motion, `0` forces motion on. |
-| `OMARCHY_UI_FONT_FAMILY` | Use this family instead of resolving `monospace`. |
-| `OMARCHY_UI_ICON_THEME` | Use this icon theme instead of the one `icons.theme` names. |
-| `OMARCHY_UI_ICON_DIRS` | Search these roots for icons (colon-separated) instead of the XDG icon directories, `~/.icons` and `/usr/share/pixmaps`. `bin/review` points both at `fixtures/icons/`, so icons by name render the same on every machine. |
+| `SIGMAOS_UI_THEME_DIR` | Read `colors.toml` / `shell.toml` from this directory instead. The user's `~/.config/sigmaos/shell.toml` is then ignored, so renders are deterministic. |
+| `SIGMAOS_UI_ROUNDING` | Use this instead of `decoration:rounding`. |
+| `SIGMAOS_UI_GAPS_OUT` | Use this instead of `general:gaps_out` (raw Hyprland value; still halved). |
+| `SIGMAOS_UI_REDUCE_MOTION` | `1` forces reduced motion, `0` forces motion on. |
+| `SIGMAOS_UI_FONT_FAMILY` | Use this family instead of resolving `monospace`. |
+| `SIGMAOS_UI_ICON_THEME` | Use this icon theme instead of the one `icons.theme` names. |
+| `SIGMAOS_UI_ICON_DIRS` | Search these roots for icons (colon-separated) instead of the XDG icon directories, `~/.icons` and `/usr/share/pixmaps`. `bin/review` points both at `fixtures/icons/`, so icons by name render the same on every machine. |
 
 ## Palette
 
@@ -55,7 +55,7 @@ Colors derived from the palette, so components share them instead of each re-der
 | `track` | foreground at 0.12 | The unfilled part of meters, progress bars and scrollbars; also the separator color |
 | `scrim` | `surfaces.menu.scrim` | Behind modal dialogs |
 
-`textDim` and `textFaint` follow the theme's own neutral ramp (`docs/theming.md` in Omarchy: `muted` is for "comments, placeholders, dividers"), so they read the same as the theme's terminal and editor. The fallback, for themes predating those keys, fades toward the background: in a dark theme exactly the shell's `Qt.darker`; in a light theme `darker` would make secondary text stronger than the foreground, so it mixes instead (sRGB, per 8-bit channel, rounded).
+`textDim` and `textFaint` follow the theme's own neutral ramp (`docs/theming.md` in SigmaOS: `muted` is for "comments, placeholders, dividers"), so they read the same as the theme's terminal and editor. The fallback, for themes predating those keys, fades toward the background: in a dark theme exactly the shell's `Qt.darker`; in a light theme `darker` would make secondary text stronger than the foreground, so it mixes instead (sRGB, per 8-bit channel, rounded).
 
 `darker(f)` is Qt's `QColor::darker(round(f × 100))`, exactly: HSV value divided in 16-bit channels with float math, so halves round as Qt rounds them.
 
@@ -67,7 +67,7 @@ Alpha companions (`background-alpha`, `border-alpha`, …) multiply the color's 
 
 ## Radius, gaps, borders
 
-- `radius` is Hyprland's `decoration:rounding` (Omarchy's default is 0: sharp). Every panel, card, dialog, control and popup uses it. Small elements cap it: `min(4, radius)`. Only true circles and pill switches keep their own radius, and switches are pills only when `radius > 0`.
+- `radius` is Hyprland's `decoration:rounding` (SigmaOS's default is 0: sharp). Every panel, card, dialog, control and popup uses it. Small elements cap it: `min(4, radius)`. Only true circles and pill switches keep their own radius, and switches are pills only when `radius > 0`.
 - `gapsOut` is half of Hyprland's `general:gaps_out`: the distance from a floating surface to the screen edge.
 - A border spec is `{ color, widths: [top, right, bottom, left], gradient: { colors, angle } | null }`. Width strings are CSS-style: `N`, `"Y X"`, `"T X B"`, `"T R B L"`; `*-border-width-top|right|bottom|left` keys override one side.
 
@@ -84,7 +84,7 @@ Five states, applied in this priority: **pressed > focus > hover-cursor > select
 | `pressed` | mouse down | `pressed-color` (→ hover) × 0.22 | — |
 | `selection` | text selection | `selection-color` × 0.35 | — |
 
-State colors default to `foreground`, so Omarchy controls are foreground-tinted glass over the background, not accent-filled. Accent marks the *selected* text and the *on* state only where the theme says so.
+State colors default to `foreground`, so SigmaOS controls are foreground-tinted glass over the background, not accent-filled. Accent marks the *selected* text and the *on* state only where the theme says so.
 
 Plain buttons are borderless at rest and show the hover border under the pointer or cursor. `bordered` buttons, inputs and dropdowns show the normal border at rest. Components reserve the widest border any state can paint, so hovering never relayouts.
 
@@ -127,7 +127,7 @@ Each surface has `background`, `text`, `border` (spec), and some extras. Default
 
 ## Typography
 
-One family everywhere: the fontconfig `monospace` alias, which `omarchy font set` points at the user's chosen font. `baseSize` (`[font] base-size`, default 12) is the rem root; each token is `max(1, round(baseSize × mult))` unless `[font] <token>` pins it.
+One family everywhere: the fontconfig `monospace` alias, which `sigmaos font set` points at the user's chosen font. `baseSize` (`[font] base-size`, default 12) is the rem root; each token is `max(1, round(baseSize × mult))` unless `[font] <token>` pins it.
 
 | Token | mult | px at 12 |
 |---|---|---|

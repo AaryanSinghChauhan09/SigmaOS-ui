@@ -1,7 +1,7 @@
 //! The `color` section (spec/gallery.md).
 
-use omarchy_rune::Theme;
-use omarchy_rune::ui::{ColorPicker, Hsva};
+use sigmaos_rune::Theme;
+use sigmaos_rune::ui::{ColorPicker, Hsva};
 use rune::{El, TextEdit};
 
 use crate::State;

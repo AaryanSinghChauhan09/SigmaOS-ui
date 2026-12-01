@@ -3,7 +3,7 @@ package ui
 import (
 	tea "charm.land/bubbletea/v2"
 
-	"omarchy-ui/tui/bubbletea/omarchy"
+	"sigmaos-ui/tui/bubbletea/sigmaos"
 )
 
 // Surfaces (spec/terminal.md, Surfaces): boxes with a light border in the surface's border color,
@@ -44,7 +44,7 @@ type SectionHeader string
 
 func (s SectionHeader) Size(*Theme) (int, int) { return width(string(s)), 1 }
 func (s SectionHeader) Draw(t *Theme, area Rect, buf *Buffer) {
-	omarchy.TextFit(t, buf, area.X, area.Y, string(s), area.W, bold(t.Dim(), true))
+	sigmaos.TextFit(t, buf, area.X, area.Y, string(s), area.W, bold(t.Dim(), true))
 }
 
 // Separator is a rule of `─` in track, this many columns wide.
@@ -52,7 +52,7 @@ type Separator int
 
 func (s Separator) Size(*Theme) (int, int) { return int(s), 1 }
 func (s Separator) Draw(t *Theme, area Rect, buf *Buffer) {
-	omarchy.HLine(t, buf, area.X, area.Y, area.W, "─", t.Track())
+	sigmaos.HLine(t, buf, area.X, area.Y, area.W, "─", t.Track())
 }
 
 // Card is the raised surface panels, popups and flyouts are drawn on: a box in the popups border
@@ -76,9 +76,9 @@ func (c Card) Size(t *Theme) (int, int) {
 }
 
 func (c Card) Draw(t *Theme, area Rect, buf *Buffer) {
-	omarchy.Clear(buf, area)
+	sigmaos.Clear(buf, area)
 	s := &t.Shown().Surfaces.Popups
-	inner := omarchy.Frame(t, buf, area, s.Border.Color, c.title, bold(t.Dim(), true))
+	inner := sigmaos.Frame(t, buf, area, s.Border.Color, c.title, bold(t.Dim(), true))
 	stackDraw(t, c.children, 1, inner.Inset(2, 1), buf)
 }
 
@@ -151,18 +151,18 @@ func (p Pane) Draw(t *Theme, area Rect, buf *Buffer) {
 	c := &t.Shown().Controls
 	l, tp, r, b := p.edge()
 	if p.bordered {
-		omarchy.Fill(t, buf, area, c.Normal.Fill)
-		omarchy.Frame(t, buf, area, c.Normal.Border.Color, "", Ink{})
+		sigmaos.Fill(t, buf, area, c.Normal.Fill)
+		sigmaos.Frame(t, buf, area, c.Normal.Border.Color, "", Ink{})
 	} else {
 		switch p.divider {
 		case Left:
-			omarchy.VLine(t, buf, area.X, area.Y, area.H, "│", t.Track())
+			sigmaos.VLine(t, buf, area.X, area.Y, area.H, "│", t.Track())
 		case Right:
-			omarchy.VLine(t, buf, area.Right()-1, area.Y, area.H, "│", t.Track())
+			sigmaos.VLine(t, buf, area.Right()-1, area.Y, area.H, "│", t.Track())
 		case Top:
-			omarchy.HLine(t, buf, area.X, area.Y, area.W, "─", t.Track())
+			sigmaos.HLine(t, buf, area.X, area.Y, area.W, "─", t.Track())
 		case Bottom:
-			omarchy.HLine(t, buf, area.X, area.Bottom()-1, area.W, "─", t.Track())
+			sigmaos.HLine(t, buf, area.X, area.Bottom()-1, area.W, "─", t.Track())
 		}
 	}
 	inner := Rect{X: area.X + l + 2, Y: area.Y + tp + 1, W: sub(area.W, l+r+4), H: sub(area.H, tp+b+2)}
@@ -260,9 +260,9 @@ func (h head) draw(t *Theme, area Rect, buf *Buffer) {
 	linesW := sub(area.W, tw)
 	line := func(y int, s string, k Ink) {
 		if h.centered {
-			omarchy.TextCenter(t, buf, area.X, y, linesW, s, k)
+			sigmaos.TextCenter(t, buf, area.X, y, linesW, s, k)
 		} else {
-			omarchy.TextFit(t, buf, area.X, y, s, linesW, k)
+			sigmaos.TextFit(t, buf, area.X, y, s, linesW, k)
 		}
 	}
 	line(area.Y, h.text, bold(t.Fg(), true))
@@ -305,11 +305,11 @@ func (m MenuRow) Size(*Theme) (int, int) { return m.width, 1 }
 
 func (m MenuRow) Draw(t *Theme, area Rect, buf *Buffer) {
 	if m.highlighted {
-		omarchy.Fill(t, buf, area, t.Shown().Controls.Hover.Fill)
+		sigmaos.Fill(t, buf, area, t.Shown().Controls.Hover.Fill)
 	}
-	omarchy.TextFit(t, buf, area.X+1, area.Y, m.label, sub(area.W, 4), t.Fg())
+	sigmaos.TextFit(t, buf, area.X+1, area.Y, m.label, sub(area.W, 4), t.Fg())
 	if m.checked {
-		omarchy.Put(t, buf, sub(area.Right(), 2), area.Y, GlyphCheck, bold(t.Accent(), true))
+		sigmaos.Put(t, buf, sub(area.Right(), 2), area.Y, GlyphCheck, bold(t.Accent(), true))
 	}
 	if m.key != "" {
 		t.Hit(m.key, area)
@@ -334,10 +334,10 @@ func (tt Tooltip) Size(t *Theme) (int, int) {
 }
 
 func (tt Tooltip) Draw(t *Theme, area Rect, buf *Buffer) {
-	omarchy.Clear(buf, area)
+	sigmaos.Clear(buf, area)
 	s := &t.Shown().Surfaces.Tooltip
-	inner := omarchy.Frame(t, buf, area, s.Border.Color, "", Ink{})
-	w := omarchy.TextFit(t, buf, inner.X+1, inner.Y, tt.text, sub(inner.W, 2), s.Text)
+	inner := sigmaos.Frame(t, buf, area, s.Border.Color, "", Ink{})
+	w := sigmaos.TextFit(t, buf, inner.X+1, inner.Y, tt.text, sub(inner.W, 2), s.Text)
 	if tt.shortcut != "" {
 		kc := KeyCombo(tt.shortcut)
 		kw, _ := kc.Size(t)
@@ -407,7 +407,7 @@ func (d Dialog) cardSize(t *Theme) (int, int) {
 		if h > 0 {
 			h++
 		}
-		h += len(omarchy.WrapText(d.message, inner))
+		h += len(sigmaos.WrapText(d.message, inner))
 	}
 	if d.body != nil {
 		_, bh := d.body.Size(t)
@@ -431,13 +431,13 @@ func dialogButton(t *Theme, buf *Buffer, x, y int, label string, selected, destr
 	case selected:
 		f, border, k = s.Surfaces.Menu.SelectedBackground, s.Surfaces.Menu.SelectedText, s.Surfaces.Menu.SelectedText
 	case destructive:
-		f, border, k = omarchy.Transparent, t.Urgent().WithAlpha(0.56), t.Fg()
+		f, border, k = sigmaos.Transparent, t.Urgent().WithAlpha(0.56), t.Fg()
 	default:
-		f, border, k = omarchy.Transparent, t.Fg().WithAlpha(0.38), t.Fg()
+		f, border, k = sigmaos.Transparent, t.Fg().WithAlpha(0.38), t.Fg()
 	}
 	w := dialogButtonW(label)
 	control(t, buf, x, y, w, Look{Fill: f, Border: &border, Text: k})
-	omarchy.TextCenter(t, buf, x+1, y, w-2, label, bold(k, selected))
+	sigmaos.TextCenter(t, buf, x+1, y, w-2, label, bold(k, selected))
 }
 
 func (d Dialog) Size(t *Theme) (int, int) { return d.cardSize(t) }
@@ -445,24 +445,24 @@ func (d Dialog) Size(t *Theme) (int, int) { return d.cardSize(t) }
 func (d Dialog) Draw(t *Theme, area Rect, buf *Buffer) {
 	s := t.Shown()
 	if !d.noScrim {
-		omarchy.Scrim(t, buf, area, s.Roles.Scrim)
+		sigmaos.Scrim(t, buf, area, s.Roles.Scrim)
 	}
 	cw, ch := d.cardSize(t)
 	cw, ch = min(cw, area.W), min(ch, area.H)
 	card := rect(area.X+(area.W-cw)/2, area.Y+(area.H-ch)/2, cw, ch)
-	omarchy.Clear(buf, card)
-	inner := omarchy.Frame(t, buf, card, s.Surfaces.Menu.SelectedText, "", Ink{}).Inset(2, 1)
+	sigmaos.Clear(buf, card)
+	inner := sigmaos.Frame(t, buf, card, s.Surfaces.Menu.SelectedText, "", Ink{}).Inset(2, 1)
 	y := inner.Y
 	if d.title != "" {
-		omarchy.TextFit(t, buf, inner.X, y, d.title, inner.W, bold(t.Fg(), true))
+		sigmaos.TextFit(t, buf, inner.X, y, d.title, inner.W, bold(t.Fg(), true))
 		y++
 	}
 	if d.message != "" {
 		if y > inner.Y {
 			y++
 		}
-		for _, line := range omarchy.WrapText(d.message, inner.W) {
-			omarchy.TextFit(t, buf, inner.X, y, line, inner.W, t.Fg())
+		for _, line := range sigmaos.WrapText(d.message, inner.W) {
+			sigmaos.TextFit(t, buf, inner.X, y, line, inner.W, t.Fg())
 			y++
 		}
 	}

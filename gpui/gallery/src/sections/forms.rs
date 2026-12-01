@@ -1,8 +1,8 @@
 //! The `forms` section (spec/components/forms.md).
 
-use omarchy_gpui::Paint;
-use omarchy_gpui::gpui::{prelude::*, *};
-use omarchy_gpui::ui::{
+use sigmaos_gpui::Paint;
+use sigmaos_gpui::gpui::{prelude::*, *};
+use sigmaos_gpui::ui::{
     Checkbox, Dropdown, NumberField, PasswordField, RadioGroup, SettingRow, TextArea, TextAreaInput, TextInput, ToggleSwitch,
 };
 
@@ -32,7 +32,7 @@ impl State {
             password: TextInput::new(cx, ""),
             filled: TextInput::new(cx, "hunter22"),
             wrong: TextInput::new(cx, "letmein"),
-            notes: TextAreaInput::new(cx, "Back up your dotfiles\nbefore switching themes,\nthen run omarchy update."),
+            notes: TextAreaInput::new(cx, "Back up your dotfiles\nbefore switching themes,\nthen run sigmaos update."),
         }
     }
 }

@@ -1,8 +1,8 @@
 //! The `surfaces` section (spec/gallery.md).
 
-use omarchy_gpui::Paint;
-use omarchy_gpui::gpui::{prelude::*, *};
-use omarchy_gpui::ui::{
+use sigmaos_gpui::Paint;
+use sigmaos_gpui::gpui::{prelude::*, *};
+use sigmaos_gpui::ui::{
     Card, ConfirmDialog, Heading, HeadingLevel, IconButton, MenuRow, Pane, SettingRow, Side, Slider, Toggle, ToggleSwitch, Tooltip, separator,
 };
 
@@ -79,7 +79,7 @@ pub fn build(g: &mut Gallery, _: &mut Window, cx: &mut Context<Gallery>) -> Vec<
 
     // Headings: the three levels, a trailing action, and a toolbar's centered title.
     let levels = col(240.0)
-        .child(Heading::new("Settings").subtitle("Omarchy").level(HeadingLevel::Display))
+        .child(Heading::new("Settings").subtitle("SigmaOS").level(HeadingLevel::Display))
         .child(Heading::new("Appearance").subtitle("Theme, font and rounding").level(HeadingLevel::Heading));
     let variants = col(240.0)
         .child(Heading::new("Frame").trailing(IconButton::new("\u{F141}")))

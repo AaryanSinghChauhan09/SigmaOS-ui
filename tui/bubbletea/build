@@ -10,6 +10,6 @@ ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 OUT="$ROOT/build/bubbletea"
 mkdir -p "$OUT"
 cd "$ROOT/tui/bubbletea"
-go build -o "$OUT/" ./cmd/omarchy-bubbletea-gallery ./cmd/omarchy-bubbletea-live-test
-echo "build/bubbletea/omarchy-bubbletea-gallery"
-echo "build/bubbletea/omarchy-bubbletea-live-test"
+go build -o "$OUT/" ./cmd/sigmaos-bubbletea-gallery ./cmd/sigmaos-bubbletea-live-test
+echo "build/bubbletea/sigmaos-bubbletea-gallery"
+echo "build/bubbletea/sigmaos-bubbletea-live-test"

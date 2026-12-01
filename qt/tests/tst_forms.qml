@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Controls as QQC
 import QtTest
-import Omarchy.Ui as O
+import SigmaOS.Ui as O
 
 // Checkbox, RadioGroup and MultiSelect, as the Rune gallery's forms_check_and_choose,
 // multiselect_toggles_values and choosers_follow_keys_as_in_qt tests drive Rune's.

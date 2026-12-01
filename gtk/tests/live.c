@@ -1,14 +1,14 @@
-/* omarchy-gtk-live-test: the GTK binding's live-switch test (spec/following.md).
+/* sigmaos-gtk-live-test: the GTK binding's live-switch test (spec/following.md).
  *
- *   tools/live/run build/gtk/omarchy-gtk-live-test
- *   OMARCHY_UI_REDUCE_MOTION=1 tools/live/run build/gtk/omarchy-gtk-live-test
+ *   tools/live/run build/gtk/sigmaos-gtk-live-test
+ *   SIGMAOS_UI_REDUCE_MOTION=1 tools/live/run build/gtk/sigmaos-gtk-live-test
  *
- * A simulated `omarchy theme set` reaches a running GTK app that made the one call: the theme
+ * A simulated `sigmaos theme set` reaches a running GTK app that made the one call: the theme
  * reads catppuccin-latte's background, ::changed fired once with the new tokens (and the
  * accessors already read them in the hook, before the fade), the revision is 1, and the colors
  * faded (kit widgets through ::repaint, stock widgets through the CSS) and landed exactly — or,
  * under reduced motion, landed at once. On a private broadway display: no window shows. */
-#include <omarchy-gtk.h>
+#include <sigmaos-gtk.h>
 #include <stdio.h>
 #include <string.h>
 
@@ -53,12 +53,12 @@ between (GArray *list, const GdkRGBA *a, const GdkRGBA *b)
 }
 
 static void
-on_changed (OmarchyTheme *theme, GVariant *tokens, gpointer data)
+on_changed (SigmaOSTheme *theme, GVariant *tokens, gpointer data)
 {
   hooks++;
-  g_autoptr (GdkRGBA) bg = omarchy_theme_get_color (theme, "palette.background");
+  g_autoptr (GdkRGBA) bg = sigmaos_theme_get_color (theme, "palette.background");
   hook_saw_latte = bg && near (bg, &LATTE);
-  hook_saw_fading = omarchy_theme_get_fading (theme);
+  hook_saw_fading = sigmaos_theme_get_fading (theme);
   const char *mode = NULL, *background = NULL;
   g_autoptr (GVariant) palette = g_variant_lookup_value (tokens, "palette", G_VARIANT_TYPE_VARDICT);
   if (palette)
@@ -69,9 +69,9 @@ on_changed (OmarchyTheme *theme, GVariant *tokens, gpointer data)
 }
 
 static void
-on_repaint (OmarchyTheme *theme, gpointer data)
+on_repaint (SigmaOSTheme *theme, gpointer data)
 {
-  g_autoptr (GdkRGBA) c = omarchy_theme_get_paint_color (theme, "palette.background");
+  g_autoptr (GdkRGBA) c = sigmaos_theme_get_paint_color (theme, "palette.background");
   g_array_append_val (paints, *c);
 }
 
@@ -100,14 +100,14 @@ hooked (void)
 static gboolean
 settled (void)
 {
-  return !omarchy_theme_get_fading (omarchy_theme_get_default ());
+  return !sigmaos_theme_get_fading (sigmaos_theme_get_default ());
 }
 
 int
 main (int argc, char **argv)
 {
-  const char *home = g_getenv ("OMARCHY_UI_LIVE_HOME");
-  const char *switcher = g_getenv ("OMARCHY_UI_LIVE_SWITCH");
+  const char *home = g_getenv ("SIGMAOS_UI_LIVE_HOME");
+  const char *switcher = g_getenv ("SIGMAOS_UI_LIVE_SWITCH");
   if (!home || !switcher) {
     printf ("skipped: run under tools/live/run\n");
     return 0;
@@ -117,7 +117,7 @@ main (int argc, char **argv)
   paints = g_array_new (FALSE, FALSE, sizeof (GdkRGBA));
   stock = g_array_new (FALSE, FALSE, sizeof (GdkRGBA));
 
-  OmarchyTheme *theme = omarchy_gtk_init ();
+  SigmaOSTheme *theme = sigmaos_gtk_init ();
   g_signal_connect (theme, "changed", G_CALLBACK (on_changed), NULL);
   g_signal_connect (theme, "repaint", G_CALLBACK (on_repaint), NULL);
 
@@ -125,17 +125,17 @@ main (int argc, char **argv)
   GtkWidget *box = gtk_box_new (GTK_ORIENTATION_VERTICAL, 8);
   label = gtk_label_new ("Stock");
   gtk_box_append (GTK_BOX (box), label);
-  GtkWidget *card = omarchy_card_new ("Network");
-  omarchy_card_append (OMARCHY_CARD (card), omarchy_button_new ("Kit"));
+  GtkWidget *card = sigmaos_card_new ("Network");
+  sigmaos_card_append (SIGMAOS_CARD (card), sigmaos_button_new ("Kit"));
   gtk_box_append (GTK_BOX (box), card);
   GtkWidget *window = gtk_window_new ();
   gtk_window_set_child (GTK_WINDOW (window), box);
   headless_present (GTK_WINDOW (window), 320, 200);
   gtk_widget_add_tick_callback (window, on_tick, NULL, NULL);
 
-  g_autoptr (GdkRGBA) start = omarchy_theme_get_color (theme, "palette.background");
+  g_autoptr (GdkRGBA) start = sigmaos_theme_get_color (theme, "palette.background");
   CHECK (near (start, &TOKYO), "starts on tokyo-night");
-  CHECK (omarchy_theme_get_revision (theme) == 0, "revision 0 at start");
+  CHECK (sigmaos_theme_get_revision (theme) == 0, "revision 0 at start");
   headless_wait (300);
   CHECK (hooks == 0, "the initial load is not a change");
 
@@ -151,17 +151,17 @@ main (int argc, char **argv)
   CHECK (hook_tokens_light, "with mode light");
   CHECK (hook_saw_latte, "the accessors read the new theme in the hook");
   CHECK (!hook_saw_fading, "and not a frame of the fade");
-  CHECK (omarchy_theme_get_revision (theme) == 1, "revision 1");
+  CHECK (sigmaos_theme_get_revision (theme) == 1, "revision 1");
 
-  gboolean reduced = omarchy_theme_get_reduce_motion (theme);
+  gboolean reduced = sigmaos_theme_get_reduce_motion (theme);
   if (reduced) {
-    CHECK (!omarchy_theme_get_fading (theme), "no fade under reduced motion");
+    CHECK (!sigmaos_theme_get_fading (theme), "no fade under reduced motion");
     headless_wait (200);
     CHECK (!between (paints, &TOKYO, &LATTE), "nothing in between on the kit's paint");
   } else {
-    CHECK (omarchy_theme_get_fading (theme), "the colors fade");
+    CHECK (sigmaos_theme_get_fading (theme), "the colors fade");
     wait_until (settled, 2000);
-    CHECK (!omarchy_theme_get_fading (theme), "the fade ends");
+    CHECK (!sigmaos_theme_get_fading (theme), "the fade ends");
     CHECK (between (paints, &TOKYO, &LATTE), "the kit's background passed through colors between (%u frames)", paints->len);
   }
   headless_wait (100);
@@ -174,9 +174,9 @@ main (int argc, char **argv)
   GdkRGBA now;
   gtk_widget_get_color (label, &now);
   CHECK (near (&now, &fg_latte), "the stock label lands on latte's foreground");
-  g_autoptr (GdkRGBA) paint = omarchy_theme_get_paint_color (theme, "palette.background");
+  g_autoptr (GdkRGBA) paint = sigmaos_theme_get_paint_color (theme, "palette.background");
   CHECK (gdk_rgba_equal (paint, &LATTE) || near (paint, &LATTE), "it lands exactly");
-  g_autoptr (GdkRGBA) card_bg = omarchy_theme_get_paint_color (theme, "surfaces.popups.background");
+  g_autoptr (GdkRGBA) card_bg = sigmaos_theme_get_paint_color (theme, "surfaces.popups.background");
   CHECK (near (card_bg, &LATTE), "the cards land too");
 
   headless_wait (600);

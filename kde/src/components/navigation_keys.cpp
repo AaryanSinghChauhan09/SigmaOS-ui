@@ -9,10 +9,10 @@
 #include <QVariantAnimation>
 #include <cmath>
 
-#include "Omarchy/Navigation.h"
-#include "Omarchy/Paint.h"
+#include "SigmaOS/Navigation.h"
+#include "SigmaOS/Paint.h"
 
-namespace Omarchy {
+namespace SigmaOS {
 
 namespace NavDetail {
 void glyphByInk(QPainter &p, const QRectF &box, const QString &text, qreal fontSize, const QColor &color);
@@ -371,4 +371,4 @@ void Tooltip::paintEvent(QPaintEvent *) {
   if (!m_shortcut.isEmpty()) KeyCombo::paintCombo(p, QPointF(x + ts.width() + tk.spacing("controlGap"), y + Paint::centered(rowH, cs.height())), m_shortcut);
 }
 
-}  // namespace Omarchy
+}  // namespace SigmaOS

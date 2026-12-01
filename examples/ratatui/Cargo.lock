@@ -881,30 +881,30 @@ dependencies = [
 ]
 
 [[package]]
-name = "omarchy-ansi"
+name = "sigmaos-ansi"
 version = "0.1.0"
 dependencies = [
  "ab_glyph",
- "omarchy-theme",
+ "sigmaos-theme",
  "png",
  "serde_json",
  "unicode-width",
 ]
 
 [[package]]
-name = "omarchy-ratatui"
+name = "sigmaos-ratatui"
 version = "0.1.0"
 dependencies = [
  "crossterm",
- "omarchy-ansi",
- "omarchy-theme",
+ "sigmaos-ansi",
+ "sigmaos-theme",
  "png",
  "ratatui",
  "unicode-width",
 ]
 
 [[package]]
-name = "omarchy-theme"
+name = "sigmaos-theme"
 version = "0.1.0"
 dependencies = [
  "notify",
@@ -913,10 +913,10 @@ dependencies = [
 ]
 
 [[package]]
-name = "omarchy-ui-example-ratatui"
+name = "sigmaos-ui-example-ratatui"
 version = "0.1.0"
 dependencies = [
- "omarchy-ratatui",
+ "sigmaos-ratatui",
 ]
 
 [[package]]

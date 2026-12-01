@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Omarchy UI Review</title>
+<title>SigmaOS UI Review</title>
 <style>
   :root {
     --bg: #101315; --panel: #171b1e; --fg: #cacccc; --dim: #7d8488; --line: #2a3034;
@@ -78,7 +78,7 @@
 </head>
 <body>
 <header>
-  <h1>Omarchy UI review <span id="sub"></span></h1>
+  <h1>SigmaOS UI review <span id="sub"></span></h1>
   <div class="controls">
     <div class="group" id="f-theme"><b>theme</b></div>
     <div class="group" id="f-radius"><b>radius</b></div>
@@ -118,12 +118,12 @@ const TREF = TERM.length ? TERM[0] : null;
 const TOTHERS = TERM.slice(1);
 const TTITLE = Object.fromEntries(TERM.map(b => [b.name, b.title]));
 const state = { theme: DATA.themes[0], radius: String(DATA.radii[0]), section: "all", mode: "side", against: OTHERS.length ? OTHERS[0].name : "", tagainst: TOTHERS.length ? TOTHERS[0].name : "" };
-try { Object.assign(state, JSON.parse(localStorage.getItem("omarchy-ui-review") || "{}")); } catch (e) {}
+try { Object.assign(state, JSON.parse(localStorage.getItem("sigmaos-ui-review") || "{}")); } catch (e) {}
 if (!DATA.themes.includes(state.theme)) state.theme = DATA.themes[0];
 if (!OTHERS.some(b => b.name === state.against)) state.against = OTHERS.length ? OTHERS[0].name : "";
 if (!TOTHERS.some(b => b.name === state.tagainst)) state.tagainst = TOTHERS.length ? TOTHERS[0].name : "";
 
-function save() { try { localStorage.setItem("omarchy-ui-review", JSON.stringify(state)); } catch (e) {} }
+function save() { try { localStorage.setItem("sigmaos-ui-review", JSON.stringify(state)); } catch (e) {} }
 
 function chips(id, key, options) {
   const g = document.getElementById(id);
@@ -307,7 +307,7 @@ function parityPanel() {
       ? `Token parity: ${bad.length} of ${total} binding × theme × radius dumps differ from the core (this one: ${here})`
       : `Token parity: ${own.map(n => TITLE[n]).join(", ") || "no binding"} resolve${own.length === 1 ? "s" : ""} the core's tokens for all ${total} theme × radius combinations${tail}`),
     el("pre", {}, bad.length ? bad.map(([k, v]) => k + "\n  " + v.join("\n  ")).join("\n")
-      : "Every fixture theme, at every radius, dumps byte-identical canonical JSON from each binding and the core (omarchy-theme)."
+      : "Every fixture theme, at every radius, dumps byte-identical canonical JSON from each binding and the core (sigmaos-theme)."
         + (DATA.skipped.length ? "\n\nSkipped here: " + DATA.skipped.map(s => `${s.title} (${s.why})`).join(", ") : "")));
 }
 

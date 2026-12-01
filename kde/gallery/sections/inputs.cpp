@@ -1,6 +1,6 @@
 #include "gallery.h"
 
-using namespace Omarchy;
+using namespace SigmaOS;
 
 namespace {
 
@@ -10,7 +10,7 @@ void build(Column *body, QWidget *parent) {
   search->setPlaceholderText(QStringLiteral("Search…"));
   search->setFixedWidth(220);
   r->addWidget(search);
-  auto *text = new TextField(QStringLiteral("Omarchy"));
+  auto *text = new TextField(QStringLiteral("SigmaOS"));
   text->setFixedWidth(220);
   r->addWidget(text);
   auto *hovered = new TextField(QStringLiteral("Hovered"));

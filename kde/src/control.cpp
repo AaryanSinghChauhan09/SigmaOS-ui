@@ -1,10 +1,10 @@
-#include "Omarchy/Control.h"
+#include "SigmaOS/Control.h"
 
 #include <QEnterEvent>
 #include <QMouseEvent>
 #include <cmath>
 
-namespace Omarchy {
+namespace SigmaOS {
 
 const Tokens &shown() { return Theme::instance()->shown(); }
 
@@ -104,4 +104,4 @@ void Control::changeEvent(QEvent *e) {
   if (e->type() == QEvent::EnabledChange) update();
 }
 
-}  // namespace Omarchy
+}  // namespace SigmaOS

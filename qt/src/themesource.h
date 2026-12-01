@@ -11,23 +11,23 @@ class QQmlEngine;
 class QJSEngine;
 
 // Everything the QML theme singletons read from outside the process, kept current without
-// polling. This replaces the Omarchy shell's FileView / Process / Hyprland pieces:
+// polling. This replaces the SigmaOS shell's FileView / Process / Hyprland pieces:
 //
 // - colors.toml and shell.toml from the current theme. A theme switch swaps
-//   ~/.local/state/omarchy/current/theme as a whole directory and then rewrites theme.name, so
+//   ~/.local/state/sigmaos/current/theme as a whole directory and then rewrites theme.name, so
 //   current/ is watched; the files are watched too, for edits made in place.
-// - ~/.config/omarchy/shell.toml, the user's override (`omarchy display text size`, or edited by
+// - ~/.config/sigmaos/shell.toml, the user's override (`sigmaos display text size`, or edited by
 //   hand), watched through its directory and as a file.
 // - Hyprland's decoration:rounding, general:gaps_out, animations:enabled and general:border_size,
 //   asked over the instance socket and re-asked on `configreloaded` from socket2.
-// - The family fontconfig's `monospace` alias resolves to (`omarchy font set`).
-// - ~/.config/omarchy/language, the display language (`omarchy language`).
+// - The family fontconfig's `monospace` alias resolves to (`sigmaos font set`).
+// - ~/.config/sigmaos/language, the display language (`sigmaos language`).
 // - icons.theme from the current theme, the icon theme it names (IconLookup searches it). The
 //   theme directory itself is watched too, re-armed after every change, so an edit inside it
 //   is seen as well as a switch.
 //
-// OMARCHY_UI_THEME_DIR, OMARCHY_UI_ROUNDING, OMARCHY_UI_GAPS_OUT, OMARCHY_UI_REDUCE_MOTION,
-// OMARCHY_UI_FONT_FAMILY and OMARCHY_UI_ICON_THEME pin any of these for reviews and tests
+// SIGMAOS_UI_THEME_DIR, SIGMAOS_UI_ROUNDING, SIGMAOS_UI_GAPS_OUT, SIGMAOS_UI_REDUCE_MOTION,
+// SIGMAOS_UI_FONT_FAMILY and SIGMAOS_UI_ICON_THEME pin any of these for reviews and tests
 // (spec/tokens.md).
 class ThemeSource : public QObject {
   Q_OBJECT
@@ -70,7 +70,7 @@ public:
   // Re-read everything now. Changes arrive on their own; this is for tests.
   Q_INVOKABLE void reload();
 
-  // Tokens.qml hands each resolved token set to OmarchyUi::Theme, the C++ changed hook: the
+  // Tokens.qml hands each resolved token set to SigmaOSUi::Theme, the C++ changed hook: the
   // initial load (`change` false), then each real change.
   Q_INVOKABLE void publishTokens(const QJsonObject &tokens, int revision, bool change);
 

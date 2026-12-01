@@ -1,7 +1,7 @@
 //! The `color` section (spec/gallery.md).
 
-use omarchy_gpui::gpui::{prelude::*, *};
-use omarchy_gpui::ui::{ColorPicker, Hsva};
+use sigmaos_gpui::gpui::{prelude::*, *};
+use sigmaos_gpui::ui::{ColorPicker, Hsva};
 
 use crate::Gallery;
 

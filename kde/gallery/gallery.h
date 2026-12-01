@@ -3,13 +3,13 @@
 // The gallery's sections (spec/gallery.md): each builds its specimens into `body`, a Column
 // xxl apart, under the section header the gallery draws. One file per section in sections/.
 
-#include <Omarchy/Widgets.h>
+#include <SigmaOS/Widgets.h>
 #include <QPainter>
 #include <functional>
 
 namespace Gallery {
 
-using Build = void (*)(Omarchy::Column *body, QWidget *parent);
+using Build = void (*)(SigmaOS::Column *body, QWidget *parent);
 
 struct Section {
   const char *name;
@@ -26,9 +26,9 @@ struct Register {
 };
 
 // A row of specimens `spacing` apart, added to `into`.
-Omarchy::Row *row(Omarchy::BoxLayout *into, QWidget *parent, int spacing, Qt::Alignment align = {});
+SigmaOS::Row *row(SigmaOS::BoxLayout *into, QWidget *parent, int spacing, Qt::Alignment align = {});
 // A nested column.
-Omarchy::Column *column(Omarchy::BoxLayout *into, QWidget *parent, int spacing, Qt::Alignment align = {});
+SigmaOS::Column *column(SigmaOS::BoxLayout *into, QWidget *parent, int spacing, Qt::Alignment align = {});
 // A Nerd Font glyph by codepoint.
 QString glyph(uint cp);
 // A widget of a fixed size drawn by `paint` (with the colors on screen), for specimens that

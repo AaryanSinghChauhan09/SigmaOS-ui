@@ -1,12 +1,12 @@
 import QtQuick
 import QtQuick.Layouts
-import Omarchy.Theme
-import Omarchy.Theme as Commons
+import SigmaOS.Theme
+import SigmaOS.Theme as Commons
 
 Window {
   id: window
 
-  title: "Omarchy UI · Qt"
+  title: "SigmaOS UI · Qt"
   width: gallery.width
   height: Math.max(200, page.implicitHeight + Style.spacing.panelPadding * 2)
   visible: true

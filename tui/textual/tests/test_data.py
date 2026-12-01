@@ -7,7 +7,7 @@ import unittest
 
 from support import gallery, posted
 
-from omarchy_textual.widgets.data import Calendar, Date, Sidebar, SplitView, Table, Tree
+from sigmaos_textual.widgets.data import Calendar, Date, Sidebar, SplitView, Table, Tree
 
 
 async def tab_order(app, pilot, n: int) -> list[str]:
@@ -78,7 +78,7 @@ class Layout(unittest.IsolatedAsyncioTestCase):
 
 
 def Calendar_first(y: int, m: int) -> Date:
-    from omarchy_textual.cells.data import Calendar as Cells
+    from sigmaos_textual.cells.data import Calendar as Cells
 
     return Cells.first_cell(y, m)
 

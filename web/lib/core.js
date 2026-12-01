@@ -1,4 +1,4 @@
-// The core, from Node: find the omarchy-theme CLI, read its state, follow its stream, look icons up.
+// The core, from Node: find the sigmaos-theme CLI, read its state, follow its stream, look icons up.
 // Shared by the Electron main process (electron/main.js), the dev helper (dev/serve.js), the
 // gallery and the tests. Never resolves a token itself.
 
@@ -12,19 +12,19 @@ const here = dirname(fileURLToPath(import.meta.url));
 /** This checkout's root (web/lib/../..), for the repo build of the CLI. */
 export const REPO = resolve(here, "../..");
 
-/** The omarchy-theme CLI: $OMARCHY_THEME_BIN, else on PATH, else this checkout's build. */
+/** The sigmaos-theme CLI: $SIGMAOS_THEME_BIN, else on PATH, else this checkout's build. */
 export function findThemeBin(env = process.env) {
-  if (env.OMARCHY_THEME_BIN) return env.OMARCHY_THEME_BIN;
+  if (env.SIGMAOS_THEME_BIN) return env.SIGMAOS_THEME_BIN;
   for (const dir of String(env.PATH || "").split(delimiter)) {
     if (!dir) continue;
-    const p = join(dir, "omarchy-theme");
+    const p = join(dir, "sigmaos-theme");
     if (existsSync(p)) return p;
   }
-  for (const p of [join(REPO, "target/release/omarchy-theme"), join(REPO, "target/debug/omarchy-theme")]) {
+  for (const p of [join(REPO, "target/release/sigmaos-theme"), join(REPO, "target/debug/sigmaos-theme")]) {
     if (existsSync(p)) return p;
   }
   throw new Error(
-    "omarchy-theme not found: install the omarchy-ui package, put it on PATH, or set OMARCHY_THEME_BIN",
+    "sigmaos-theme not found: install the sigmaos-ui package, put it on PATH, or set SIGMAOS_THEME_BIN",
   );
 }
 
@@ -34,7 +34,7 @@ export function readState({ bin = findThemeBin(), env = process.env } = {}) {
 }
 
 /**
- * Follow `omarchy-theme --watch --state`: `onState(state, isChange)` for the first line (not a
+ * Follow `sigmaos-theme --watch --state`: `onState(state, isChange)` for the first line (not a
  * change) and every later one (a change, coalesced and deduplicated by the core). Returns
  * { child, stop }.
  */

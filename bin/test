@@ -12,9 +12,9 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 fail=0
 
-# The core: omarchy-theme (resolver, CLI, the live-switch test in tests/live_switch.rs) and the
+# The core: sigmaos-theme (resolver, CLI, the live-switch test in tests/live_switch.rs) and the
 # C library crate.
-core_tests="$(cargo test -q --manifest-path "$ROOT/Cargo.toml" -p omarchy-theme -p omarchy-theme-ffi 2>&1)" || fail=1
+core_tests="$(cargo test -q --manifest-path "$ROOT/Cargo.toml" -p sigmaos-theme -p sigmaos-theme-ffi 2>&1)" || fail=1
 grep -E "^test result|FAILED|panicked|^error" <<<"$core_tests" | sed 's/^/core: /' || true
 "$ROOT/bin/build" >/dev/null
 
@@ -23,13 +23,13 @@ grep -E "^test result|FAILED|panicked|^error" <<<"$core_tests" | sed 's/^/core: 
 if command -v cc >/dev/null && command -v pkg-config >/dev/null; then
   icons="$ROOT/fixtures/icons"
   mkdir -p "$ROOT/build/ffi-test"
-  if cc -Wall -Wextra -Werror -o "$ROOT/build/ffi-test/live" "$ROOT/crates/omarchy-theme-ffi/tests/live.c" \
-    $(PKG_CONFIG_PATH="$ROOT/build/ffi/lib/pkgconfig" pkg-config --cflags --libs omarchy-theme) -lpthread; then
-    OMARCHY_UI_ICON_DIRS="$icons/local:$icons/system:$icons/pixmaps" OMARCHY_UI_ICON_THEME=Fixture-Accent \
+  if cc -Wall -Wextra -Werror -o "$ROOT/build/ffi-test/live" "$ROOT/crates/sigmaos-theme-ffi/tests/live.c" \
+    $(PKG_CONFIG_PATH="$ROOT/build/ffi/lib/pkgconfig" pkg-config --cflags --libs sigmaos-theme) -lpthread; then
+    SIGMAOS_UI_ICON_DIRS="$icons/local:$icons/system:$icons/pixmaps" SIGMAOS_UI_ICON_THEME=Fixture-Accent \
       LD_LIBRARY_PATH="$ROOT/build/ffi/lib" "$ROOT/tools/live/run" "$ROOT/build/ffi-test/live" 2>&1 | sed 's/^c library: /core: c library: /' ||
       fail=1
   else
-    echo "core: c library: the test didn't build against omarchy-theme.pc"
+    echo "core: c library: the test didn't build against sigmaos-theme.pc"
     fail=1
   fi
 else

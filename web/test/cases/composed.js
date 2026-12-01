@@ -10,7 +10,7 @@ const ALL = [
 ];
 
 async function make(t, query = "") {
-  await t.mount(`<omarchy-search-list id="s" style="width: 360px; height: 300px" show-detail></omarchy-search-list>`);
+  await t.mount(`<sigmaos-search-list id="s" style="width: 360px; height: 300px" show-detail></sigmaos-search-list>`);
   await t.eval(`(() => {
     const s = document.getElementById("s"), all = ${JSON.stringify(ALL)};
     const filter = () => (s.items = all.filter((i) => s.matches(i.title, s.query)));
@@ -26,7 +26,7 @@ async function make(t, query = "") {
 const q = (t) => t.prop("#s", "query");
 const idx = (t) => t.prop("#s", "cursorIndex");
 const titles = (t) => t.eval(`document.getElementById("s").items.map((i) => i.title)`);
-const fired = async (t, type) => (await t.events()).filter((e) => e[0] === "omarchy-search-list" && e[1] === type);
+const fired = async (t, type) => (await t.events()).filter((e) => e[0] === "sigmaos-search-list" && e[1] === type);
 
 export const tests = {
   async search_typing_filters(t) {
@@ -113,14 +113,14 @@ export const tests = {
     t.assert.equal(await idx(t), -1);
     await t.key("Enter");
     t.assert.equal((await fired(t, "activate")).length, 0, "Return with no rows does nothing");
-    const expected = (await t.eval(`omarchy.string("common.noMatchesFor", "", "zzz")`));
+    const expected = (await t.eval(`sigmaos.string("common.noMatchesFor", "", "zzz")`));
     t.assert.ok(expected.includes("zzz"));
-    t.assert.equal(await t.eval(`__q("#s >>> omarchy-empty-state >>> .title").textContent`), expected);
+    t.assert.equal(await t.eval(`__q("#s >>> sigmaos-empty-state >>> .title").textContent`), expected);
   },
 
   async search_click_activates_the_row(t) {
     await make(t, "term");
-    await t.click(`#s >>> omarchy-list-row[data-index="1"]`);
+    await t.click(`#s >>> sigmaos-list-row[data-index="1"]`);
     const a = await fired(t, "activate");
     t.assert.equal(a.length, 1);
     t.assert.equal(a[0][2].index, 1);

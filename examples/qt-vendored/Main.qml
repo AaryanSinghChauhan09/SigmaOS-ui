@@ -1,10 +1,10 @@
-// The app's window: a tiny Omarchy panel. The kit comes from qrc (qt/omarchy-ui.pri), so this
+// The app's window: a tiny SigmaOS panel. The kit comes from qrc (qt/sigmaos-ui.pri), so this
 // file is the same as examples/qt-installed/main.qml, which gets it from the installed modules.
 
 import QtQuick
 import QtQuick.Layouts
-import Omarchy.Theme as Theme
-import Omarchy.Ui as O
+import SigmaOS.Theme as Theme
+import SigmaOS.Ui as O
 
 Window {
   id: root

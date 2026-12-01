@@ -10,11 +10,11 @@
 #include <QRegularExpression>
 #include <cmath>
 
-#include "Omarchy/Editing.h"
-#include "Omarchy/Inputs.h"
-#include "Omarchy/Paint.h"
+#include "SigmaOS/Editing.h"
+#include "SigmaOS/Inputs.h"
+#include "SigmaOS/Paint.h"
 
-namespace Omarchy {
+namespace SigmaOS {
 
 static qreal jsRound(qreal v) { return std::floor(v + 0.5); }
 
@@ -197,8 +197,8 @@ void ColorPicker::sync() {
 }
 
 void ColorPicker::reloadPalette() {
-  QString dir = qEnvironmentVariable("OMARCHY_UI_THEME_DIR");
-  if (dir.isEmpty()) dir = QDir::homePath() + QStringLiteral("/.local/state/omarchy/current/theme");
+  QString dir = qEnvironmentVariable("SIGMAOS_UI_THEME_DIR");
+  if (dir.isEmpty()) dir = QDir::homePath() + QStringLiteral("/.local/state/sigmaos/current/theme");
   QFile f(dir + QStringLiteral("/colors.toml"));
   QHash<QString, QString> named;
   if (f.open(QIODevice::ReadOnly)) {
@@ -379,4 +379,4 @@ void ColorPicker::paintEvent(QPaintEvent *) {
   }
 }
 
-}  // namespace Omarchy
+}  // namespace SigmaOS

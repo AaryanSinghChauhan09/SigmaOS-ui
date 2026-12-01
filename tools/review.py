@@ -4,7 +4,7 @@ themes and roundings, check token parity with the core, diff each binding agains
 (Qt), and write a comparison page. Driven by bin/review; see its --help.
 
 Terminal bindings ("family": "terminal", spec/terminal.md) are a second family: each section is
-an ANSI snapshot at TERMINAL_COLS columns, rendered to PNG by one rasterizer (omarchy-ansi) and
+an ANSI snapshot at TERMINAL_COLS columns, rendered to PNG by one rasterizer (sigmaos-ansi) and
 diffed cell by cell and pixel by pixel against the terminal reference (Ratatui), never against Qt;
 the page shows Qt beside them only to eyeball."""
 
@@ -22,7 +22,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import bindings as registry  # noqa: E402
 
 ROOT = registry.ROOT
-ANSI = ROOT / "target/release/omarchy-ansi"
+ANSI = ROOT / "target/release/sigmaos-ansi"
 DEFAULT_THEMES = ["live", "tokyo-night", "catppuccin-latte", "gruvbox", "rose-pine", "retro-82"]
 
 
@@ -62,7 +62,7 @@ def ansi(*args, env):
 
 def render_term(section, out, term, has, env):
     """The terminal family: the reference snaps at TERMINAL_COLS and sizes its rows; every other
-    terminal binding snaps at the reference's cells and is diffed against it, by cells (omarchy-ansi
+    terminal binding snaps at the reference's cells and is diffed against it, by cells (sigmaos-ansi
     diff) and by pixels (the same compare as the GUI, on PNGs from the same rasterizer)."""
     ref = term[0]
     res = {"images": {}, "diffs": {}, "errors": {}, "missing": []}
@@ -82,7 +82,7 @@ def render_term(section, out, term, has, env):
     ref_png = out / f"{ref.name}.png"
     p = ansi("png", ref_ans, ref_png, "--scale", 2, env=env)
     if p.returncode != 0 or not ref_png.exists():
-        res["errors"][ref.name] = p.stderr.strip()[-400:] or "omarchy-ansi png failed"
+        res["errors"][ref.name] = p.stderr.strip()[-400:] or "sigmaos-ansi png failed"
         return res
     w, h = png_size(ref_png)
     res.update(w=w // 2, h=h // 2, cols=cols, rows=rows)
@@ -103,7 +103,7 @@ def render_term(section, out, term, has, env):
         png = out / f"{b.name}.png"
         p = ansi("png", ans, png, "--scale", 2, env=env)
         if p.returncode != 0 or not png.exists():
-            res["errors"][b.name] = p.stderr.strip()[-400:] or "omarchy-ansi png failed"
+            res["errors"][b.name] = p.stderr.strip()[-400:] or "sigmaos-ansi png failed"
             continue
         res["images"][b.name] = png.name
         cells_png = out / f"diffcells-{b.name}.png"
@@ -242,7 +242,7 @@ def main():
 
     live_name = ""
     try:
-        live_name = (Path.home() / ".local/state/omarchy/current/theme.name").read_text().strip()
+        live_name = (Path.home() / ".local/state/sigmaos/current/theme.name").read_text().strip()
     except OSError:
         pass
     data = {

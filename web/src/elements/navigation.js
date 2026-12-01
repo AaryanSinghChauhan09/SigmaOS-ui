@@ -1,9 +1,9 @@
 // Navigation (spec/components/navigation.md): Menu, MenuItem, MenuSection, MenuSeparator,
 // ContextMenu, Keycap, KeyCombo, ShortcutSheet, Toolbar, ToolbarSeparator, Tabs, IconRail. Drawn as
-// qt/qml/Omarchy/Ui draws them (Menu.qml, MenuItem.qml, Keycap.qml, Toolbar.qml, Tabs.qml,
+// qt/qml/SigmaOS/Ui draws them (Menu.qml, MenuItem.qml, Keycap.qml, Toolbar.qml, Tabs.qml,
 // IconRail.qml, …): the same metrics, states, keys and strings.
 
-import { OmarchyElement, esc, readingKey, surfaceBorder } from "./base.js";
+import { SigmaOSElement, esc, readingKey, surfaceBorder } from "./base.js";
 import { LOOK_CSS, space } from "./looks.js";
 import { isOpen } from "./popup.js";
 
@@ -20,7 +20,7 @@ const OG_CSS = `
 }`;
 
 /** `--f` / `--l` for a font token (`icon`, `caption`, `icon-large`, …). */
-const ogFont = (token) => `--f: var(--omarchy-font-${token}); --l: var(--omarchy-line-${token}, normal);`;
+const ogFont = (token) => `--f: var(--sigmaos-font-${token}); --l: var(--sigmaos-line-${token}, normal);`;
 
 const inkCanvas = typeof document !== "undefined" ? document.createElement("canvas").getContext("2d") : null;
 const inkCache = new Map();
@@ -51,7 +51,7 @@ function inkCenter(span) {
 function advance(el, text, token) {
   if (!inkCanvas || !el.isConnected) return 0;
   const cs = getComputedStyle(el);
-  const size = parseFloat(cs.getPropertyValue(`--omarchy-font-${token}`)) || 10;
+  const size = parseFloat(cs.getPropertyValue(`--sigmaos-font-${token}`)) || 10;
   inkCanvas.font = `${size}px ${cs.fontFamily}`;
   return Math.ceil(inkCanvas.measureText(text).width - 1e-6);
 }
@@ -98,12 +98,12 @@ export function splitCombo(combo) {
   return out;
 }
 
-export class Keycap extends OmarchyElement {
+export class Keycap extends SigmaOSElement {
   static props = { key: ["string", ""], foreground: ["string", null] };
   static css = `${LOOK_CSS}${OG_CSS}
 :host { display: inline-block; vertical-align: middle; position: relative; flex: none;
-  height: ${space(18)}; min-width: ${space(18)}; color: var(--ink, var(--omarchy-foreground)); }
-.box { position: absolute; inset: 0; border-radius: var(--omarchy-radius-small); transition: none; }
+  height: ${space(18)}; min-width: ${space(18)}; color: var(--ink, var(--sigmaos-foreground)); }
+.box { position: absolute; inset: 0; border-radius: var(--sigmaos-radius-small); transition: none; }
 .og { position: absolute; inset: 0; ${ogFont("caption")} }
 `;
   setup() {
@@ -121,20 +121,20 @@ export class Keycap extends OmarchyElement {
     box.classList.toggle("ink", !!this.foreground);
     const cs = getComputedStyle(box);
     const borders = (parseFloat(cs.borderLeftWidth) || 0) + (parseFloat(cs.borderRightWidth) || 0);
-    const w = advance(this, this.label, "caption") + 2 * px(this, "--omarchy-space-sm") + borders;
+    const w = advance(this, this.label, "caption") + 2 * px(this, "--sigmaos-space-sm") + borders;
     this.style.width = `${Math.max(this.offsetHeight || 18, w)}px`;
     inkCenter(span);
   }
 }
 
-export class KeyCombo extends OmarchyElement {
+export class KeyCombo extends SigmaOSElement {
   static props = { keys: ["string", ""] };
-  static css = `:host { display: inline-flex; align-items: flex-start; gap: var(--omarchy-space-xxs); vertical-align: middle; flex: none; }`;
+  static css = `:host { display: inline-flex; align-items: flex-start; gap: var(--sigmaos-space-xxs); vertical-align: middle; flex: none; }`;
   update() {
     const keys = splitCombo(this.keys);
     if (this._rendered !== this.keys) {
       this._rendered = this.keys;
-      this.shadowRoot.innerHTML = keys.map((k) => `<omarchy-keycap key="${esc(k)}"></omarchy-keycap>`).join("");
+      this.shadowRoot.innerHTML = keys.map((k) => `<sigmaos-keycap key="${esc(k)}"></sigmaos-keycap>`).join("");
     }
     this.setAttribute("aria-label", keys.join("+"));
   }
@@ -143,14 +143,14 @@ export class KeyCombo extends OmarchyElement {
 // ---------------------------------------------------------------------------------------------
 // ShortcutSheet: groups filling `columns` columns, left to right in turn.
 
-export class ShortcutSheet extends OmarchyElement {
+export class ShortcutSheet extends SigmaOSElement {
   static props = { groups: ["json", () => []], columns: ["number", 2] };
   static css = `
-:host { display: flex; align-items: flex-start; gap: calc(var(--omarchy-space-panel-gap) * 2); }
-.column { display: flex; flex-direction: column; align-items: flex-start; gap: var(--omarchy-space-panel-gap); }
-.group { display: flex; flex-direction: column; align-items: flex-start; gap: var(--omarchy-space-md); }
-.grid { display: grid; grid-template-columns: max-content max-content; column-gap: var(--omarchy-space-xxl); row-gap: var(--omarchy-space-md); align-items: center; justify-items: start; }
-.desc { font-size: var(--omarchy-font-body); line-height: var(--omarchy-line-body, normal); color: var(--omarchy-foreground); white-space: pre; }
+:host { display: flex; align-items: flex-start; gap: calc(var(--sigmaos-space-panel-gap) * 2); }
+.column { display: flex; flex-direction: column; align-items: flex-start; gap: var(--sigmaos-space-panel-gap); }
+.group { display: flex; flex-direction: column; align-items: flex-start; gap: var(--sigmaos-space-md); }
+.grid { display: grid; grid-template-columns: max-content max-content; column-gap: var(--sigmaos-space-xxl); row-gap: var(--sigmaos-space-md); align-items: center; justify-items: start; }
+.desc { font-size: var(--sigmaos-font-body); line-height: var(--sigmaos-line-body, normal); color: var(--sigmaos-foreground); white-space: pre; }
 `;
   update() {
     const groups = this.groups || [];
@@ -160,9 +160,9 @@ export class ShortcutSheet extends OmarchyElement {
       html += `<div class="column">`;
       groups.forEach((g, i) => {
         if (i % this.columns !== c) return;
-        html += `<div class="group"><omarchy-section-header text="${esc(g.title || "")}"></omarchy-section-header><div class="grid">`;
+        html += `<div class="group"><sigmaos-section-header text="${esc(g.title || "")}"></sigmaos-section-header><div class="grid">`;
         for (const [combo, desc] of g.keys || []) {
-          html += `<omarchy-key-combo keys="${esc(combo)}"></omarchy-key-combo><span class="desc">${esc(desc)}</span>`;
+          html += `<sigmaos-key-combo keys="${esc(combo)}"></sigmaos-key-combo><span class="desc">${esc(desc)}</span>`;
         }
         html += `</div></div>`;
       });
@@ -178,7 +178,7 @@ export class ShortcutSheet extends OmarchyElement {
 // ---------------------------------------------------------------------------------------------
 // Menu, MenuItem, MenuSeparator, MenuSection, ContextMenu
 
-export class MenuItem extends OmarchyElement {
+export class MenuItem extends SigmaOSElement {
   static props = {
     text: ["string", ""],
     icon: ["string", ""],
@@ -196,26 +196,26 @@ export class MenuItem extends OmarchyElement {
 :host([hidden]) { display: none; }
 .row {
   position: relative; display: flex; align-items: center;
-  height: var(--omarchy-space-popup-row-height); padding: 0 var(--omarchy-space-control-padding-x);
-  border-radius: var(--omarchy-radius-small); cursor: pointer; color: var(--ink);
+  height: var(--sigmaos-space-popup-row-height); padding: 0 var(--sigmaos-space-control-padding-x);
+  border-radius: var(--sigmaos-radius-small); cursor: pointer; color: var(--ink);
   --ink: var(--sigmaos-menu-text);
-  transition: background-color var(--omarchy-motion-fast);
+  transition: background-color var(--sigmaos-motion-fast);
 }
 .row.hot { background: var(--sigmaos-menu-selected-background); --ink: var(--sigmaos-menu-selected-text); }
-.row.down { background: var(--omarchy-control-pressed-fill); --ink: var(--sigmaos-menu-selected-text); }
-:host([destructive]) .row { --ink: var(--omarchy-urgent); }
-:host([disabled]) .row { --ink: var(--omarchy-text-faint); cursor: default; }
-.icon { width: var(--omarchy-font-icon); height: 100%; margin-right: var(--omarchy-space-control-gap); ${ogFont("icon")} }
+.row.down { background: var(--sigmaos-control-pressed-fill); --ink: var(--sigmaos-menu-selected-text); }
+:host([destructive]) .row { --ink: var(--sigmaos-urgent); }
+:host([disabled]) .row { --ink: var(--sigmaos-text-faint); cursor: default; }
+.icon { width: var(--sigmaos-font-icon); height: 100%; margin-right: var(--sigmaos-space-control-gap); ${ogFont("icon")} }
 :host(:not([reserve-icon])) .icon { display: none; }
-.label { flex: none; font-size: var(--omarchy-font-body); line-height: var(--omarchy-line-body, normal); white-space: pre; }
+.label { flex: none; font-size: var(--sigmaos-font-body); line-height: var(--sigmaos-line-body, normal); white-space: pre; }
 .space { flex: 1; min-width: 0; }
-.hint { flex: none; margin-left: var(--omarchy-space-huge); font-size: var(--omarchy-font-body-small); line-height: var(--omarchy-line-body-small, normal); white-space: pre; color: var(--omarchy-text-dim); }
-:host([disabled]) .hint { color: var(--omarchy-text-faint); }
+.hint { flex: none; margin-left: var(--sigmaos-space-huge); font-size: var(--sigmaos-font-body-small); line-height: var(--sigmaos-line-body-small, normal); white-space: pre; color: var(--sigmaos-text-dim); }
+:host([disabled]) .hint { color: var(--sigmaos-text-faint); }
 .hint:empty { display: none; }
-.mark { width: var(--omarchy-font-icon); height: 100%; margin-left: var(--omarchy-space-control-gap); color: var(--omarchy-text-dim); ${ogFont("icon-small")} }
-.mark.check { color: var(--omarchy-accent); ${ogFont("body")} }
-.mark.dot { color: var(--omarchy-accent); ${ogFont("caption")} }
-:host([disabled]) .mark { color: var(--omarchy-text-faint); }
+.mark { width: var(--sigmaos-font-icon); height: 100%; margin-left: var(--sigmaos-space-control-gap); color: var(--sigmaos-text-dim); ${ogFont("icon-small")} }
+.mark.check { color: var(--sigmaos-accent); ${ogFont("body")} }
+.mark.dot { color: var(--sigmaos-accent); ${ogFont("caption")} }
+:host([disabled]) .mark { color: var(--sigmaos-text-faint); }
 :host(:not([reserve-mark])) .mark { display: none; }
 .sub { display: contents; }
 `;
@@ -316,40 +316,40 @@ export class MenuItem extends OmarchyElement {
   }
 }
 
-export class MenuSeparator extends OmarchyElement {
+export class MenuSeparator extends SigmaOSElement {
   static css = `
-:host { display: block; position: relative; height: calc(var(--omarchy-space-sm) * 2 + 1px); }
-:host::after { content: ""; position: absolute; left: 0; right: 0; top: var(--omarchy-space-sm); height: 1px; background: var(--omarchy-track); }`;
+:host { display: block; position: relative; height: calc(var(--sigmaos-space-sm) * 2 + 1px); }
+:host::after { content: ""; position: absolute; left: 0; right: 0; top: var(--sigmaos-space-sm); height: 1px; background: var(--sigmaos-track); }`;
   setup() {
     this.setAttribute("role", "separator");
   }
 }
 
-export class MenuSection extends OmarchyElement {
+export class MenuSection extends SigmaOSElement {
   static props = { text: ["string", ""] };
   static css = `
 /* A flex row, not a line box: the header sits at its own height, with no strut of the menu's font
    under it (whose rounded ascent and descent differ between engines). */
-:host { display: flex; padding: var(--omarchy-space-sm) var(--omarchy-space-control-padding-x) var(--omarchy-space-xxs); }`;
+:host { display: flex; padding: var(--sigmaos-space-sm) var(--sigmaos-space-control-padding-x) var(--sigmaos-space-xxs); }`;
   setup() {
-    this.shadowRoot.innerHTML = `<omarchy-section-header></omarchy-section-header>`;
+    this.shadowRoot.innerHTML = `<sigmaos-section-header></sigmaos-section-header>`;
     this.setAttribute("role", "presentation");
   }
   update() {
-    this.$("omarchy-section-header").setAttribute("text", this.text);
+    this.$("sigmaos-section-header").setAttribute("text", this.text);
   }
 }
 
-export class Menu extends OmarchyElement {
+export class Menu extends SigmaOSElement {
   static props = { held: ["bool"], minimumWidth: ["number", 0], currentIndex: ["number", -1] };
   static css = `
 :host {
   box-sizing: border-box; display: inline-block; vertical-align: top; outline: none; position: relative;
   background: var(--sigmaos-menu-background); color: var(--sigmaos-menu-text);
   ${surfaceBorder("menu")}
-  border-radius: var(--omarchy-radius);
-  padding: var(--omarchy-space-sm);
-  font-family: var(--omarchy-font-family);
+  border-radius: var(--sigmaos-radius);
+  padding: var(--sigmaos-space-sm);
+  font-family: var(--sigmaos-font-family);
 }
 :host([popover]) { position: fixed; inset: auto; margin: 0; overflow: visible; }
 :host([popover]:not(:popover-open)) { display: none; }
@@ -413,7 +413,7 @@ export class Menu extends OmarchyElement {
     this.show();
     if (t) {
       const r = t.getBoundingClientRect();
-      this.place(r.left, r.bottom + px(this, "--omarchy-space-xs"));
+      this.place(r.left, r.bottom + px(this, "--sigmaos-space-xs"));
     }
   }
   /** Open at a point in the viewport, kept inside it. */
@@ -490,8 +490,8 @@ export class Menu extends OmarchyElement {
     this._openSub = sub;
     sub.show();
     const r = item.getBoundingClientRect();
-    const right = px(this, "--omarchy-space-sm") + (parseFloat(getComputedStyle(this).borderRightWidth) || 0);
-    const subTop = px(sub, "--omarchy-space-sm") + (parseFloat(getComputedStyle(sub).borderTopWidth) || 0);
+    const right = px(this, "--sigmaos-space-sm") + (parseFloat(getComputedStyle(this).borderRightWidth) || 0);
+    const subTop = px(sub, "--sigmaos-space-sm") + (parseFloat(getComputedStyle(sub).borderTopWidth) || 0);
     sub.place(r.right + right, r.top - subTop);
     sub.move(1);
   }
@@ -567,21 +567,21 @@ export class ContextMenu extends Menu {
 // ---------------------------------------------------------------------------------------------
 // Toolbar and ToolbarSeparator
 
-export class Toolbar extends OmarchyElement {
+export class Toolbar extends SigmaOSElement {
   static props = { overflow: ["bool"], overflowCursor: ["bool"], divided: ["string", "true"] };
   static css = `
-:host { display: block; position: relative; box-sizing: border-box; padding: var(--omarchy-space-sm); }
-:host(:not([divided="false"])) { padding-bottom: calc(var(--omarchy-space-sm) + 1px); }
+:host { display: block; position: relative; box-sizing: border-box; padding: var(--sigmaos-space-sm); }
+:host(:not([divided="false"])) { padding-bottom: calc(var(--sigmaos-space-sm) + 1px); }
 .bar { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; }
-.slot { display: flex; align-items: center; gap: var(--omarchy-space-xxs); }
+.slot { display: flex; align-items: center; gap: var(--sigmaos-space-xxs); }
 .leading { justify-self: start; }
 .end { justify-self: end; }
-.rule { position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--omarchy-track); }
+.rule { position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--sigmaos-track); }
 :host([divided="false"]) .rule { display: none; }
 ::slotted(*) { flex: none; }
 `;
   setup() {
-    this.shadowRoot.innerHTML = `<div class="bar"><div class="slot leading"><slot></slot></div><div class="slot center"><slot name="center"></slot></div><div class="slot end"><slot name="trailing"></slot><omarchy-icon-button class="more" icon="\u{F141}"></omarchy-icon-button></div></div><div class="rule"></div>`;
+    this.shadowRoot.innerHTML = `<div class="bar"><div class="slot leading"><slot></slot></div><div class="slot center"><slot name="center"></slot></div><div class="slot end"><slot name="trailing"></slot><sigmaos-icon-button class="more" icon="\u{F141}"></sigmaos-icon-button></div></div><div class="rule"></div>`;
     this.setAttribute("role", "toolbar");
     this.$(".more").addEventListener("click", (e) => {
       e.stopPropagation();
@@ -595,10 +595,10 @@ export class Toolbar extends OmarchyElement {
   }
 }
 
-export class ToolbarSeparator extends OmarchyElement {
+export class ToolbarSeparator extends SigmaOSElement {
   static css = `
-:host { display: block; position: relative; flex: none; width: calc(var(--omarchy-space-sm) * 2 + 1px); height: ${space(16)}; }
-:host::after { content: ""; position: absolute; top: 0; bottom: 0; left: var(--omarchy-space-sm); width: 1px; background: var(--omarchy-track); }`;
+:host { display: block; position: relative; flex: none; width: calc(var(--sigmaos-space-sm) * 2 + 1px); height: ${space(16)}; }
+:host::after { content: ""; position: absolute; top: 0; bottom: 0; left: var(--sigmaos-space-sm); width: 1px; background: var(--sigmaos-track); }`;
   setup() {
     this.setAttribute("role", "separator");
     this.setAttribute("aria-orientation", "vertical");
@@ -610,7 +610,7 @@ export class ToolbarSeparator extends OmarchyElement {
 
 /** The shared behavior: currentIndex / cursorIndex, `select(i)` (clamped; emits `activate` when it
  *  changes), click to choose, keys from `keymap`. */
-class Chooser extends OmarchyElement {
+class Chooser extends SigmaOSElement {
   static focusable = true;
   static props = { model: ["json", () => []], currentIndex: ["number", 0], cursorIndex: ["number", -1] };
   get count() {
@@ -659,19 +659,19 @@ class Chooser extends OmarchyElement {
 export class Tabs extends Chooser {
   static css = `
 :host { display: block; position: relative; outline: none; }
-.row { position: relative; display: inline-flex; gap: var(--omarchy-space-xxs); }
+.row { position: relative; display: inline-flex; gap: var(--sigmaos-space-xxs); }
 .tab {
-  flex: none; padding: var(--omarchy-space-control-padding-y) var(--omarchy-space-control-padding-x);
-  border-radius: var(--omarchy-radius-small); cursor: pointer; user-select: none; -webkit-user-select: none;
-  font-size: var(--omarchy-font-body); line-height: var(--omarchy-line-body, normal); white-space: pre;
-  color: var(--omarchy-text-dim); transition: background-color var(--omarchy-motion-fast);
+  flex: none; padding: var(--sigmaos-space-control-padding-y) var(--sigmaos-space-control-padding-x);
+  border-radius: var(--sigmaos-radius-small); cursor: pointer; user-select: none; -webkit-user-select: none;
+  font-size: var(--sigmaos-font-body); line-height: var(--sigmaos-line-body, normal); white-space: pre;
+  color: var(--sigmaos-text-dim); transition: background-color var(--sigmaos-motion-fast);
 }
-.tab:hover, .tab.hot { background: var(--omarchy-control-hover-fill); color: var(--omarchy-foreground); }
-.tab.down { background: var(--omarchy-control-pressed-fill); }
-.tab.sel { font-weight: bold; color: var(--omarchy-control-selected-text); }
-.rule { position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--omarchy-track); }
-.bar { position: absolute; bottom: 0; height: var(--omarchy-space-xxs); background: var(--omarchy-accent);
-  transition: left var(--omarchy-motion-press) var(--omarchy-ease-out), width var(--omarchy-motion-press) var(--omarchy-ease-out); }
+.tab:hover, .tab.hot { background: var(--sigmaos-control-hover-fill); color: var(--sigmaos-foreground); }
+.tab.down { background: var(--sigmaos-control-pressed-fill); }
+.tab.sel { font-weight: bold; color: var(--sigmaos-control-selected-text); }
+.rule { position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--sigmaos-track); }
+.bar { position: absolute; bottom: 0; height: var(--sigmaos-space-xxs); background: var(--sigmaos-accent);
+  transition: left var(--sigmaos-motion-press) var(--sigmaos-ease-out), width var(--sigmaos-motion-press) var(--sigmaos-ease-out); }
 `;
   setup() {
     this.shadowRoot.innerHTML = `<div class="rule"></div><div class="row"></div><div class="bar"></div>`;
@@ -710,20 +710,20 @@ export class Tabs extends Chooser {
 export class IconRail extends Chooser {
   static css = `${OG_CSS}
 :host {
-  --item: calc(var(--omarchy-space-control-height) + 2 * var(--omarchy-space-sm));
+  --item: calc(var(--sigmaos-space-control-height) + 2 * var(--sigmaos-space-sm));
   display: inline-block; position: relative; box-sizing: border-box; outline: none; vertical-align: top;
-  width: calc(var(--item) + 2 * var(--omarchy-space-sm) + 1px); padding: var(--omarchy-space-sm);
+  width: calc(var(--item) + 2 * var(--sigmaos-space-sm) + 1px); padding: var(--sigmaos-space-sm);
 }
-.column { display: flex; flex-direction: column; gap: var(--omarchy-space-sm); }
-.item { width: var(--item); height: var(--item); border-radius: var(--omarchy-radius); cursor: pointer;
-  color: var(--omarchy-text-dim); transition: background-color var(--omarchy-motion-fast); ${ogFont("icon-large")} }
-.item:hover, .item.hot { background: var(--omarchy-control-hover-fill); color: var(--omarchy-foreground); }
-.item.down { background: var(--omarchy-control-pressed-fill); }
-.item.sel { color: var(--omarchy-accent); }
-.rule { position: absolute; right: 0; top: 0; bottom: 0; width: 1px; background: var(--omarchy-track); }
-.bar { position: absolute; left: 0; width: var(--omarchy-space-xxs); height: var(--omarchy-font-icon-large);
-  border-radius: min(1px, var(--omarchy-radius)); background: var(--omarchy-accent);
-  transition: top var(--omarchy-motion-press) var(--omarchy-ease-out); }
+.column { display: flex; flex-direction: column; gap: var(--sigmaos-space-sm); }
+.item { width: var(--item); height: var(--item); border-radius: var(--sigmaos-radius); cursor: pointer;
+  color: var(--sigmaos-text-dim); transition: background-color var(--sigmaos-motion-fast); ${ogFont("icon-large")} }
+.item:hover, .item.hot { background: var(--sigmaos-control-hover-fill); color: var(--sigmaos-foreground); }
+.item.down { background: var(--sigmaos-control-pressed-fill); }
+.item.sel { color: var(--sigmaos-accent); }
+.rule { position: absolute; right: 0; top: 0; bottom: 0; width: 1px; background: var(--sigmaos-track); }
+.bar { position: absolute; left: 0; width: var(--sigmaos-space-xxs); height: var(--sigmaos-font-icon-large);
+  border-radius: min(1px, var(--sigmaos-radius)); background: var(--sigmaos-accent);
+  transition: top var(--sigmaos-motion-press) var(--sigmaos-ease-out); }
 `;
   setup() {
     this.shadowRoot.innerHTML = `<div class="rule"></div><div class="column"></div><div class="bar"></div>`;
@@ -737,7 +737,7 @@ export class IconRail extends Chooser {
     });
   }
   get itemSize() {
-    return px(this, "--omarchy-space-control-height") + 2 * px(this, "--omarchy-space-sm");
+    return px(this, "--sigmaos-space-control-height") + 2 * px(this, "--sigmaos-space-sm");
   }
   update() {
     const col = this.$(".column");
@@ -760,23 +760,23 @@ export class IconRail extends Chooser {
     const cur = els[this.currentIndex];
     bar.hidden = !cur;
     if (cur) {
-      const h = px(this, "--omarchy-font-icon-large");
+      const h = px(this, "--sigmaos-font-icon-large");
       bar.style.top = `${cur.offsetTop + Math.round((cur.offsetHeight - h) / 2)}px`;
     }
   }
 }
 
 export const elements = {
-  "omarchy-keycap": Keycap,
-  "omarchy-key-combo": KeyCombo,
-  "omarchy-shortcut-sheet": ShortcutSheet,
+  "sigmaos-keycap": Keycap,
+  "sigmaos-key-combo": KeyCombo,
+  "sigmaos-shortcut-sheet": ShortcutSheet,
   "sigmaos-menu-item": MenuItem,
   "sigmaos-menu-separator": MenuSeparator,
   "sigmaos-menu-section": MenuSection,
   "sigmaos-menu": Menu,
-  "omarchy-context-menu": ContextMenu,
-  "omarchy-toolbar": Toolbar,
-  "omarchy-toolbar-separator": ToolbarSeparator,
-  "omarchy-tabs": Tabs,
-  "omarchy-icon-rail": IconRail,
+  "sigmaos-context-menu": ContextMenu,
+  "sigmaos-toolbar": Toolbar,
+  "sigmaos-toolbar-separator": ToolbarSeparator,
+  "sigmaos-tabs": Tabs,
+  "sigmaos-icon-rail": IconRail,
 };

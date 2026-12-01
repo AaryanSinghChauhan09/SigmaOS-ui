@@ -1,13 +1,13 @@
-#include "Omarchy/Button.h"
+#include "SigmaOS/Button.h"
 
 #include <QKeyEvent>
 #include <QPainter>
 #include <cmath>
 
-#include "Omarchy/Layout.h"
-#include "Omarchy/Paint.h"
+#include "SigmaOS/Layout.h"
+#include "SigmaOS/Paint.h"
 
-namespace Omarchy {
+namespace SigmaOS {
 
 static bool isActivateKey(const QKeyEvent *e) {
   return e->key() == Qt::Key_Return || e->key() == Qt::Key_Enter || e->key() == Qt::Key_Space;
@@ -424,4 +424,4 @@ void ButtonGroup::keyPressEvent(QKeyEvent *e) {
   refresh();
 }
 
-}  // namespace Omarchy
+}  // namespace SigmaOS

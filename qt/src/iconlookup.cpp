@@ -52,7 +52,7 @@ IconLookup *IconLookup::instance() {
 IconLookup *IconLookup::create(QQmlEngine *, QJSEngine *) { return instance(); }
 
 QStringList IconLookup::searchDirs() {
-  const QString pinned = qEnvironmentVariable("OMARCHY_UI_ICON_DIRS").trimmed();
+  const QString pinned = qEnvironmentVariable("SIGMAOS_UI_ICON_DIRS").trimmed();
   if (!pinned.isEmpty()) return pinned.split(QLatin1Char(':'), Qt::SkipEmptyParts);
 
   const QString home = QDir::homePath();

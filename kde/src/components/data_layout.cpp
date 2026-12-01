@@ -7,11 +7,11 @@
 #include <QSplitterHandle>
 #include <cmath>
 
-#include "Omarchy/Button.h"
-#include "Omarchy/Data.h"
-#include "Omarchy/Paint.h"
+#include "SigmaOS/Button.h"
+#include "SigmaOS/Data.h"
+#include "SigmaOS/Paint.h"
 
-namespace Omarchy {
+namespace SigmaOS {
 
 namespace {
 
@@ -520,4 +520,4 @@ void Calendar::paintEvent(QPaintEvent *) {
   }
 }
 
-}  // namespace Omarchy
+}  // namespace SigmaOS

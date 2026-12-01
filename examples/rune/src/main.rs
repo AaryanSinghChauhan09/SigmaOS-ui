@@ -1,11 +1,11 @@
-//! A tiny Omarchy panel in Rune, following the live theme.
+//! A tiny SigmaOS panel in Rune, following the live theme.
 //!
 //!   cargo run --release                         a window; switch themes while it runs
 //!   cargo run --release -- --snap out.png       render once, headless (Rune's tooling)
 
-use omarchy_rune::rune::{AppSpec, Cx, El, col, row};
-use omarchy_rune::{Theme, Themed};
-use omarchy_rune::ui::{Button, Heading, HeadingLevel, ListRow, Pane, Toggle, Tone};
+use sigmaos_rune::rune::{AppSpec, Cx, El, col, row};
+use sigmaos_rune::{Theme, Themed};
+use sigmaos_rune::ui::{Button, Heading, HeadingLevel, ListRow, Pane, Toggle, Tone};
 
 const WIDTH: f32 = 400.0;
 
@@ -14,7 +14,7 @@ struct App {
     wifi: bool,
 }
 
-// Where the theme lives, so omarchy_rune::run can follow the desktop for the app.
+// Where the theme lives, so sigmaos_rune::run can follow the desktop for the app.
 impl Themed for App {
     fn theme(&self) -> &Theme {
         &self.theme
@@ -55,6 +55,6 @@ fn init() -> App {
 
 fn main() {
     // rune::run with the theme followed: colors fade, rounding and fonts switch, on every
-    // `omarchy theme set`, font change, text size change and Hyprland reload.
-    omarchy_rune::run(AppSpec::new("Network", (WIDTH, 283.0), init, view));
+    // `sigmaos theme set`, font change, text size change and Hyprland reload.
+    sigmaos_rune::run(AppSpec::new("Network", (WIDTH, 283.0), init, view));
 }

@@ -1,6 +1,6 @@
 //! The gallery's sections (spec/gallery.md), one module each.
 
-use omarchy_gpui::gpui::App;
+use sigmaos_gpui::gpui::App;
 
 pub mod buttons;
 pub mod color;

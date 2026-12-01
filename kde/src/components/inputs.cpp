@@ -1,4 +1,4 @@
-#include "Omarchy/Inputs.h"
+#include "SigmaOS/Inputs.h"
 
 #include <QApplication>
 #include <QIntValidator>
@@ -8,9 +8,9 @@
 #include <QWheelEvent>
 #include <cmath>
 
-#include "Omarchy/Paint.h"
+#include "SigmaOS/Paint.h"
 
-namespace Omarchy {
+namespace SigmaOS {
 
 static int ceilPx(qreal v) { return int(std::ceil(v - 1e-6)); }
 
@@ -535,4 +535,4 @@ void Dropdown::activate(Qt::MouseButton b) {
   isPopupOpen() ? close() : open();
 }
 
-}  // namespace Omarchy
+}  // namespace SigmaOS

@@ -1,23 +1,23 @@
-// Electron preload: the renderer's `omarchy`, safe under contextIsolation and the sandbox, with no
+// Electron preload: the renderer's `sigmaos`, safe under contextIsolation and the sandbox, with no
 // nodeIntegration.
 //
-//   new BrowserWindow({ webPreferences: { preload: omarchyPreload } })   // from @omarchy/ui/electron
+//   new BrowserWindow({ webPreferences: { preload: sigmaosPreload } })   // from @sigmaos/ui/electron
 //
-// The page gets one global, `omarchy`: omarchy.tokens, omarchy.revision, omarchy.onChange(cb),
-// omarchy.string(key, fallback), omarchy.icon(name, size) / omarchy.icons(size, names). It holds
-// only the state the main process (followOmarchy) sent; it can't reach Node, files or IPC beyond the
-// two channels below. `import "@omarchy/ui"` in the page then applies it as CSS and defines the
+// The page gets one global, `sigmaos`: sigmaos.tokens, sigmaos.revision, sigmaos.onChange(cb),
+// sigmaos.string(key, fallback), sigmaos.icon(name, size) / sigmaos.icons(size, names). It holds
+// only the state the main process (followSigmaOS) sent; it can't reach Node, files or IPC beyond the
+// two channels below. `import "@sigmaos/ui"` in the page then applies it as CSS and defines the
 // elements.
 //
-// A sandboxed preload can't load other files, so createOmarchy below is a verbatim copy of
+// A sandboxed preload can't load other files, so createSigmaOS below is a verbatim copy of
 // src/api.js's (the unit test keeps them identical).
 
 const { contextBridge, ipcRenderer } = require("electron");
 
-const initial = ipcRenderer.sendSync("omarchy:state-sync");
+const initial = ipcRenderer.sendSync("sigmaos:state-sync");
 let deliver = null;
 const queued = [];
-ipcRenderer.on("omarchy:state", (_e, state) => {
+ipcRenderer.on("sigmaos:state", (_e, state) => {
   if (deliver) deliver(state);
   else queued.push(state);
 });
@@ -29,13 +29,13 @@ const bridge = {
     while (queued.length) cb(queued.shift());
   },
   icons(size, names) {
-    return ipcRenderer.invoke("omarchy:icons", size, Array.from(names || [], String));
+    return ipcRenderer.invoke("sigmaos:icons", size, Array.from(names || [], String));
   },
 };
 
 function install(bridge) {
-  // BEGIN createOmarchy (src/api.js)
-  function createOmarchy() {
+  // BEGIN createSigmaOS (src/api.js)
+  function createSigmaOS() {
     let state = null;
     let revision = 0;
     let iconSource = null;
@@ -53,7 +53,7 @@ function install(bridge) {
     const api = {
       /** The whole state: { theme, iconTheme, language, tokens, colors, strings }, or null before the first. */
       get state() { return state; },
-      /** The canonical tokens (spec/tokens.md): `omarchy.tokens.palette.background` is "#1a1b26ff". */
+      /** The canonical tokens (spec/tokens.md): `sigmaos.tokens.palette.background` is "#1a1b26ff". */
       get tokens() { return state ? state.tokens : null; },
       /** 0 for the tokens the page started with, plus one per change since. A cheap cache key. */
       get revision() { return revision; },
@@ -138,13 +138,13 @@ function install(bridge) {
     };
     return api;
   }
-  // END createOmarchy
+  // END createSigmaOS
 
-  const api = createOmarchy();
+  const api = createSigmaOS();
   api._setIcons((size, names) => bridge.icons(size, names));
   api._push(bridge.initial);
   bridge.subscribe((state) => api._push(state));
-  Object.defineProperty(globalThis, "omarchy", { value: api, configurable: true });
+  Object.defineProperty(globalThis, "sigmaos", { value: api, configurable: true });
 }
 
 contextBridge.executeInMainWorld({ func: install, args: [bridge] });

@@ -1,14 +1,14 @@
-// A tiny Omarchy panel in Qt Widgets, following the live theme: the Network panel of
-// examples/rune, from the kit's widgets, plus a stock QCheckBox drawn by Omarchy::Style.
+// A tiny SigmaOS panel in Qt Widgets, following the live theme: the Network panel of
+// examples/rune, from the kit's widgets, plus a stock QCheckBox drawn by SigmaOS::Style.
 
 #include <QApplication>
 #include <QCheckBox>
 #include <QTimer>
 #include <cstring>
 
-#include <Omarchy/Widgets.h>
+#include <SigmaOS/Widgets.h>
 
-using namespace Omarchy;
+using namespace SigmaOS;
 
 int main(int argc, char **argv) {
   const char *snap = nullptr;
@@ -20,9 +20,9 @@ int main(int argc, char **argv) {
   }
 
   QApplication app(argc, argv);
-  // The palette, Omarchy::Style, the font and KDE's color scheme from the live theme, kept
+  // The palette, SigmaOS::Style, the font and KDE's color scheme from the live theme, kept
   // following it: colors fade, rounding and fonts switch, on every theme switch.
-  Omarchy::Widgets::apply(app);
+  SigmaOS::Widgets::apply(app);
 
   const int width = 400;
   QWidget window;
@@ -58,7 +58,7 @@ int main(int argc, char **argv) {
     basecamp->setCurrent(on);
   });
 
-  // A stock Qt widget sits in the same panel, drawn by Omarchy::Style.
+  // A stock Qt widget sits in the same panel, drawn by SigmaOS::Style.
   auto *autoJoin = new QCheckBox(QStringLiteral("Join automatically"));
   autoJoin->setChecked(true);
   pane->addWidget(autoJoin);

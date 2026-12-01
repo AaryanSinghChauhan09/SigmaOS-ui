@@ -1,0 +1,10 @@
+prefix=@PREFIX@
+libdir=@LIBDIR@
+includedir=@INCLUDEDIR@
+
+Name: sigmaos-theme
+Description: The live SigmaOS theme as SigmaOS UI design tokens, with a main-loop watch
+URL: https://sigmaos.org
+Version: @VERSION@
+Libs: -L${libdir} -lsigmaos-theme
+Cflags: -I${includedir}

@@ -1,9 +1,9 @@
 [package]
-name = "tauri-plugin-omarchy"
+name = "tauri-plugin-sigmaos"
 version = "0.1.0"
 edition.workspace = true
 license.workspace = true
-description = "Omarchy's look and live theme following for Tauri apps: the state @omarchy/ui reads, before first paint."
+description = "SigmaOS's look and live theme following for Tauri apps: the state @sigmaos/ui reads, before first paint."
 
 [features]
 # --snap for apps, the gallery and the tests: a private broadway display and WebKit snapshots
@@ -12,7 +12,7 @@ snap = ["dep:webkit2gtk", "dep:webkit2gtk-sys", "dep:gobject-sys", "dep:gtk", "d
 
 [dependencies]
 tauri = { workspace = true }
-omarchy-theme = { workspace = true }
+sigmaos-theme = { workspace = true }
 serde_json = "1"
 
 [target.'cfg(target_os = "linux")'.dependencies]

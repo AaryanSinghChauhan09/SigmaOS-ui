@@ -1,9 +1,9 @@
 import QtQuick
 import QtTest
-import Omarchy.Ui as O
+import SigmaOS.Ui as O
 
 // CursorModel's keys, case for case with the Rune CursorModel's unit tests
-// (rune/omarchy-rune/src/ui/lists/cursor.rs): the first key only shows the cursor, rows cross
+// (rune/sigmaos-rune/src/ui/lists/cursor.rs): the first key only shows the cursor, rows cross
 // sections and skip empty ones, pages stay in their section, grids move by columns, and the
 // action keys and type-ahead report themselves.
 TestCase {

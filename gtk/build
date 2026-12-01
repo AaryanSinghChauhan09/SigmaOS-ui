@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# Build the GTK 4 binding into build/gtk: libomarchy-gtk-1 (and Omarchy-1.gir/.typelib when
+# Build the GTK 4 binding into build/gtk: libsigmaos-gtk-1 (and SigmaOS-1.gir/.typelib when
 # g-ir-scanner is installed), the gallery, the behavior tests and the live-switch test.
 #
 #   gtk/build              configure (first time, or when files were added) and build
@@ -13,7 +13,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 OUT="$ROOT/build/gtk"
 
-if [[ ! -f $ROOT/build/ffi/lib/pkgconfig/omarchy-theme.pc ]]; then
+if [[ ! -f $ROOT/build/ffi/lib/pkgconfig/sigmaos-theme.pc ]]; then
   echo "gtk: no build/ffi; run bin/build core first" >&2
   exit 1
 fi
@@ -44,4 +44,4 @@ else
   quiet "$meson" setup "$OUT" "$ROOT/gtk"
 fi
 quiet "$meson" compile -C "$OUT"
-echo "build/gtk/omarchy-gtk-gallery"
+echo "build/gtk/sigmaos-gtk-gallery"

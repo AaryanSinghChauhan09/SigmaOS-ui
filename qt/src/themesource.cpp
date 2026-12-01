@@ -1,6 +1,6 @@
 #include "themesource.h"
 
-#include "omarchyui.h"
+#include "sigmaosui.h"
 
 #include <QCoreApplication>
 #include <QDir>
@@ -14,9 +14,9 @@
 namespace {
 
 QString home() { return QDir::homePath(); }
-QString currentDir() { return home() + QStringLiteral("/.local/state/omarchy/current"); }
-QString userShellPath() { return home() + QStringLiteral("/.config/omarchy/shell.toml"); }
-QString languagePath() { return home() + QStringLiteral("/.config/omarchy/language"); }
+QString currentDir() { return home() + QStringLiteral("/.local/state/sigmaos/current"); }
+QString userShellPath() { return home() + QStringLiteral("/.config/sigmaos/shell.toml"); }
+QString languagePath() { return home() + QStringLiteral("/.config/sigmaos/language"); }
 
 QString readText(const QString &path) {
   QFile f(path);
@@ -36,11 +36,11 @@ bool envNumber(const char *name, double *out) {
 }  // namespace
 
 ThemeSource::ThemeSource(QObject *parent) : QObject(parent) {
-  const QString pinnedDir = qEnvironmentVariable("OMARCHY_UI_THEME_DIR");
+  const QString pinnedDir = qEnvironmentVariable("SIGMAOS_UI_THEME_DIR");
   m_pinned = !pinnedDir.isEmpty();
   m_themeDir = m_pinned ? QFileInfo(pinnedDir).absoluteFilePath() : currentDir() + QStringLiteral("/theme");
 
-  const QString family = qEnvironmentVariable("OMARCHY_UI_FONT_FAMILY").trimmed();
+  const QString family = qEnvironmentVariable("SIGMAOS_UI_FONT_FAMILY").trimmed();
   if (!family.isEmpty()) m_fontFamily = family;
 
   // A theme switch is a burst: the directory swap, theme.name, then Hyprland reloading. One
@@ -131,7 +131,7 @@ void ThemeSource::reload() {
 }
 
 void ThemeSource::publishTokens(const QJsonObject &tokens, int revision, bool change) {
-  OmarchyUi::Theme::instance()->publish(tokens, revision, change);
+  SigmaOSUi::Theme::instance()->publish(tokens, revision, change);
 }
 
 void ThemeSource::readFiles() {
@@ -142,8 +142,8 @@ void ThemeSource::readFiles() {
   m_themeName = m_pinned ? QFileInfo(m_themeDir).fileName()
                          : readText(currentDir() + QStringLiteral("/theme.name")).trimmed();
 
-  // The icon theme, as omarchy-theme-set-gnome applies it: icons.theme's line, else Yaru-blue.
-  m_iconTheme = qEnvironmentVariable("OMARCHY_UI_ICON_THEME").trimmed();
+  // The icon theme, as sigmaos-theme-set-gnome applies it: icons.theme's line, else Yaru-blue.
+  m_iconTheme = qEnvironmentVariable("SIGMAOS_UI_ICON_THEME").trimmed();
   if (m_iconTheme.isEmpty()) {
     const QStringList lines = readText(m_themeDir + QStringLiteral("/icons.theme")).split(QLatin1Char('\n'));
     for (const QString &line : lines)
@@ -231,9 +231,9 @@ void ThemeSource::readHyprland() {
   }
 
   double n;
-  if (envNumber("OMARCHY_UI_ROUNDING", &n)) m_rounding = qRound(n);
-  if (envNumber("OMARCHY_UI_GAPS_OUT", &n)) m_gapsOut = n;
-  const QByteArray reduce = qgetenv("OMARCHY_UI_REDUCE_MOTION").trimmed();
+  if (envNumber("SIGMAOS_UI_ROUNDING", &n)) m_rounding = qRound(n);
+  if (envNumber("SIGMAOS_UI_GAPS_OUT", &n)) m_gapsOut = n;
+  const QByteArray reduce = qgetenv("SIGMAOS_UI_REDUCE_MOTION").trimmed();
   if (!reduce.isEmpty()) m_animations = reduce != "1";
 }
 

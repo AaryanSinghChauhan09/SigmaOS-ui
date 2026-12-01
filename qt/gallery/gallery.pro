@@ -1,8 +1,8 @@
 TEMPLATE = app
-TARGET = omarchy-qt-gallery
+TARGET = sigmaos-qt-gallery
 QT += quick quickcontrols2 gui
 
-include(../omarchy-ui.pri)
+include(../sigmaos-ui.pri)
 
 SOURCES += main.cpp
 # Every QML file here and under sections/, so a new section needs no resource list edit.

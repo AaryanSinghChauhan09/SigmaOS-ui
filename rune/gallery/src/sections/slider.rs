@@ -1,7 +1,7 @@
 //! The `slider` section (spec/gallery.md).
 
-use omarchy_rune::Theme;
-use omarchy_rune::ui::Slider;
+use sigmaos_rune::Theme;
+use sigmaos_rune::ui::Slider;
 use rune::El;
 
 use crate::State;

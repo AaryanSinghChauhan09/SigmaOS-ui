@@ -6,7 +6,7 @@ const changes = async (t, tag) => (await t.events()).filter((e) => e[0] === tag 
 export const tests = {
   // tst_forms: test_checkbox_flips_on_click_and_keys_unless_disabled
   async checkbox_flips_on_click_and_keys_unless_disabled(t) {
-    await t.mount(`<omarchy-checkbox id="c" label="Show hidden files"></omarchy-checkbox>`);
+    await t.mount(`<sigmaos-checkbox id="c" label="Show hidden files"></sigmaos-checkbox>`);
     await t.click("#c");
     t.assert.equal(await t.prop("#c", "checked"), true);
     await t.focus("#c");
@@ -18,11 +18,11 @@ export const tests = {
     await t.click("#c").catch(() => {});
     await t.eval(`__q("#c").click()`);
     t.assert.equal(await t.prop("#c", "checked"), true, "a disabled checkbox doesn't flip");
-    t.assert.equal((await changes(t, "omarchy-checkbox")).length, 3);
+    t.assert.equal((await changes(t, "sigmaos-checkbox")).length, 3);
   },
 
   async checkbox_focus_shows_the_cursor_look(t) {
-    await t.mount(`<omarchy-checkbox id="c" label="A"></omarchy-checkbox><omarchy-checkbox id="d" label="B" cursor></omarchy-checkbox>`);
+    await t.mount(`<sigmaos-checkbox id="c" label="A"></sigmaos-checkbox><sigmaos-checkbox id="d" label="B" cursor></sigmaos-checkbox>`);
     await t.key("Tab");
     t.assert.equal(await t.eval("document.activeElement.id"), "c");
     const look = (sel) => t.eval(`(() => { const s = getComputedStyle(__q("${sel} >>> .box")); return [s.backgroundColor, s.borderTopColor]; })()`);
@@ -31,12 +31,12 @@ export const tests = {
 
   // tst_forms: test_radios_choose_on_click_and_keys
   async radio_group_chooses_on_click_and_keys(t) {
-    await t.mount(`<omarchy-radio-group id="g" value="bottom" options='[{"value":"top","label":"Top"},{"value":"bottom","label":"Bottom"},{"value":"hidden","label":"Hidden"}]'></omarchy-radio-group>`);
-    await t.click("#g >>> omarchy-radio[label=Hidden]");
+    await t.mount(`<sigmaos-radio-group id="g" value="bottom" options='[{"value":"top","label":"Top"},{"value":"bottom","label":"Bottom"},{"value":"hidden","label":"Hidden"}]'></sigmaos-radio-group>`);
+    await t.click("#g >>> sigmaos-radio[label=Hidden]");
     t.assert.equal(await t.prop("#g", "value"), "hidden");
-    const first = (await changes(t, "omarchy-radio-group"))[0];
+    const first = (await changes(t, "sigmaos-radio-group"))[0];
     t.assert.deepEqual(first[2], { value: "hidden" });
-    await t.click("#g >>> omarchy-radio[label=Top]");
+    await t.click("#g >>> sigmaos-radio[label=Top]");
     t.assert.equal(await t.prop("#g", "value"), "top");
     await t.focus("#g");
     for (const [key, want] of [["ArrowDown", "bottom"], ["j", "hidden"], ["ArrowDown", "hidden"], ["k", "bottom"], ["ArrowUp", "top"],
@@ -44,11 +44,11 @@ export const tests = {
       await t.key(key);
       t.assert.equal(await t.prop("#g", "value"), want, `radios after ${key}`);
     }
-    t.assert.equal(await t.eval(`__q("#g >>> omarchy-radio[label=Top]").hasAttribute("cursor")`), true, "the focused group's choice shows the cursor");
+    t.assert.equal(await t.eval(`__q("#g >>> sigmaos-radio[label=Top]").hasAttribute("cursor")`), true, "the focused group's choice shows the cursor");
   },
 
   async radio_alone_is_a_round_checkbox(t) {
-    await t.mount(`<omarchy-radio id="r" label="Only"></omarchy-radio>`);
+    await t.mount(`<sigmaos-radio id="r" label="Only"></sigmaos-radio>`);
     await t.click("#r");
     t.assert.equal(await t.prop("#r", "checked"), true);
     t.assert.equal(await t.eval(`getComputedStyle(__q("#r >>> .box")).borderRadius`), "50%");
@@ -56,10 +56,10 @@ export const tests = {
 
   // tst_forms: test_multiselect_toggles_on_click
   async multiselect_toggles_on_click(t) {
-    await t.mount(`<omarchy-multi-select id="m" style="width: 260px" label="Notify for" options='["Calendar","Mail","Messages","Updates","Battery"]' values='["Mail","Updates"]'></omarchy-multi-select>`);
+    await t.mount(`<sigmaos-multi-select id="m" style="width: 260px" label="Notify for" options='["Calendar","Mail","Messages","Updates","Battery"]' values='["Mail","Updates"]'></sigmaos-multi-select>`);
     await t.click("#m >>> .trigger");
     t.assert.equal(await t.prop("#m", "popupOpen"), true);
-    t.assert.equal(await t.eval(`__q("#m").shadowRoot.activeElement.tagName`), "OMARCHY-TEXT-FIELD", "the search field takes the keys");
+    t.assert.equal(await t.eval(`__q("#m").shadowRoot.activeElement.tagName`), "SIGMAOS-TEXT-FIELD", "the search field takes the keys");
     await t.click("#m >>> .row[data-i='0']");
     t.assert.ok((await t.prop("#m", "values")).includes("Calendar"));
     await t.click("#m >>> .row[data-i='1']");
@@ -70,7 +70,7 @@ export const tests = {
 
   // tst_forms: test_multiselect_keys
   async multiselect_keys(t) {
-    await t.mount(`<omarchy-multi-select id="m" style="width: 260px" label="Notify for" options='["Calendar","Mail","Messages","Updates","Battery"]' values='["Mail","Updates"]'></omarchy-multi-select>`);
+    await t.mount(`<sigmaos-multi-select id="m" style="width: 260px" label="Notify for" options='["Calendar","Mail","Messages","Updates","Battery"]' values='["Mail","Updates"]'></sigmaos-multi-select>`);
     await t.eval(`__q("#m").focus()`);
     await t.key("j");
     t.assert.equal(await t.prop("#m", "popupOpen"), true, "j opens it from the trigger");
@@ -86,23 +86,23 @@ export const tests = {
     await t.key("j");
     await t.key("Enter");
     t.assert.deepEqual(await t.prop("#m", "values"), ["Updates", "Messages", "Calendar"], "j walks, Return toggles");
-    t.assert.equal((await changes(t, "omarchy-multi-select")).length, 3);
+    t.assert.equal((await changes(t, "sigmaos-multi-select")).length, 3);
     await t.key("k");
     await t.key("k");
-    t.assert.equal(await t.eval(`__q("#m").shadowRoot.activeElement.tagName`), "OMARCHY-TEXT-FIELD", "k off the first row goes back to the search");
+    t.assert.equal(await t.eval(`__q("#m").shadowRoot.activeElement.tagName`), "SIGMAOS-TEXT-FIELD", "k off the first row goes back to the search");
     await t.key("Escape");
     t.assert.equal(await t.prop("#m", "popupOpen"), false, "Escape closes it");
     t.assert.equal(await t.eval(`__q("#m >>> .value").textContent`), "Updates, Messages, Calendar", "three or fewer read as their labels");
   },
 
   async multiselect_reads_the_count_past_three_and_none(t) {
-    await t.mount(`<omarchy-multi-select id="a" options='["A","B","C","D"]' values='["A","B","C","D"]'></omarchy-multi-select><omarchy-multi-select id="b" options='["A"]'></omarchy-multi-select>`);
+    await t.mount(`<sigmaos-multi-select id="a" options='["A","B","C","D"]' values='["A","B","C","D"]'></sigmaos-multi-select><sigmaos-multi-select id="b" options='["A"]'></sigmaos-multi-select>`);
     t.assert.equal(await t.eval(`__q("#a >>> .value").textContent`), "4 selected");
     t.assert.equal(await t.eval(`__q("#b >>> .value").textContent`), "None selected");
   },
 
   async swatch_strip_picks_on_click_and_keys(t) {
-    await t.mount(`<omarchy-swatch-strip id="s" current-index="2" colors='["red","green","blue","white"]'></omarchy-swatch-strip>`);
+    await t.mount(`<sigmaos-swatch-strip id="s" current-index="2" colors='["red","green","blue","white"]'></sigmaos-swatch-strip>`);
     await t.click("#s >>> .cell[data-i='0']");
     t.assert.equal(await t.prop("#s", "currentIndex"), 0);
     await t.focus("#s");
@@ -122,35 +122,35 @@ export const tests = {
   },
 
   async color_well_presses_on_click_and_keys(t) {
-    await t.mount(`<omarchy-color-well id="w" swatch="red"></omarchy-color-well>`);
+    await t.mount(`<sigmaos-color-well id="w" swatch="red"></sigmaos-color-well>`);
     await t.click("#w");
     await t.focus("#w");
     await t.key(" ");
     await t.key("Enter");
-    t.assert.equal((await t.events()).filter((e) => e[0] === "omarchy-color-well" && e[1] === "click").length, 3);
+    t.assert.equal((await t.events()).filter((e) => e[0] === "sigmaos-color-well" && e[1] === "click").length, 3);
     t.assert.equal(await t.eval(`__q("#w >>> .ring").classList.contains("on")`), true, "focus rings it");
   },
 
   async password_hides_reveals_and_accepts(t) {
-    await t.mount(`<omarchy-password-field id="p" style="width: 220px" revealable></omarchy-password-field>`);
-    await t.click("#p >>> omarchy-text-field");
+    await t.mount(`<sigmaos-password-field id="p" style="width: 220px" revealable></sigmaos-password-field>`);
+    await t.click("#p >>> sigmaos-text-field");
     await t.type("hunter22");
     t.assert.equal(await t.prop("#p", "text"), "hunter22");
-    t.assert.equal(await t.eval(`__q("#p >>> omarchy-text-field >>> input").type`), "password");
+    t.assert.equal(await t.eval(`__q("#p >>> sigmaos-text-field >>> input").type`), "password");
     await t.click("#p >>> .eye");
     t.assert.equal(await t.prop("#p", "revealed"), true);
-    t.assert.equal(await t.eval(`__q("#p >>> omarchy-text-field >>> input").type`), "text");
+    t.assert.equal(await t.eval(`__q("#p >>> sigmaos-text-field >>> input").type`), "text");
     t.assert.equal(await t.eval(`document.activeElement.id`), "p", "the eye keeps focus in the field");
     await t.key("Enter");
-    const acc = (await t.events()).filter((e) => e[0] === "omarchy-password-field" && e[1] === "accept");
+    const acc = (await t.events()).filter((e) => e[0] === "sigmaos-password-field" && e[1] === "accept");
     t.assert.deepEqual(acc.map((e) => e[2]), [{ value: "hunter22" }]);
   },
 
   async password_error_borders_in_polkit_error(t) {
-    await t.mount(`<omarchy-password-field id="p" style="width: 220px" text="x" error="Wrong password"></omarchy-password-field>`);
+    await t.mount(`<sigmaos-password-field id="p" style="width: 220px" text="x" error="Wrong password"></sigmaos-password-field>`);
     const [border, want, msg] = await t.eval(`(() => {
-      const box = __q("#p >>> omarchy-text-field >>> .box");
-      const probe = document.createElement("div"); probe.style.color = "var(--omarchy-polkit-border-error)"; document.body.append(probe);
+      const box = __q("#p >>> sigmaos-text-field >>> .box");
+      const probe = document.createElement("div"); probe.style.color = "var(--sigmaos-polkit-border-error)"; document.body.append(probe);
       return [getComputedStyle(box).borderTopColor, getComputedStyle(probe).color, __q("#p >>> .message").textContent];
     })()`);
     t.assert.equal(border, want);
@@ -159,7 +159,7 @@ export const tests = {
   },
 
   async text_area_grows_from_min_to_max_rows(t) {
-    await t.mount(`<omarchy-text-area id="a" style="width: 300px"></omarchy-text-area>`);
+    await t.mount(`<sigmaos-text-area id="a" style="width: 300px"></sigmaos-text-area>`);
     const h = () => t.eval(`__q("#a").getBoundingClientRect().height`);
     const three = await h();
     await t.eval(`__q("#a").text = "1\\n2\\n3\\n4"`);

@@ -8,7 +8,7 @@ import (
 
 	tea "charm.land/bubbletea/v2"
 
-	"omarchy-ui/tui/bubbletea/omarchy"
+	"sigmaos-ui/tui/bubbletea/sigmaos"
 )
 
 // Tables, trees, split panes, sidebars and the month grid (spec/terminal.md, Data). Rows share one
@@ -17,7 +17,7 @@ import (
 
 func rowLook(t *Theme, cursor, selected bool) (Rgba, Ink) {
 	c := &t.Shown().Controls
-	f := omarchy.Transparent
+	f := sigmaos.Transparent
 	if cursor {
 		f = c.Hover.Fill
 	} else if selected {
@@ -141,14 +141,14 @@ func (b Table) Draw(t *Theme, area Rect, buf *Buffer) {
 		tw := min(width(c.title), room)
 		if c.right {
 			start := x + 1 + inner - tw
-			omarchy.TextFit(t, buf, start, area.Y, c.title, tw, hk)
+			sigmaos.TextFit(t, buf, start, area.Y, c.title, tw, hk)
 			if chevron != "" {
-				omarchy.Put(t, buf, sub(start, 2), area.Y, chevron, t.Dim())
+				sigmaos.Put(t, buf, sub(start, 2), area.Y, chevron, t.Dim())
 			}
 		} else {
-			omarchy.TextFit(t, buf, x+1, area.Y, c.title, tw, hk)
+			sigmaos.TextFit(t, buf, x+1, area.Y, c.title, tw, hk)
 			if chevron != "" {
-				omarchy.Put(t, buf, x+1+tw+1, area.Y, chevron, t.Dim())
+				sigmaos.Put(t, buf, x+1+tw+1, area.Y, chevron, t.Dim())
 			}
 		}
 		if b.key != "" {
@@ -156,14 +156,14 @@ func (b Table) Draw(t *Theme, area Rect, buf *Buffer) {
 		}
 		x += w
 	}
-	omarchy.HLine(t, buf, area.X, area.Y+1, area.W, "─", t.Track())
+	sigmaos.HLine(t, buf, area.X, area.Y+1, area.W, "─", t.Track())
 	for r, row := range b.rows {
 		y := area.Y + 2 + r
 		if y >= area.Bottom() {
 			break
 		}
 		f, k := rowLook(t, b.cursor == r, b.selected == r)
-		omarchy.Fill(t, buf, rect(area.X, y, area.W, 1), f)
+		sigmaos.Fill(t, buf, rect(area.X, y, area.W, 1), f)
 		x := area.X
 		for i, c := range b.columns {
 			w := ws[i]
@@ -173,10 +173,10 @@ func (b Table) Draw(t *Theme, area Rect, buf *Buffer) {
 			}
 			inner := sub(w, 2)
 			if c.right {
-				s = omarchy.Fit(s, inner)
-				omarchy.Text(t, buf, x+1+inner-width(s), y, s, inner, k)
+				s = sigmaos.Fit(s, inner)
+				sigmaos.Text(t, buf, x+1+inner-width(s), y, s, inner, k)
 			} else {
-				omarchy.TextFit(t, buf, x+1, y, s, inner, k)
+				sigmaos.TextFit(t, buf, x+1, y, s, inner, k)
 			}
 			x += w
 		}
@@ -254,7 +254,7 @@ func (r Tree) Draw(t *Theme, area Rect, buf *Buffer) {
 		n := row.Node
 		selected := r.selected != "" && r.selected == n.ID
 		f, k := rowLook(t, r.cursor != "" && r.cursor == n.ID, selected)
-		omarchy.Fill(t, buf, rect(area.X, y, area.W, 1), f)
+		sigmaos.Fill(t, buf, rect(area.X, y, area.W, 1), f)
 		x := area.X + 1 + 2*row.Depth
 		if r.key != "" {
 			t.Hit(r.key+"-"+n.ID, rect(area.X, y, area.W, 1))
@@ -264,7 +264,7 @@ func (r Tree) Draw(t *Theme, area Rect, buf *Buffer) {
 			if slices.Contains(r.expanded, n.ID) {
 				chevron = GlyphChevronDown
 			}
-			omarchy.Put(t, buf, x, y, chevron, t.Dim())
+			sigmaos.Put(t, buf, x, y, chevron, t.Dim())
 			if r.key != "" {
 				t.Hit(r.key+"-"+n.ID+"-toggle", rect(x, y, 1, 1))
 			}
@@ -275,10 +275,10 @@ func (r Tree) Draw(t *Theme, area Rect, buf *Buffer) {
 			if selected {
 				g = c.Selected.Text
 			}
-			omarchy.Put(t, buf, x, y, n.Glyph, g)
+			sigmaos.Put(t, buf, x, y, n.Glyph, g)
 			x += 2
 		}
-		omarchy.TextFit(t, buf, x, y, n.Label, sub(area.Right(), x+1), k)
+		sigmaos.TextFit(t, buf, x, y, n.Label, sub(area.Right(), x+1), k)
 	}
 }
 
@@ -351,9 +351,9 @@ func (v SplitView) Draw(t *Theme, area Rect, buf *Buffer) {
 		if i+1 < len(panes) {
 			hr := rect(x, area.Y, 1, area.H)
 			if v.cursor == i {
-				omarchy.Fill(t, buf, hr, t.Shown().Controls.Hover.Fill)
+				sigmaos.Fill(t, buf, hr, t.Shown().Controls.Hover.Fill)
 			}
-			omarchy.VLine(t, buf, x, area.Y, area.H, "│", t.Track())
+			sigmaos.VLine(t, buf, x, area.Y, area.H, "│", t.Track())
 			t.Hit("split-handle-"+strconv.Itoa(i), hr)
 			x++
 		}
@@ -414,7 +414,7 @@ func (s Sidebar) Draw(t *Theme, area Rect, buf *Buffer) {
 			y++
 		}
 		if !s.collapsed {
-			omarchy.TextFit(t, buf, area.X+1, y, sec.Title, sub(area.W, 2), bold(t.Dim(), true))
+			sigmaos.TextFit(t, buf, area.X+1, y, sec.Title, sub(area.W, 2), bold(t.Dim(), true))
 			y++
 		}
 		for _, it := range sec.Items {
@@ -423,7 +423,7 @@ func (s Sidebar) Draw(t *Theme, area Rect, buf *Buffer) {
 			}
 			selected := s.selected != "" && s.selected == it.ID
 			f, k := rowLook(t, s.cursor != "" && s.cursor == it.ID, selected)
-			omarchy.Fill(t, buf, rect(area.X, y, area.W, 1), f)
+			sigmaos.Fill(t, buf, rect(area.X, y, area.W, 1), f)
 			gx := area.X + 1
 			if s.collapsed {
 				gx = area.X + 2
@@ -432,9 +432,9 @@ func (s Sidebar) Draw(t *Theme, area Rect, buf *Buffer) {
 			if selected {
 				g = c.Selected.Text
 			}
-			omarchy.Put(t, buf, gx, y, it.Glyph, g)
+			sigmaos.Put(t, buf, gx, y, it.Glyph, g)
 			if !s.collapsed {
-				omarchy.TextFit(t, buf, area.X+4, y, it.Label, sub(area.W, 5), k)
+				sigmaos.TextFit(t, buf, area.X+4, y, it.Label, sub(area.W, 5), k)
 			}
 			if s.key != "" {
 				t.Hit(s.key+"-"+it.ID, rect(area.X, y, area.W, 1))
@@ -586,16 +586,16 @@ func eqDate(p *Date, d Date) bool { return p != nil && *p == d }
 
 func (c Calendar) Draw(t *Theme, area Rect, buf *Buffer) {
 	ctl := &t.Shown().Controls
-	omarchy.Put(t, buf, area.X+1, area.Y, GlyphChevronLeft, t.Fg())
-	omarchy.Put(t, buf, area.X+26, area.Y, GlyphChevronRight, t.Fg())
+	sigmaos.Put(t, buf, area.X+1, area.Y, GlyphChevronLeft, t.Fg())
+	sigmaos.Put(t, buf, area.X+26, area.Y, GlyphChevronRight, t.Fg())
 	title := strings.ToUpper(months[min(max(c.month, 1), 12)-1]) + " " + strconv.Itoa(c.year)
-	omarchy.TextCenter(t, buf, area.X+3, area.Y, 22, title, t.Dim())
+	sigmaos.TextCenter(t, buf, area.X+3, area.Y, 22, title, t.Dim())
 	if c.key != "" {
 		t.Hit(c.key+"-prev", rect(area.X, area.Y, 3, 1))
 		t.Hit(c.key+"-next", rect(area.X+25, area.Y, 3, 1))
 	}
 	for i, w := range weekdays {
-		omarchy.Text(t, buf, area.X+4*i+1, area.Y+1, w, 2, bold(t.Dim(), true))
+		sigmaos.Text(t, buf, area.X+4*i+1, area.Y+1, w, 2, bold(t.Dim(), true))
 	}
 	start := FirstCell(c.year, c.month)
 	for n := range 42 {
@@ -608,12 +608,12 @@ func (c Calendar) Draw(t *Theme, area Rect, buf *Buffer) {
 		cell := rect(x, y, 4, 1)
 		selected, today := eqDate(c.selected, d), eqDate(c.today, d)
 		if eqDate(c.cursor, d) {
-			omarchy.Fill(t, buf, cell, ctl.Hover.Fill)
+			sigmaos.Fill(t, buf, cell, ctl.Hover.Fill)
 		} else if selected {
-			omarchy.Fill(t, buf, cell, ctl.Selected.Fill)
+			sigmaos.Fill(t, buf, cell, ctl.Selected.Fill)
 		}
 		if today {
-			omarchy.Edges(t, buf, x, y, 4, some(t.Accent()))
+			sigmaos.Edges(t, buf, x, y, 4, some(t.Accent()))
 		}
 		var k Ink
 		switch {
@@ -626,7 +626,7 @@ func (c Calendar) Draw(t *Theme, area Rect, buf *Buffer) {
 		default:
 			k = bold(t.Fg(), today)
 		}
-		omarchy.Text(t, buf, x+1, y, fmt.Sprintf("%2d", d.Day), 2, k)
+		sigmaos.Text(t, buf, x+1, y, fmt.Sprintf("%2d", d.Day), 2, k)
 		if c.key != "" {
 			t.Hit(c.key+"-"+d.ISO(), cell)
 		}

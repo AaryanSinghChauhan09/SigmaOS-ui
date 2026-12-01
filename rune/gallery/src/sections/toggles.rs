@@ -1,7 +1,7 @@
 //! The `toggles` section (spec/gallery.md).
 
-use omarchy_rune::Theme;
-use omarchy_rune::ui::{Toggle, ToggleSwitch};
+use sigmaos_rune::Theme;
+use sigmaos_rune::ui::{Toggle, ToggleSwitch};
 use rune::{El, row};
 
 use crate::State;

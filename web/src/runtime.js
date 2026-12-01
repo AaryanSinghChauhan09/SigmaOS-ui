@@ -3,7 +3,7 @@
 // registered with @property so a theme switch fades them (spec/following.md), and the transport
 // that delivers them (the Electron preload, a harness, Server-Sent Events, or a snapshot).
 
-import { createOmarchy } from "./api.js";
+import { createSigmaOS } from "./api.js";
 import { tokensToCss } from "./tokens.js";
 
 const registered = new Set();
@@ -53,13 +53,13 @@ function fontRatio(family) {
 }
 
 function lineHeights(props) {
-  const ratio = fontRatio(props["--omarchy-font-family"]);
+  const ratio = fontRatio(props["--sigmaos-font-family"]);
   if (!ratio) return [];
   const out = [];
   for (const [k, v] of Object.entries(props)) {
-    const m = /^--omarchy-font-(.+)$/.exec(k);
+    const m = /^--sigmaos-font-(.+)$/.exec(k);
     if (!m || m[1] === "family" || m[1] === "base-size" || !v.endsWith("px")) continue;
-    out.push(`--omarchy-line-${m[1]}: ${Math.ceil(parseFloat(v) * ratio - 1e-6)}px;`);
+    out.push(`--sigmaos-line-${m[1]}: ${Math.ceil(parseFloat(v) * ratio - 1e-6)}px;`);
   }
   return out;
 }
@@ -70,15 +70,15 @@ function tokenRule(tokens) {
   register(colors);
   lastColors = colors;
   const decls = [...Object.entries(props).map(([k, v]) => `${k}: ${v};`), ...lineHeights(props)].join("\n    ");
-  return `@layer omarchy.tokens {
+  return `@layer sigmaos.tokens {
   :root {
     color-scheme: ${tokens.mode === "light" ? "light" : "dark"};
     ${decls}
   }
-  :root[data-omarchy-fade] {
+  :root[data-sigmaos-fade] {
     transition-property: ${colors.join(", ")};
-    transition-duration: var(--omarchy-motion-theme);
-    transition-timing-function: var(--omarchy-ease);
+    transition-duration: var(--sigmaos-motion-theme);
+    transition-timing-function: var(--sigmaos-ease);
   }
 }`;
 }
@@ -91,9 +91,9 @@ export function applyState(state, isChange) {
   const fade = !!isChange && !tokens.reduceMotion && !reducedByMedia();
   // The attribute and the new values land in the same style update, so the transition (or its
   // absence, which also stops a fade in progress) applies to exactly this change.
-  root.toggleAttribute("data-omarchy-fade", fade);
-  root.toggleAttribute("data-omarchy-reduce-motion", !!tokens.reduceMotion);
-  root.dataset.omarchyMode = tokens.mode === "light" ? "light" : "dark";
+  root.toggleAttribute("data-sigmaos-fade", fade);
+  root.toggleAttribute("data-sigmaos-reduce-motion", !!tokens.reduceMotion);
+  root.dataset.sigmaosMode = tokens.mode === "light" ? "light" : "dark";
   sheets.tokens.replaceSync(tokenRule(tokens));
   adopt(sheets.tokens);
 }
@@ -107,46 +107,46 @@ export function fading() {
 }
 
 function fromBridge(bridge) {
-  const o = createOmarchy();
+  const o = createSigmaOS();
   if (bridge.icons) o._setIcons((size, names) => bridge.icons(size, names));
   o._push(bridge.initial || (bridge.state && bridge.state()));
   if (bridge.subscribe) bridge.subscribe((s) => o._push(s));
   return o;
 }
 
-/** The page's `omarchy`, connected to whatever delivers the state, and applying it. */
-export function omarchyApi() {
+/** The page's `sigmaos`, connected to whatever delivers the state, and applying it. */
+export function sigmaosApi() {
   if (api) return api;
   const g = globalThis;
-  if (g.omarchy && typeof g.omarchy._onBeforeChange === "function") {
-    api = g.omarchy; // the Electron preload's, or tauri-plugin-omarchy's initialization script
-  } else if (g.omarchyBridge) {
-    api = fromBridge(g.omarchyBridge); // a harness (the gallery, tests) or another shell
+  if (g.sigmaos && typeof g.sigmaos._onBeforeChange === "function") {
+    api = g.sigmaos; // the Electron preload's, or tauri-plugin-sigmaos's initialization script
+  } else if (g.sigmaosBridge) {
+    api = fromBridge(g.sigmaosBridge); // a harness (the gallery, tests) or another shell
   } else {
-    api = createOmarchy();
+    api = createSigmaOS();
   }
   api._onBeforeChange((state, isChange) => applyState(state, isChange));
   if (api.state) applyState(api.state, false);
-  if (!g.omarchy) {
+  if (!g.sigmaos) {
     try {
-      Object.defineProperty(g, "omarchy", { value: api, configurable: true });
+      Object.defineProperty(g, "sigmaos", { value: api, configurable: true });
     } catch {
-      // A page that defined its own `omarchy`: import { omarchy } instead.
+      // A page that defined its own `sigmaos`: import { sigmaos } instead.
     }
   }
   if (!api.state) autoConnect(api);
   return api;
 }
 
-/** Feed a state yourself: a snapshot (`omarchy-theme --state`), or each state of a transport of
+/** Feed a state yourself: a snapshot (`sigmaos-theme --state`), or each state of a transport of
  *  your own. The first is the initial load; each later one that differs is a change. */
-export function setOmarchyState(state) {
-  return omarchyApi()._push(typeof state === "string" ? JSON.parse(state) : state);
+export function setSigmaOSState(state) {
+  return sigmaosApi()._push(typeof state === "string" ? JSON.parse(state) : state);
 }
 
 /** Follow the dev helper's Server-Sent Events (web/dev/serve.js): the plain-browser fallback. */
-export function connectOmarchy(url = "/omarchy/events") {
-  const o = omarchyApi();
+export function connectSigmaOS(url = "/sigmaos/events") {
+  const o = sigmaosApi();
   const base = new URL(url, location.href);
   o._setIcons(async (size, names) => {
     const u = new URL("icons", base.href.replace(/[^/]*$/, ""));
@@ -162,13 +162,13 @@ export function connectOmarchy(url = "/omarchy/events") {
 
 function autoConnect(o) {
   if (typeof document === "undefined") return;
-  // A snapshot in the page: <script type="application/json" id="omarchy-state">{…}</script>
-  const snap = document.getElementById("omarchy-state");
+  // A snapshot in the page: <script type="application/json" id="sigmaos-state">{…}</script>
+  const snap = document.getElementById("sigmaos-state");
   if (snap && snap.textContent.trim()) {
     o._push(JSON.parse(snap.textContent));
     return;
   }
-  // The dev helper: <meta name="omarchy-events" content="/omarchy/events">
-  const meta = document.querySelector('meta[name="omarchy-events"]');
-  if (meta) connectOmarchy(meta.content || "/omarchy/events");
+  // The dev helper: <meta name="sigmaos-events" content="/sigmaos/events">
+  const meta = document.querySelector('meta[name="sigmaos-events"]');
+  if (meta) connectSigmaOS(meta.content || "/sigmaos/events");
 }

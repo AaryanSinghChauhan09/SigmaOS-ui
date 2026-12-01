@@ -1,5 +1,5 @@
 """A Wi-Fi panel in the terminal: a Card with a Hero and a list of networks under a keyboard
-cursor, following the Omarchy theme live. j/k or the arrows move, Return connects, the mouse
+cursor, following the SigmaOS theme live. j/k or the arrows move, Return connects, the mouse
 hovers and clicks, q quits. `--snap out.ans [--size COLSxROWS]` writes it as an ANSI snapshot
 instead.
 """
@@ -8,16 +8,16 @@ from __future__ import annotations
 
 from textual.app import ComposeResult
 
-from omarchy_textual import OmarchyApp, OmarchyThemeChanged, Tone
-from omarchy_textual.snap import from_args
-from omarchy_textual.widgets import Card, Col, Hero, KeyValue, ListRow, ScrollArea, SectionHeader, Separator, ToggleSwitch
+from sigmaos_textual import SigmaOSApp, SigmaOSThemeChanged, Tone
+from sigmaos_textual.snap import from_args
+from sigmaos_textual.widgets import Card, Col, Hero, KeyValue, ListRow, ScrollArea, SectionHeader, Separator, ToggleSwitch
 
 WIFI = "\U000f0928"
 LOCK = "\U000f033e"
 NETWORKS = [("Basecamp", "WPA2", True), ("Basecamp Guest", "Open", False), ("Coffee Shop", "WPA2", True), ("Library", "Saved", True)]
 
 
-class Wifi(OmarchyApp):
+class Wifi(SigmaOSApp):
     BINDINGS = [("q", "quit", "Quit")]
 
     def __init__(self) -> None:
@@ -70,7 +70,7 @@ class Wifi(OmarchyApp):
         index = int(event.row.id.removeprefix("net-"))
         self.on_scroll_area_activated(ScrollArea.Activated(self.query_one("#networks", ScrollArea), index, event.row))
 
-    def on_omarchy_theme_changed(self, event: OmarchyThemeChanged) -> None:
+    def on_sigmaos_theme_changed(self, event: SigmaOSThemeChanged) -> None:
         # The changed hook: once per change, the new tokens already in effect.
         self.changes += 1
         stats = self.query_one("#stats", KeyValue)

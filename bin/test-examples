@@ -3,15 +3,15 @@
 # Build each way of using the kit from an app (examples/) and render it once, offscreen, in a
 # fixture theme, to build/examples/<route>.png:
 #
-#   qt-vendored   qmake + include(qt/omarchy-ui.pri)
+#   qt-vendored   qmake + include(qt/sigmaos-ui.pri)
 #   qt-installed  qt/module installed into build/stage (make install INSTALL_ROOT=...), then a
 #                 pure-QML file run with Qt 6's qml tool against it (QML_IMPORT_PATH)
-#   rune          a crate outside the workspace with a path dependency on omarchy-rune
-#   ratatui       the same for omarchy-ratatui, snapshotted as ANSI text (spec/terminal.md) and
-#                 checked and rendered with omarchy-ansi
+#   rune          a crate outside the workspace with a path dependency on sigmaos-rune
+#   ratatui       the same for sigmaos-ratatui, snapshotted as ANSI text (spec/terminal.md) and
+#                 checked and rendered with sigmaos-ansi
 #   bubbletea     a Go module outside tui/bubbletea with a replace on it, snapshotted and checked
 #                 the same way
-#   textual       a Python project with a path dependency on omarchy-textual, in an environment of
+#   textual       a Python project with a path dependency on sigmaos-textual, in an environment of
 #                 its own (uv), snapshotted and rendered the same way
 #
 # The two Qt routes run the same QML on the same kit, so their PNGs must match byte for byte.
@@ -24,8 +24,8 @@ OUT="$ROOT/build/examples"
 STAGE="$ROOT/build/stage"
 mkdir -p "$OUT"
 
-export OMARCHY_UI_THEME_DIR="$ROOT/fixtures/themes/tokyo-night"
-export OMARCHY_UI_ROUNDING=0
+export SIGMAOS_UI_THEME_DIR="$ROOT/fixtures/themes/tokyo-night"
+export SIGMAOS_UI_ROUNDING=0
 export QT_FORCE_STDERR_LOGGING=1
 
 fail=0
@@ -45,7 +45,7 @@ if command -v qmake6 >/dev/null; then
   rm -f "$png"
   mkdir -p "$OUT/qt-vendored"
   if (cd "$OUT/qt-vendored" && qmake6 "$ROOT/examples/qt-vendored/qt-vendored.pro" >/dev/null && make -s -j"$(nproc)" >/dev/null 2>&1) &&
-    timeout 30 "$OUT/qt-vendored/omarchy-ui-example-vendored" --snap "$png" && rendered "$png"; then
+    timeout 30 "$OUT/qt-vendored/sigmaos-ui-example-vendored" --snap "$png" && rendered "$png"; then
     ok qt-vendored "$png"
   else
     bad qt-vendored
@@ -77,7 +77,7 @@ if command -v cargo >/dev/null; then
   png="$OUT/rune.png"
   rm -f "$png"
   if CARGO_TARGET_DIR="$ROOT/target" cargo build -q --release --manifest-path "$ROOT/examples/rune/Cargo.toml" &&
-    timeout 60 "$ROOT/target/release/omarchy-ui-example-rune" --snap "$png" >"$OUT/rune.log" 2>&1 && rendered "$png"; then
+    timeout 60 "$ROOT/target/release/sigmaos-ui-example-rune" --snap "$png" >"$OUT/rune.log" 2>&1 && rendered "$png"; then
     ok rune "$png"
   else
     bad rune "build/examples/rune.log has Rune's output"
@@ -92,9 +92,9 @@ if command -v cargo >/dev/null; then
   png="$OUT/ratatui.png"
   rm -f "$ans" "$png"
   if CARGO_TARGET_DIR="$ROOT/tui/ratatui/target" cargo build -q --release --manifest-path "$ROOT/examples/ratatui/Cargo.toml" &&
-    timeout 30 "$ROOT/tui/ratatui/target/release/omarchy-ui-example-ratatui" --snap "$ans" --size 50x0 >"$OUT/ratatui.log" 2>&1 &&
-    "$ROOT/target/release/omarchy-ansi" check "$ans" --size 50x17 >>"$OUT/ratatui.log" 2>&1 &&
-    "$ROOT/target/release/omarchy-ansi" png "$ans" "$png" >>"$OUT/ratatui.log" 2>&1 && rendered "$png"; then
+    timeout 30 "$ROOT/tui/ratatui/target/release/sigmaos-ui-example-ratatui" --snap "$ans" --size 50x0 >"$OUT/ratatui.log" 2>&1 &&
+    "$ROOT/target/release/sigmaos-ansi" check "$ans" --size 50x17 >>"$OUT/ratatui.log" 2>&1 &&
+    "$ROOT/target/release/sigmaos-ansi" png "$ans" "$png" >>"$OUT/ratatui.log" 2>&1 && rendered "$png"; then
     ok ratatui "$png"
   else
     bad ratatui "build/examples/ratatui.log has the output"
@@ -108,10 +108,10 @@ if command -v go >/dev/null; then
   ans="$OUT/bubbletea.ans"
   png="$OUT/bubbletea.png"
   rm -f "$ans" "$png"
-  if go -C "$ROOT/examples/bubbletea" build -o "$OUT/bubbletea/omarchy-ui-example-bubbletea" . >"$OUT/bubbletea.log" 2>&1 &&
-    timeout 30 "$OUT/bubbletea/omarchy-ui-example-bubbletea" --snap "$ans" --size 50x0 >>"$OUT/bubbletea.log" 2>&1 &&
-    "$ROOT/target/release/omarchy-ansi" check "$ans" --size 50x17 >>"$OUT/bubbletea.log" 2>&1 &&
-    "$ROOT/target/release/omarchy-ansi" png "$ans" "$png" >>"$OUT/bubbletea.log" 2>&1 && rendered "$png"; then
+  if go -C "$ROOT/examples/bubbletea" build -o "$OUT/bubbletea/sigmaos-ui-example-bubbletea" . >"$OUT/bubbletea.log" 2>&1 &&
+    timeout 30 "$OUT/bubbletea/sigmaos-ui-example-bubbletea" --snap "$ans" --size 50x0 >>"$OUT/bubbletea.log" 2>&1 &&
+    "$ROOT/target/release/sigmaos-ansi" check "$ans" --size 50x17 >>"$OUT/bubbletea.log" 2>&1 &&
+    "$ROOT/target/release/sigmaos-ansi" png "$ans" "$png" >>"$OUT/bubbletea.log" 2>&1 && rendered "$png"; then
     ok bubbletea "$png"
   else
     bad bubbletea "build/examples/bubbletea.log has the output"
@@ -127,9 +127,9 @@ if command -v uv >/dev/null; then
   rm -f "$ans" "$png"
   if UV_PROJECT_ENVIRONMENT="$OUT/textual/venv" UV_PYTHON_DOWNLOADS=never \
     uv sync -q --locked --project "$ROOT/examples/textual" >"$OUT/textual.log" 2>&1 &&
-    timeout 30 "$OUT/textual/venv/bin/omarchy-ui-example-textual" --snap "$ans" --size 50x0 >>"$OUT/textual.log" 2>&1 &&
-    "$ROOT/target/release/omarchy-ansi" check "$ans" --size 50x17 >>"$OUT/textual.log" 2>&1 &&
-    "$ROOT/target/release/omarchy-ansi" png "$ans" "$png" >>"$OUT/textual.log" 2>&1 && rendered "$png"; then
+    timeout 30 "$OUT/textual/venv/bin/sigmaos-ui-example-textual" --snap "$ans" --size 50x0 >>"$OUT/textual.log" 2>&1 &&
+    "$ROOT/target/release/sigmaos-ansi" check "$ans" --size 50x17 >>"$OUT/textual.log" 2>&1 &&
+    "$ROOT/target/release/sigmaos-ansi" png "$ans" "$png" >>"$OUT/textual.log" 2>&1 && rendered "$png"; then
     ok textual "$png"
   else
     bad textual "build/examples/textual.log has the output"

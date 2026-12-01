@@ -1,8 +1,8 @@
 import QtQuick
 import QtQuick.Layouts
 import QtTest
-import Omarchy.Theme
-import Omarchy.Ui as O
+import SigmaOS.Theme
+import SigmaOS.Ui as O
 
 // A Pane's header actions and the switches, as the Rune gallery's pane_actions_run and
 // toggles_toggle tests drive Rune's: the action ends the header at the pane's right edge and

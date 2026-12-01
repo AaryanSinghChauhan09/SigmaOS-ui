@@ -1,14 +1,14 @@
-//! A tiny Omarchy panel in gtk4-rs, following the live theme.
+//! A tiny SigmaOS panel in gtk4-rs, following the live theme.
 //!
 //!   cargo run --release                         a window; switch themes while it runs
-//!   OMARCHY_GTK_SNAP=out.png cargo run          render it once and exit
+//!   SIGMAOS_GTK_SNAP=out.png cargo run          render it once and exit
 
-use omarchy_gtk::gtk::{self, glib, prelude::*};
-use omarchy_gtk::{Button, Heading, ListRow, Pane, Toggle};
+use sigmaos_gtk::gtk::{self, glib, prelude::*};
+use sigmaos_gtk::{Button, Heading, ListRow, Pane, Toggle};
 
 fn build(app: &gtk::Application) {
-    // The one call: Omarchy's look on GTK and libadwaita, following the desktop.
-    let theme = omarchy_gtk::init();
+    // The one call: SigmaOS's look on GTK and libadwaita, following the desktop.
+    let theme = sigmaos_gtk::init();
     let pad = theme.spacing("panelPadding");
 
     let pane = Pane::new("");
@@ -60,7 +60,7 @@ fn build(app: &gtk::Application) {
 
 fn main() -> glib::ExitCode {
     let app = gtk::Application::builder()
-        .application_id("org.omarchy.examples.NetworkRust")
+        .application_id("org.sigmaos.examples.NetworkRust")
         .flags(gtk::gio::ApplicationFlags::NON_UNIQUE)
         .build();
     app.connect_activate(build);

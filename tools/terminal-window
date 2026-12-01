@@ -5,8 +5,8 @@
 #
 #   tools/terminal-window CMD [ARGS...]
 #
-# CMD is resolved from the repository root. Uses xdg-terminal-exec (Omarchy's default terminal),
-# else foot, alacritty, kitty or ghostty. OMARCHY_UI_TERMINAL_DRY_RUN=1 prints the command instead
+# CMD is resolved from the repository root. Uses xdg-terminal-exec (SigmaOS's default terminal),
+# else foot, alacritty, kitty or ghostty. SIGMAOS_UI_TERMINAL_DRY_RUN=1 prints the command instead
 # of running it.
 
 set -euo pipefail
@@ -22,7 +22,7 @@ else
   cmd="$(command -v "$cmd" || echo "$cmd")"
 fi
 [[ -x $cmd ]] || { echo "terminal-window: $cmd isn't built (bin/build)" >&2; exit 1; }
-title="Omarchy UI · $(basename "$cmd")"
+title="SigmaOS UI · $(basename "$cmd")"
 
 if command -v xdg-terminal-exec >/dev/null; then
   launch=(xdg-terminal-exec --title="$title" --dir="$ROOT" -- "$cmd" "$@")
@@ -39,7 +39,7 @@ else
   exit 1
 fi
 
-if [[ ${OMARCHY_UI_TERMINAL_DRY_RUN:-} == 1 ]]; then
+if [[ ${SIGMAOS_UI_TERMINAL_DRY_RUN:-} == 1 ]]; then
   printf '%q ' "${launch[@]}"
   echo
   exit 0

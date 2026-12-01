@@ -6,7 +6,7 @@ import (
 
 	tea "charm.land/bubbletea/v2"
 
-	"omarchy-ui/tui/bubbletea/omarchy"
+	"sigmaos-ui/tui/bubbletea/sigmaos"
 )
 
 // Menus, keys and the chrome apps move around with (spec/terminal.md, Navigation).
@@ -96,7 +96,7 @@ func (k Keycap) Size(*Theme) (int, int) { return width(KeyLabel(string(k))) + 4,
 func (k Keycap) Draw(t *Theme, area Rect, buf *Buffer) {
 	c := &t.Shown().Controls
 	control(t, buf, area.X, area.Y, area.W, Look{Fill: c.Normal.Fill, Border: some(c.Normal.Border.Color), Text: t.Fg()})
-	omarchy.Text(t, buf, area.X+2, area.Y, KeyLabel(string(k)), sub(area.W, 4), t.Fg())
+	sigmaos.Text(t, buf, area.X+2, area.Y, KeyLabel(string(k)), sub(area.W, 4), t.Fg())
 }
 
 // KeyCombo is a combination, "Ctrl+Shift+P", drawn as Keycaps side by side.
@@ -287,9 +287,9 @@ func (m Menu) Size(*Theme) (int, int) {
 }
 
 func (m Menu) Draw(t *Theme, area Rect, buf *Buffer) {
-	omarchy.Clear(buf, area)
+	sigmaos.Clear(buf, area)
 	s := &t.Shown().Surfaces.Menu
-	inner := omarchy.Frame(t, buf, area, s.Border.Color, "", Ink{})
+	inner := sigmaos.Frame(t, buf, area, s.Border.Color, "", Ink{})
 	icons, marks := m.columns()
 	for n, e := range m.entries {
 		y := inner.Y + n
@@ -298,15 +298,15 @@ func (m Menu) Draw(t *Theme, area Rect, buf *Buffer) {
 		}
 		switch e.kind {
 		case entrySeparator:
-			omarchy.HLine(t, buf, inner.X, y, inner.W, "─", t.Track())
+			sigmaos.HLine(t, buf, inner.X, y, inner.W, "─", t.Track())
 		case entrySection:
-			omarchy.TextFit(t, buf, inner.X+1, y, e.label, sub(inner.W, 2), bold(t.Dim(), true))
+			sigmaos.TextFit(t, buf, inner.X+1, y, e.label, sub(inner.W, 2), bold(t.Dim(), true))
 		default:
 			i := e.item
 			row := rect(inner.X, y, inner.W, 1)
 			hot := i.cursor && !i.disabled
 			if hot {
-				omarchy.Fill(t, buf, row, s.SelectedBackground)
+				sigmaos.Fill(t, buf, row, s.SelectedBackground)
 			}
 			k := s.Text
 			switch {
@@ -320,7 +320,7 @@ func (m Menu) Draw(t *Theme, area Rect, buf *Buffer) {
 			x := row.X + 1
 			if icons {
 				if i.icon != "" {
-					omarchy.Put(t, buf, x, y, i.icon, k)
+					sigmaos.Put(t, buf, x, y, i.icon, k)
 				}
 				x += 2
 			}
@@ -333,13 +333,13 @@ func (m Menu) Draw(t *Theme, area Rect, buf *Buffer) {
 			if i.shortcut != "" {
 				hintW = width(i.shortcut) + 2
 			}
-			omarchy.TextFit(t, buf, x, y, i.label, sub(right, x+hintW), k)
+			sigmaos.TextFit(t, buf, x, y, i.label, sub(right, x+hintW), k)
 			if i.shortcut != "" {
 				hk := t.Dim()
 				if i.disabled {
 					hk = t.Faint()
 				}
-				omarchy.TextRight(t, buf, right, y, i.shortcut, hk)
+				sigmaos.TextRight(t, buf, right, y, i.shortcut, hk)
 			}
 			if mark := i.mark(); mark != "" {
 				mk := bold(t.Accent(), true)
@@ -348,7 +348,7 @@ func (m Menu) Draw(t *Theme, area Rect, buf *Buffer) {
 				} else if i.submenu && i.check == nil && i.radio == nil {
 					mk = ink(t.Dim())
 				}
-				omarchy.Put(t, buf, sub(row.Right(), 2), y, mark, mk)
+				sigmaos.Put(t, buf, sub(row.Right(), 2), y, mark, mk)
 			}
 			if i.key != "" && !i.disabled {
 				t.Hit(i.key, row)
@@ -435,13 +435,13 @@ func (s ShortcutSheet) Draw(t *Theme, area Rect, buf *Buffer) {
 		for _, g := range col {
 			grp := s.groups[g]
 			_, gh, comboW := groupSize(t, grp.rows)
-			omarchy.TextFit(t, buf, x, y, grp.title, cw, bold(t.Dim(), true))
+			sigmaos.TextFit(t, buf, x, y, grp.title, cw, bold(t.Dim(), true))
 			for i, r := range grp.rows {
 				ry := y + 1 + i
 				kc := KeyCombo(r.Combo)
 				kw, _ := kc.Size(t)
 				kc.Draw(t, rect(x, ry, kw, 1).Intersect(area), buf)
-				omarchy.TextFit(t, buf, x+comboW+2, ry, r.Description, sub(cw, comboW+2), t.Fg())
+				sigmaos.TextFit(t, buf, x+comboW+2, ry, r.Description, sub(cw, comboW+2), t.Fg())
 			}
 			y += gh + 1
 		}
@@ -458,7 +458,7 @@ type ToolbarSeparator struct{}
 
 func (ToolbarSeparator) Size(*Theme) (int, int) { return 3, 1 }
 func (ToolbarSeparator) Draw(t *Theme, area Rect, buf *Buffer) {
-	omarchy.Put(t, buf, area.X+1, area.Y, "│", t.Track())
+	sigmaos.Put(t, buf, area.X+1, area.Y, "│", t.Track())
 }
 
 // Toolbar is three slots on one row: leading at the left, center centered on the bar, trailing
@@ -533,7 +533,7 @@ func (b Toolbar) Draw(t *Theme, area Rect, buf *Buffer) {
 		NewIconButton("").Cursor(b.overflowCursor).Key("toolbar-overflow").Draw(t, rect(area.Right()-5, area.Y+(h-1)/2, 5, 1), buf)
 	}
 	if !b.undivided {
-		omarchy.HLine(t, buf, area.X, area.Y+h, area.W, "─", t.Track())
+		sigmaos.HLine(t, buf, area.X, area.Y+h, area.W, "─", t.Track())
 	}
 }
 
@@ -575,14 +575,14 @@ func (b Tabs) Size(*Theme) (int, int) {
 
 func (b Tabs) Draw(t *Theme, area Rect, buf *Buffer) {
 	c := &t.Shown().Controls
-	omarchy.HLine(t, buf, area.X, area.Y+1, area.W, "─", t.Track())
+	sigmaos.HLine(t, buf, area.X, area.Y+1, area.W, "─", t.Track())
 	x := area.X
 	for i, l := range b.labels {
 		w := width(l) + 2
 		r := rect(x, area.Y, w, 1).Intersect(area)
 		selected, hot := i == b.current, b.cursor == i
 		if hot {
-			omarchy.Fill(t, buf, r, c.Hover.Fill)
+			sigmaos.Fill(t, buf, r, c.Hover.Fill)
 		}
 		k := ink(t.Dim())
 		if selected {
@@ -590,9 +590,9 @@ func (b Tabs) Draw(t *Theme, area Rect, buf *Buffer) {
 		} else if hot {
 			k = ink(t.Fg())
 		}
-		omarchy.Text(t, buf, x+1, area.Y, l, sub(w, 2), k)
+		sigmaos.Text(t, buf, x+1, area.Y, l, sub(w, 2), k)
 		if selected {
-			omarchy.HLine(t, buf, x, area.Y+1, min(w, sub(area.Right(), x)), "━", t.Accent())
+			sigmaos.HLine(t, buf, x, area.Y+1, min(w, sub(area.Right(), x)), "━", t.Accent())
 		}
 		t.Hit("tab-"+strconv.Itoa(i), r)
 		x += w
@@ -646,7 +646,7 @@ func (r IconRail) Size(*Theme) (int, int) {
 
 func (r IconRail) Draw(t *Theme, area Rect, buf *Buffer) {
 	c := &t.Shown().Controls
-	omarchy.VLine(t, buf, area.X+4, area.Y, area.H, "│", t.Track())
+	sigmaos.VLine(t, buf, area.X+4, area.Y, area.H, "│", t.Track())
 	for i, it := range r.items {
 		y := area.Y + i
 		if y >= area.Bottom() {
@@ -654,11 +654,11 @@ func (r IconRail) Draw(t *Theme, area Rect, buf *Buffer) {
 		}
 		hot := r.cursor == i
 		if hot {
-			omarchy.Fill(t, buf, rect(area.X+1, y, 3, 1), c.Hover.Fill)
+			sigmaos.Fill(t, buf, rect(area.X+1, y, 3, 1), c.Hover.Fill)
 		}
 		selected := i == r.current
 		if selected {
-			omarchy.Put(t, buf, area.X, y, "▎", t.Accent())
+			sigmaos.Put(t, buf, area.X, y, "▎", t.Accent())
 		}
 		k := t.Dim()
 		if selected {
@@ -666,7 +666,7 @@ func (r IconRail) Draw(t *Theme, area Rect, buf *Buffer) {
 		} else if hot {
 			k = t.Fg()
 		}
-		omarchy.Put(t, buf, area.X+2, y, it.Glyph, k)
+		sigmaos.Put(t, buf, area.X+2, y, it.Glyph, k)
 		t.Hit("rail-"+strconv.Itoa(i), rect(area.X, y, 4, 1))
 	}
 }

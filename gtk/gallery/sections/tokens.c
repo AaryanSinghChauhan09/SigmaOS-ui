@@ -6,12 +6,12 @@
 static GtkWidget *
 swatch (const char *name)
 {
-  OmarchyTheme *theme = omarchy_theme_get_default ();
-  GtkWidget *col = gtk_box_new (GTK_ORIENTATION_VERTICAL, omarchy_theme_get_spacing (theme, "xs"));
+  SigmaOSTheme *theme = sigmaos_theme_get_default ();
+  GtkWidget *col = gtk_box_new (GTK_ORIENTATION_VERTICAL, sigmaos_theme_get_spacing (theme, "xs"));
   g_autofree char *path = g_strconcat ("palette.", name, NULL);
-  GtkWidget *chip = omarchy_surface_new (path, "controls.normal.border");
-  omarchy_surface_set_border_width (OMARCHY_SURFACE (chip), 1);
-  omarchy_surface_set_small (OMARCHY_SURFACE (chip), TRUE);
+  GtkWidget *chip = sigmaos_surface_new (path, "controls.normal.border");
+  sigmaos_surface_set_border_width (SIGMAOS_SURFACE (chip), 1);
+  sigmaos_surface_set_small (SIGMAOS_SURFACE (chip), TRUE);
   gtk_widget_set_size_request (chip, 64, 32);
   gtk_widget_set_halign (chip, GTK_ALIGN_START);
   gtk_box_append (GTK_BOX (col), chip);
@@ -24,17 +24,17 @@ swatch (const char *name)
 static GtkWidget *
 state_chip (const char *state, const char *key)
 {
-  OmarchyTheme *theme = omarchy_theme_get_default ();
+  SigmaOSTheme *theme = sigmaos_theme_get_default ();
   g_autofree char *fill = g_strdup_printf ("controls.%s.fill", key);
   g_autofree char *border = g_strdup_printf ("controls.%s.border", key);
-  GtkWidget *chip = omarchy_surface_new (fill, border);
+  GtkWidget *chip = sigmaos_surface_new (fill, border);
   gboolean selected = !g_strcmp0 (key, "selected");
   GtkWidget *label = gallery_text (state, "body", selected ? "selected" : NULL);
-  omarchy_label_set_bold (OMARCHY_LABEL (label), selected);
+  sigmaos_label_set_bold (SIGMAOS_LABEL (label), selected);
   gtk_widget_set_halign (label, GTK_ALIGN_CENTER);
   gtk_widget_set_valign (label, GTK_ALIGN_CENTER);
-  omarchy_surface_set_child (OMARCHY_SURFACE (chip), label);
-  gtk_widget_set_size_request (chip, 120, omarchy_theme_get_spacing (theme, "controlHeight"));
+  sigmaos_surface_set_child (SIGMAOS_SURFACE (chip), label);
+  gtk_widget_set_size_request (chip, 120, sigmaos_theme_get_spacing (theme, "controlHeight"));
   return chip;
 }
 
@@ -58,7 +58,7 @@ gallery_section_tokens (void)
   GtkWidget *scale = gallery_column ("xs");
   const char *sizes[] = { "displayLarge", "display", "heading", "title", "subtitle", "body", "bodySmall", "caption" };
   for (guint i = 0; i < G_N_ELEMENTS (sizes); i++) {
-    g_autofree char *text = g_strdup_printf ("%s %d", sizes[i], omarchy_theme_get_font_size (omarchy_theme_get_default (), sizes[i]));
+    g_autofree char *text = g_strdup_printf ("%s %d", sizes[i], sigmaos_theme_get_font_size (sigmaos_theme_get_default (), sizes[i]));
     gallery_add (scale, gallery_text (text, sizes[i], NULL));
   }
   gallery_add (section, scale);

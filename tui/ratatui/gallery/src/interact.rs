@@ -2,9 +2,9 @@
 //! controls (Tab walks them), the keys the focused one takes, and what a click on a keyed part
 //! does. The behavior tests (main.rs) drive these the way the GUI galleries' tests drive theirs.
 
-use omarchy_ratatui::crossterm::event::{KeyCode, KeyEvent, KeyModifiers};
-use omarchy_ratatui::ratatui::layout::Rect;
-use omarchy_ratatui::ui::*;
+use sigmaos_ratatui::crossterm::event::{KeyCode, KeyEvent, KeyModifiers};
+use sigmaos_ratatui::ratatui::layout::Rect;
+use sigmaos_ratatui::ui::*;
 
 use crate::sections::{CONTEXT_ITEMS, MENU_ITEMS, RAIL, TABLE_ROWS, search_items, sidebar_sections, tree_nodes};
 use crate::state::{NOTIFY, State, THEMES};
@@ -331,7 +331,7 @@ pub fn focus_of(section: &str, key: &str) -> Option<&'static str> {
 
 /// A click on a keyed part, at a cell; `rect` is where that part was drawn. True when it did
 /// something.
-pub fn click(s: &mut State, t: &omarchy_ratatui::Theme, section: &str, key: &str, col: u16, rect: Rect) -> bool {
+pub fn click(s: &mut State, t: &sigmaos_ratatui::Theme, section: &str, key: &str, col: u16, rect: Rect) -> bool {
     let n = |prefix: &str| key.strip_prefix(prefix).and_then(|r| r.parse::<usize>().ok());
     match key {
         "plain" | "bordered" | "icon" | "power" | "add-layer" | "empty-action" => s.ran = Some(if key == "empty-action" { "scan" } else { "button" }),

@@ -10,15 +10,15 @@
 class QQmlEngine;
 class QJSEngine;
 
-// Freedesktop icon-theme lookup, the same algorithm as the Rust `omarchy_theme::icons`
+// Freedesktop icon-theme lookup, the same algorithm as the Rust `sigmaos_theme::icons`
 // (spec/components/lists.md, Avatar):
 //
-// 1. The icon theme is ThemeSource.iconTheme: the current Omarchy theme's icons.theme line, else
-//    Yaru-blue, as omarchy-theme-set-gnome applies it (OMARCHY_UI_ICON_THEME pins it).
+// 1. The icon theme is ThemeSource.iconTheme: the current SigmaOS theme's icons.theme line, else
+//    Yaru-blue, as sigmaos-theme-set-gnome applies it (SIGMAOS_UI_ICON_THEME pins it).
 // 2. That theme, its index.theme Inherits chain depth-first (themes not installed are skipped),
 //    then hicolor.
 // 3. Search roots: $XDG_DATA_HOME/icons, each $XDG_DATA_DIRS/*/icons, ~/.icons, then
-//    /usr/share/pixmaps; OMARCHY_UI_ICON_DIRS (colon-separated) replaces them.
+//    /usr/share/pixmaps; SIGMAOS_UI_ICON_DIRS (colon-separated) replaces them.
 // 4. In each theme an SVG wins (from a Scalable directory first), else the PNG from the
 //    smallest directory at or above the requested size, else the largest.
 // 5. App icons first: steps 2 and 4 look only in the Applications and Devices contexts (a
@@ -26,7 +26,7 @@ class QJSEngine;
 //    in a root (pixmaps), then steps 2 and 4 again in every context. Else "". The shell's app
 //    library does the same, so an app named like an action ("zoom") gets its own icon.
 //
-// From QML (`import Omarchy.Theme.Native`):
+// From QML (`import SigmaOS.Theme.Native`):
 //
 //   Image { source: IconLookup.theme, IconLookup.url("firefox", 96) }
 //

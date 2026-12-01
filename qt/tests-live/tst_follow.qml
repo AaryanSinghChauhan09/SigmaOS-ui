@@ -1,12 +1,12 @@
 import QtQuick
 import QtTest
-import Omarchy.Theme as Theme
-import Omarchy.Test
+import SigmaOS.Theme as Theme
+import SigmaOS.Test
 
-// The Qt binding's live-switch test (spec/following.md): a simulated `omarchy theme set` reaches
+// The Qt binding's live-switch test (spec/following.md): a simulated `sigmaos theme set` reaches
 // the running QML, Tokens.changed fires once with the new tokens, and the colors fade on the
-// spec's curve (or, under OMARCHY_UI_REDUCE_MOTION=1, land at once). Run in a desktop of its own
-// (see ../tests/main.cpp): tools/live/run build/qt-tests/omarchy-qt-tests -input qt/tests-live
+// spec's curve (or, under SIGMAOS_UI_REDUCE_MOTION=1, land at once). Run in a desktop of its own
+// (see ../tests/main.cpp): tools/live/run build/qt-tests/sigmaos-qt-tests -input qt/tests-live
 TestCase {
   id: test
   name: "Follow"

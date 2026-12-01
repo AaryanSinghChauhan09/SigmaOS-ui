@@ -1,31 +1,31 @@
 // Lists (spec/components/lists.md): ListRow, CursorModel, ScrollArea, KeyValue, Hero, Badge,
-// StatusDot, Avatar, TileGrid. Drawn as qt/qml/Omarchy/Ui draws them: ListRow.qml (on
+// StatusDot, Avatar, TileGrid. Drawn as qt/qml/SigmaOS/Ui draws them: ListRow.qml (on
 // CursorSurface), CursorModel.qml + PointerMoveGate.qml, ScrollArea.qml, KeyValue.qml, Hero.qml,
 // Badge.qml, StatusDot.qml, Avatar.qml, TileGrid.qml.
 
-import { OmarchyElement, esc } from "./base.js";
+import { SigmaOSElement, esc } from "./base.js";
 import { alpha, fitGlyph, space, trackPointer } from "./looks.js";
-import { omarchyApi } from "../runtime.js";
+import { sigmaosApi } from "../runtime.js";
 
 const TONES = ["accent", "success", "warning", "urgent", "muted"];
 /** A tone's color as CSS: one of TONES, else `fallback`. */
-const tone = (t, fallback) => (TONES.includes(t) ? `var(--omarchy-${t})` : fallback);
+const tone = (t, fallback) => (TONES.includes(t) ? `var(--sigmaos-${t})` : fallback);
 
 // A CursorSurface (Qt): the cursor look (hover fill and border) or the current look (selected fill
 // and border), the border drawn inside the box as Qt's Rectangle draws it, so it never moves content.
 const SURFACE_CSS = `
-.surface { position: relative; border-radius: var(--omarchy-radius); background: transparent; transition: background-color 60ms; }
+.surface { position: relative; border-radius: var(--sigmaos-radius); background: transparent; transition: background-color 60ms; }
 .surface::after { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
   border-style: solid; border-width: 0; border-color: transparent; }
-.surface.cursor { background: var(--omarchy-control-hover-fill); }
-.surface.cursor::after { border-color: var(--omarchy-control-hover-border); border-width: var(--omarchy-control-hover-border-width); }
-.surface.current:not(.cursor) { background: var(--omarchy-control-selected-fill); }
-.surface.current:not(.cursor)::after { border-color: var(--omarchy-control-selected-border); border-width: var(--omarchy-control-selected-border-width); }
+.surface.cursor { background: var(--sigmaos-control-hover-fill); }
+.surface.cursor::after { border-color: var(--sigmaos-control-hover-border); border-width: var(--sigmaos-control-hover-border-width); }
+.surface.current:not(.cursor) { background: var(--sigmaos-control-selected-fill); }
+.surface.current:not(.cursor)::after { border-color: var(--sigmaos-control-selected-border); border-width: var(--sigmaos-control-selected-border-width); }
 `;
 
 // Count async loads (images, icon lookups) so a still render waits for them (gallery.js).
 const pending = (d) => {
-  window.__omarchyPending = Math.max(0, (window.__omarchyPending || 0) + d);
+  window.__sigmaosPending = Math.max(0, (window.__sigmaosPending || 0) + d);
 };
 
 // ---------------------------------------------------------------------------------------------
@@ -287,7 +287,7 @@ export class CursorModel extends EventTarget {
 // ListRow: leading slot · title / subtitle / status · trailing (value or any item) · end slot (a
 // glyph that stays, or the action revealed in its place).
 
-export class ListRow extends OmarchyElement {
+export class ListRow extends SigmaOSElement {
   static props = {
     glyph: ["string", ""],
     glyphColor: ["string", null],
@@ -309,36 +309,36 @@ export class ListRow extends OmarchyElement {
   static css = `${SURFACE_CSS}
 :host { display: block; cursor: pointer; user-select: none; -webkit-user-select: none; }
 :host([disabled]) { cursor: default; pointer-events: none; }
-.surface { display: flex; flex-direction: column; padding: calc(var(--omarchy-space-row-padding-x) / 2) var(--omarchy-space-control-padding-x); }
+.surface { display: flex; flex-direction: column; padding: calc(var(--sigmaos-space-row-padding-x) / 2) var(--sigmaos-space-control-padding-x); }
 .main { display: flex; align-items: center; min-width: 0; }
-.lead { flex: none; width: calc(var(--omarchy-font-icon-large) + ${space(10)}); display: flex; align-items: center; }
+.lead { flex: none; width: calc(var(--sigmaos-font-icon-large) + ${space(10)}); display: flex; align-items: center; }
 .lead.none { display: none; }
-.lead-box { width: var(--omarchy-font-icon-large); display: flex; justify-content: center; align-items: center; }
-.glyph { font-size: var(--omarchy-font-title); line-height: var(--omarchy-line-title, normal); white-space: pre; color: var(--glyph-color, var(--omarchy-foreground)); }
+.lead-box { width: var(--sigmaos-font-icon-large); display: flex; justify-content: center; align-items: center; }
+.glyph { font-size: var(--sigmaos-font-title); line-height: var(--sigmaos-line-title, normal); white-space: pre; color: var(--glyph-color, var(--sigmaos-foreground)); }
 .glyph:empty { display: none; }
 .info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: ${space(1)}; }
-.title { font-size: var(--omarchy-font-body); line-height: var(--omarchy-line-body, normal); font-weight: bold; color: var(--omarchy-foreground); }
-.sub, .status { font-size: var(--omarchy-font-caption); line-height: var(--omarchy-line-caption, normal); color: var(--omarchy-text-dim); }
+.title { font-size: var(--sigmaos-font-body); line-height: var(--sigmaos-line-body, normal); font-weight: bold; color: var(--sigmaos-foreground); }
+.sub, .status { font-size: var(--sigmaos-font-caption); line-height: var(--sigmaos-line-caption, normal); color: var(--sigmaos-text-dim); }
 .title, .sub, .status { white-space: pre; overflow: hidden; text-overflow: ellipsis; }
 .sub:empty, .status:empty { display: none; }
 .trail { flex: none; display: flex; align-items: center; gap: ${space(8)}; margin-left: ${space(8)}; }
 .trail.none { display: none; }
-.value { font-size: var(--omarchy-font-body-small); line-height: var(--omarchy-line-body-small, normal); color: var(--omarchy-text-dim); white-space: pre; }
+.value { font-size: var(--sigmaos-font-body-small); line-height: var(--sigmaos-line-body-small, normal); color: var(--sigmaos-text-dim); white-space: pre; }
 .value:empty { display: none; }
 ::slotted([slot="trailing"]) { flex: none; }
-.slot { position: relative; flex: none; width: ${space(22)}; height: ${space(22)}; display: flex; align-items: center; justify-content: center; border-radius: var(--omarchy-radius); }
+.slot { position: relative; flex: none; width: ${space(22)}; height: ${space(22)}; display: flex; align-items: center; justify-content: center; border-radius: var(--sigmaos-radius); }
 .slot.none { display: none; }
 .slot.has-action { cursor: pointer; }
-.slot.cur { background: ${alpha("var(--ink)", "var(--omarchy-control-hover-fill-alpha)")}; }
-.slot.cur::after { content: ""; position: absolute; inset: 0; border-radius: inherit; border: var(--omarchy-control-hover-border-top) solid ${alpha("var(--ink)", "var(--omarchy-control-hover-border-alpha)")}; }
-.end-glyph { font-size: var(--omarchy-font-subtitle); line-height: var(--omarchy-line-subtitle, normal); white-space: pre; }
+.slot.cur { background: ${alpha("var(--ink)", "var(--sigmaos-control-hover-fill-alpha)")}; }
+.slot.cur::after { content: ""; position: absolute; inset: 0; border-radius: inherit; border: var(--sigmaos-control-hover-border-top) solid ${alpha("var(--ink)", "var(--sigmaos-control-hover-border-alpha)")}; }
+.end-glyph { font-size: var(--sigmaos-font-subtitle); line-height: var(--sigmaos-line-subtitle, normal); white-space: pre; }
 .end-glyph.hidden { display: none; }
-.act { color: var(--omarchy-text-dim); }
-.act.urgent { color: var(--omarchy-urgent); }
+.act { color: var(--sigmaos-text-dim); }
+.act.urgent { color: var(--sigmaos-urgent); }
 .expansion { margin: ${space(4)} 0 0; }
 .expansion.none { display: none; }
 :host([disabled]) .title, :host([disabled]) .sub, :host([disabled]) .status, :host([disabled]) .value,
-:host([disabled]) .glyph, :host([disabled]) .tg { color: var(--omarchy-text-faint); }
+:host([disabled]) .glyph, :host([disabled]) .tg { color: var(--sigmaos-text-faint); }
 `;
   setup() {
     this.shadowRoot.innerHTML = `<div class="surface" part="surface">
@@ -388,7 +388,7 @@ export class ListRow extends OmarchyElement {
     this.$(".sub").textContent = this.subtitle;
     const status = this.$(".status");
     status.textContent = this.status;
-    status.style.color = this.disabled ? "" : tone(this.statusTone, "var(--omarchy-text-dim)");
+    status.style.color = this.disabled ? "" : tone(this.statusTone, "var(--sigmaos-text-dim)");
 
     const value = this.$(".value");
     value.textContent = trailing ? "" : this.value;
@@ -399,14 +399,14 @@ export class ListRow extends OmarchyElement {
     slot.classList.toggle("none", !slotShown);
     slot.classList.toggle("has-action", !!this.actionGlyph && !this.disabled);
     slot.classList.toggle("cur", this.actionCursor && !this.disabled);
-    slot.style.setProperty("--ink", this.actionUrgent ? "var(--omarchy-urgent)" : "var(--omarchy-foreground)");
+    slot.style.setProperty("--ink", this.actionUrgent ? "var(--sigmaos-urgent)" : "var(--sigmaos-foreground)");
     const act = this.$(".act");
     act.textContent = this.actionGlyph;
     act.classList.toggle("urgent", this.actionUrgent);
     act.classList.toggle("hidden", !actionShown);
     const tg = this.$(".tg");
     tg.textContent = this.trailingGlyph;
-    tg.style.color = this.disabled ? "" : tone(this.trailingTone, "var(--omarchy-text-dim)");
+    tg.style.color = this.disabled ? "" : tone(this.trailingTone, "var(--sigmaos-text-dim)");
     tg.classList.toggle("hidden", !this.trailingGlyph || actionShown);
     fitGlyph(act);
     fitGlyph(tg);
@@ -424,21 +424,21 @@ export class ListRow extends OmarchyElement {
 }
 
 // ---------------------------------------------------------------------------------------------
-// ScrollArea: a vertical scroll view capped at max-height, Omarchy's thin bar over its right edge
+// ScrollArea: a vertical scroll view capped at max-height, SigmaOS's thin bar over its right edge
 // while the content overflows.
 
-export class ScrollArea extends OmarchyElement {
+export class ScrollArea extends SigmaOSElement {
   static props = { maxHeight: ["number", Infinity], spacing: ["string", "0"] };
   static css = `
 :host { display: block; position: relative; }
 .view { overflow-y: auto; overflow-x: hidden; scrollbar-width: none; overscroll-behavior: contain; }
 .view::-webkit-scrollbar { display: none; }
 .col { display: flex; flex-direction: column; align-items: stretch; gap: var(--gap, 0px); }
-.bar { position: absolute; top: 0; right: 0; bottom: 0; width: var(--omarchy-space-scrollbar-thickness);
-  background: var(--omarchy-track); border-radius: var(--omarchy-radius-small); display: none; touch-action: none; }
+.bar { position: absolute; top: 0; right: 0; bottom: 0; width: var(--sigmaos-space-scrollbar-thickness);
+  background: var(--sigmaos-track); border-radius: var(--sigmaos-radius-small); display: none; touch-action: none; }
 .bar.on { display: block; }
-.thumb { position: absolute; left: 0; right: 0; border-radius: var(--omarchy-radius-small); background: var(--omarchy-control-normal-border); }
-.bar:hover .thumb, .bar.drag .thumb { background: var(--omarchy-text-dim); }
+.thumb { position: absolute; left: 0; right: 0; border-radius: var(--sigmaos-radius-small); background: var(--sigmaos-control-normal-border); }
+.bar:hover .thumb, .bar.drag .thumb { background: var(--sigmaos-text-dim); }
 `;
   setup() {
     this.shadowRoot.innerHTML = `<div class="view" part="view"><div class="col" part="content"><slot></slot></div></div><div class="bar"><div class="thumb"></div></div>`;
@@ -491,7 +491,7 @@ export class ScrollArea extends OmarchyElement {
     // Qt's ScrollBar: size = the visible share, at least space(24) long; the position scales into
     // the room the longer thumb leaves.
     const size = h / content;
-    const minPx = Number.parseFloat(getComputedStyle(this).getPropertyValue("--omarchy-space-scale") || "1") * 24;
+    const minPx = Number.parseFloat(getComputedStyle(this).getPropertyValue("--sigmaos-space-scale") || "1") * 24;
     const minSize = Math.max(1, Math.round(minPx)) / Math.max(1, h);
     const vis = Math.max(size, minSize);
     const pos = content > 0 ? v.scrollTop / content : 0;
@@ -533,18 +533,18 @@ export class ScrollArea extends OmarchyElement {
 // ---------------------------------------------------------------------------------------------
 // KeyValue: dim labels beside their values, `pair-columns` pairs to a line.
 
-export class KeyValue extends OmarchyElement {
+export class KeyValue extends SigmaOSElement {
   static props = { pairs: ["json", () => []], pairColumns: ["number", 1] };
   static css = `
-:host { display: inline-grid; justify-content: start; column-gap: ${space(20)}; row-gap: var(--omarchy-space-label-gap);
-  font-size: var(--omarchy-font-body-small); line-height: var(--omarchy-line-body-small, normal); }
-.l { color: var(--omarchy-text-dim); white-space: pre; }
-.v { color: var(--omarchy-foreground); white-space: pre; }
+:host { display: inline-grid; justify-content: start; column-gap: ${space(20)}; row-gap: var(--sigmaos-space-label-gap);
+  font-size: var(--sigmaos-font-body-small); line-height: var(--sigmaos-line-body-small, normal); }
+.l { color: var(--sigmaos-text-dim); white-space: pre; }
+.v { color: var(--sigmaos-foreground); white-space: pre; }
 `;
   update() {
     this.style.gridTemplateColumns = `repeat(${Math.max(1, this.pairColumns) * 2}, auto)`;
     this.shadowRoot.innerHTML = (this.pairs || [])
-      .map((p) => `<span class="l">${esc(p.label)}</span><span class="v" style="color: ${tone(p.tone === "muted" ? "" : p.tone, "var(--omarchy-foreground)")}">${esc(p.value)}</span>`)
+      .map((p) => `<span class="l">${esc(p.label)}</span><span class="v" style="color: ${tone(p.tone === "muted" ? "" : p.tone, "var(--sigmaos-foreground)")}">${esc(p.value)}</span>`)
       .join("");
   }
 }
@@ -553,16 +553,16 @@ export class KeyValue extends OmarchyElement {
 // Hero: a panel's head: a big glyph, a bold title, an uppercased status line, a trailing control
 // (slot="trailing").
 
-export class Hero extends OmarchyElement {
+export class Hero extends SigmaOSElement {
   static props = { glyph: ["string", ""], title: ["string", ""], status: ["string", ""], error: ["bool"], glyphOpacity: ["number", 1] };
   static css = `
 :host { display: flex; align-items: center; min-width: 0; }
-.glyph { flex: none; font-size: var(--omarchy-font-display); line-height: var(--omarchy-line-display, normal); white-space: pre; color: var(--omarchy-foreground); }
+.glyph { flex: none; font-size: var(--sigmaos-font-display); line-height: var(--sigmaos-line-display, normal); white-space: pre; color: var(--sigmaos-foreground); }
 .labels { flex: 1; min-width: 0; margin-left: ${space(14)}; display: flex; flex-direction: column; gap: ${space(2)}; }
-.title { font-size: var(--omarchy-font-title); line-height: var(--omarchy-line-title, normal); font-weight: bold; }
-.status { font-size: var(--omarchy-font-caption); line-height: var(--omarchy-line-caption, normal); font-weight: bold; letter-spacing: 1.2px;
-  text-transform: uppercase; color: var(--omarchy-text-dim); }
-:host([error]) .status { color: var(--omarchy-urgent); }
+.title { font-size: var(--sigmaos-font-title); line-height: var(--sigmaos-line-title, normal); font-weight: bold; }
+.status { font-size: var(--sigmaos-font-caption); line-height: var(--sigmaos-line-caption, normal); font-weight: bold; letter-spacing: 1.2px;
+  text-transform: uppercase; color: var(--sigmaos-text-dim); }
+:host([error]) .status { color: var(--sigmaos-urgent); }
 .title, .status { white-space: pre; overflow: hidden; text-overflow: ellipsis; }
 .status:empty { display: none; }
 .trailing { flex: none; display: flex; align-items: center; margin-left: ${space(12)}; }
@@ -587,22 +587,22 @@ export class Hero extends OmarchyElement {
 // ---------------------------------------------------------------------------------------------
 // Badge: a count or short label in a small pill.
 
-export class Badge extends OmarchyElement {
+export class Badge extends SigmaOSElement {
   static props = { text: ["string", ""], tone: ["string", ""], filled: ["bool"] };
   static css = `
 :host {
-  --line: var(--omarchy-control-normal-border-top);
+  --line: var(--sigmaos-control-normal-border-top);
   display: inline-flex; align-items: center; justify-content: center; position: relative; vertical-align: middle; box-sizing: border-box;
   padding: calc(${space(1)} + var(--line)) calc(${space(6)} + var(--line));
-  min-width: calc(var(--omarchy-line-caption, 13px) + 2 * (${space(1)} + var(--line)));
-  border-radius: var(--omarchy-radius-small);
-  font-size: var(--omarchy-font-caption); line-height: var(--omarchy-line-caption, normal); font-weight: bold; white-space: pre;
-  background: ${alpha("var(--tone)", "var(--omarchy-control-selected-fill-alpha)")}; color: var(--tone);
+  min-width: calc(var(--sigmaos-line-caption, 13px) + 2 * (${space(1)} + var(--line)));
+  border-radius: var(--sigmaos-radius-small);
+  font-size: var(--sigmaos-font-caption); line-height: var(--sigmaos-line-caption, normal); font-weight: bold; white-space: pre;
+  background: ${alpha("var(--tone)", "var(--sigmaos-control-selected-fill-alpha)")}; color: var(--tone);
 }
-:host([data-neutral]) { background: var(--omarchy-control-normal-fill); }
+:host([data-neutral]) { background: var(--sigmaos-control-normal-fill); }
 :host([data-neutral])::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
-  border-style: solid; border-color: var(--omarchy-control-normal-border); border-width: var(--omarchy-control-normal-border-width); }
-:host([filled]) { background: var(--tone); color: var(--omarchy-background); }
+  border-style: solid; border-color: var(--sigmaos-control-normal-border); border-width: var(--sigmaos-control-normal-border-width); }
+:host([filled]) { background: var(--tone); color: var(--sigmaos-background); }
 `;
   setup() {
     this.shadowRoot.innerHTML = `<span></span>`;
@@ -610,7 +610,7 @@ export class Badge extends OmarchyElement {
   update() {
     this.shadowRoot.querySelector("span").textContent = this.text;
     const t = this.tone === "muted" ? "" : this.tone;
-    this.style.setProperty("--tone", tone(t, "var(--omarchy-foreground)"));
+    this.style.setProperty("--tone", tone(t, "var(--sigmaos-foreground)"));
     this.toggleAttribute("data-neutral", !t && !this.filled);
   }
 }
@@ -618,14 +618,14 @@ export class Badge extends OmarchyElement {
 // ---------------------------------------------------------------------------------------------
 // StatusDot: a dot ringed in the surface color. Always a circle.
 
-export class StatusDot extends OmarchyElement {
+export class StatusDot extends SigmaOSElement {
   static props = { tone: ["string", "success"], size: ["number", 0], ring: ["number", -1], ground: ["string", null] };
   static css = `
 :host {
   --size: ${space(8)}; --ring: max(1px, ${space(2)});
   display: inline-block; flex: none; vertical-align: middle; box-sizing: border-box;
   width: calc(var(--size) + 2 * var(--ring)); height: calc(var(--size) + 2 * var(--ring));
-  border-radius: 50%; background: var(--ground, var(--omarchy-popups-background)); padding: var(--ring);
+  border-radius: 50%; background: var(--ground, var(--sigmaos-popups-background)); padding: var(--ring);
 }
 :host([ring="0"]) { background: transparent; }
 .dot { width: var(--size); height: var(--size); border-radius: 50%; background: var(--tone); }
@@ -635,7 +635,7 @@ export class StatusDot extends OmarchyElement {
     this.setAttribute("role", "img");
   }
   update() {
-    this.style.setProperty("--tone", tone(this.tone, "var(--omarchy-foreground)"));
+    this.style.setProperty("--tone", tone(this.tone, "var(--sigmaos-foreground)"));
     if (this.size > 0) this.style.setProperty("--size", `${this.size}px`);
     if (this.ring >= 0) this.style.setProperty("--ring", `${this.ring}px`);
     if (this.ground) this.style.setProperty("--ground", this.ground);
@@ -650,7 +650,7 @@ export class StatusDot extends OmarchyElement {
 
 const AVATAR_SIZES = { small: "icon-large", medium: "display-large" };
 
-export class Avatar extends OmarchyElement {
+export class Avatar extends SigmaOSElement {
   static props = {
     name: ["string", ""],
     source: ["string", ""],
@@ -664,22 +664,22 @@ export class Avatar extends OmarchyElement {
   };
   static css = `
 :host { display: inline-block; position: relative; flex: none; vertical-align: middle; width: var(--px); height: var(--px);
-  --corner: min(var(--omarchy-radius), calc(var(--px) / 2)); }
+  --corner: min(var(--sigmaos-radius), calc(var(--px) / 2)); }
 :host([round]) { --corner: calc(var(--px) / 2); }
 .pic, .icon, .tile { position: absolute; inset: 0; width: 100%; height: 100%; display: none; }
 .pic { object-fit: cover; border-radius: var(--corner); }
 .icon { object-fit: contain; }
-.tile { border-radius: var(--corner); background: var(--omarchy-control-selected-fill); align-items: center; justify-content: center; }
-.mark { font-size: round(calc(var(--px) * 0.5), 1px); line-height: 1; white-space: pre; color: var(--omarchy-foreground); }
+.tile { border-radius: var(--corner); background: var(--sigmaos-control-selected-fill); align-items: center; justify-content: center; }
+.mark { font-size: round(calc(var(--px) * 0.5), 1px); line-height: 1; white-space: pre; color: var(--sigmaos-foreground); }
 .mark.bold { font-weight: bold; }
 .show { display: block; }
 .tile.show { display: flex; }
-omarchy-status-dot { position: absolute; display: none; --size: max(${space(6)}, round(calc(var(--px) * 0.28), 1px));
+sigmaos-status-dot { position: absolute; display: none; --size: max(${space(6)}, round(calc(var(--px) * 0.28), 1px));
   right: calc(-1 * var(--ring, max(1px, ${space(2)}))); bottom: calc(-1 * var(--ring, max(1px, ${space(2)}))); }
-omarchy-status-dot.show { display: inline-block; }
+sigmaos-status-dot.show { display: inline-block; }
 `;
   setup() {
-    this.shadowRoot.innerHTML = `<img class="pic" alt=""><img class="icon" alt=""><div class="tile"><span class="mark"></span></div><omarchy-status-dot></omarchy-status-dot>`;
+    this.shadowRoot.innerHTML = `<img class="pic" alt=""><img class="icon" alt=""><div class="tile"><span class="mark"></span></div><sigmaos-status-dot></sigmaos-status-dot>`;
     this.setAttribute("role", "img");
     this._pic = { src: "", state: "none" };
     this._icon = { key: "", url: null, state: "none" };
@@ -703,7 +703,7 @@ omarchy-status-dot.show { display: inline-block; }
   /** The avatar's size in px: pixel-size, else small / medium / large from the font tokens. */
   get pixels() {
     if (this.pixelSize > 0) return this.pixelSize;
-    const f = (omarchyApi().tokens || {}).font || {};
+    const f = (sigmaosApi().tokens || {}).font || {};
     if (this.size === "small") return f.iconLarge || 18;
     if (this.size === "large") return (f.display || 24) * 2;
     return f.displayLarge || 28;
@@ -715,7 +715,7 @@ omarchy-status-dot.show { display: inline-block; }
     return (code >= 0xd800 && code < 0xdc00 ? text.slice(0, 2) : text.charAt(0)).toUpperCase();
   }
   _lookupIcon(px) {
-    const api = omarchyApi();
+    const api = sigmaosApi();
     const devicePx = Math.ceil(px * (window.devicePixelRatio || 1));
     const key = this.iconName ? `${api.iconTheme}\n${devicePx}\n${this.iconName}` : "";
     if (key === this._icon.key) return;
@@ -742,7 +742,7 @@ omarchy-status-dot.show { display: inline-block; }
     const px = this.pixels;
     this.style.setProperty(
       "--px",
-      this.pixelSize > 0 ? `${px}px` : this.size === "large" ? "calc(var(--omarchy-font-display) * 2)" : `var(--omarchy-font-${AVATAR_SIZES[this.size] || AVATAR_SIZES.medium})`,
+      this.pixelSize > 0 ? `${px}px` : this.size === "large" ? "calc(var(--sigmaos-font-display) * 2)" : `var(--sigmaos-font-${AVATAR_SIZES[this.size] || AVATAR_SIZES.medium})`,
     );
 
     const pic = this.$(".pic");
@@ -765,7 +765,7 @@ omarchy-status-dot.show { display: inline-block; }
     mark.textContent = this.glyph || this.initial;
     mark.classList.toggle("bold", !this.glyph);
 
-    const dot = this.$("omarchy-status-dot");
+    const dot = this.$("sigmaos-status-dot");
     dot.classList.toggle("show", !!this.status);
     if (this.status) dot.setAttribute("tone", this.status);
     if (this.ground) dot.setAttribute("ground", this.ground);
@@ -790,17 +790,17 @@ omarchy-status-dot.show { display: inline-block; }
 // ---------------------------------------------------------------------------------------------
 // TileGrid: tiles of a glyph (or a medium Avatar) above a label of up to two lines.
 
-export class TileGrid extends OmarchyElement {
+export class TileGrid extends SigmaOSElement {
   static props = { tiles: ["json", () => []], columns: ["number", 4], cellWidth: ["number", 0], cursorIndex: ["number", -1], currentIndex: ["number", -1] };
   static css = `${SURFACE_CSS}
 :host { --cell: ${space(88)}; display: inline-grid; grid-auto-rows: auto; vertical-align: top; }
-.tile { width: var(--cell); box-sizing: border-box; padding: var(--omarchy-space-md) 0; cursor: pointer; user-select: none; -webkit-user-select: none;
-  display: flex; flex-direction: column; align-items: center; gap: var(--omarchy-space-md); }
-.icon { width: 100%; height: max(var(--omarchy-line-display, 32px), var(--omarchy-font-display-large)); display: flex; align-items: center; justify-content: center; }
-.g { font-size: var(--omarchy-font-display); line-height: var(--omarchy-line-display, normal); white-space: pre; color: var(--omarchy-foreground); }
-.label { box-sizing: border-box; width: 100%; padding: 0 var(--omarchy-space-md); text-align: center; color: var(--omarchy-foreground);
-  font-size: var(--omarchy-font-body-small); line-height: var(--omarchy-line-body-small, 15px);
-  height: calc(2 * var(--omarchy-line-body-small, 15px)); overflow: hidden; white-space: normal; overflow-wrap: break-word;
+.tile { width: var(--cell); box-sizing: border-box; padding: var(--sigmaos-space-md) 0; cursor: pointer; user-select: none; -webkit-user-select: none;
+  display: flex; flex-direction: column; align-items: center; gap: var(--sigmaos-space-md); }
+.icon { width: 100%; height: max(var(--sigmaos-line-display, 32px), var(--sigmaos-font-display-large)); display: flex; align-items: center; justify-content: center; }
+.g { font-size: var(--sigmaos-font-display); line-height: var(--sigmaos-line-display, normal); white-space: pre; color: var(--sigmaos-foreground); }
+.label { box-sizing: border-box; width: 100%; padding: 0 var(--sigmaos-space-md); text-align: center; color: var(--sigmaos-foreground);
+  font-size: var(--sigmaos-font-body-small); line-height: var(--sigmaos-line-body-small, 15px);
+  height: calc(2 * var(--sigmaos-line-body-small, 15px)); overflow: hidden; white-space: normal; overflow-wrap: break-word;
   display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
 `;
   setup() {
@@ -825,7 +825,7 @@ export class TileGrid extends OmarchyElement {
         .map((t, i) => {
           const avatared = t.source !== undefined || t.name !== undefined;
           const icon = avatared
-            ? `<omarchy-avatar name="${esc(t.name || t.label || "")}" source="${esc(t.source || "")}" glyph="${esc(t.glyph || "")}"></omarchy-avatar>`
+            ? `<sigmaos-avatar name="${esc(t.name || t.label || "")}" source="${esc(t.source || "")}" glyph="${esc(t.glyph || "")}"></sigmaos-avatar>`
             : `<span class="g">${esc(t.glyph || "")}</span>`;
           return `<div class="tile surface" role="gridcell" data-index="${i}"><div class="icon">${icon}</div><div class="label">${esc(t.label || "")}</div></div>`;
         })
@@ -841,13 +841,13 @@ export class TileGrid extends OmarchyElement {
 }
 
 export const elements = {
-  "omarchy-list-row": ListRow,
-  "omarchy-scroll-area": ScrollArea,
-  "omarchy-key-value": KeyValue,
-  "omarchy-hero": Hero,
-  "omarchy-badge": Badge,
-  "omarchy-status-dot": StatusDot,
-  "omarchy-avatar": Avatar,
-  "omarchy-tile-grid": TileGrid,
+  "sigmaos-list-row": ListRow,
+  "sigmaos-scroll-area": ScrollArea,
+  "sigmaos-key-value": KeyValue,
+  "sigmaos-hero": Hero,
+  "sigmaos-badge": Badge,
+  "sigmaos-status-dot": StatusDot,
+  "sigmaos-avatar": Avatar,
+  "sigmaos-tile-grid": TileGrid,
 };
 

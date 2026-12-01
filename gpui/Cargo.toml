@@ -1,7 +1,7 @@
-# The GPUI binding, in a workspace of its own so GPUI's tree stays out of omarchy-ui's.
+# The GPUI binding, in a workspace of its own so GPUI's tree stays out of sigmaos-ui's.
 [workspace]
 resolver = "3"
-members = ["omarchy-gpui", "gallery"]
+members = ["sigmaos-gpui", "gallery"]
 
 [workspace.package]
 edition = "2024"
@@ -15,7 +15,7 @@ gpui = { package = "gpui-pre", version = "=0.3.10" }
 gpui_platform = { package = "gpui-pre-platform", version = "=0.3.10" }
 gpui_wgpu = { package = "gpui-pre-wgpu", version = "=0.3.10" }
 gpui-component = { version = "=0.8.1" }
-omarchy-theme = { path = "../crates/omarchy-theme" }
+sigmaos-theme = { path = "../crates/sigmaos-theme" }
 
 [profile.dev.package."*"]
 opt-level = 2

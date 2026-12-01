@@ -3,7 +3,7 @@ package ui
 import (
 	"math"
 
-	"omarchy-ui/tui/bubbletea/omarchy"
+	"sigmaos-ui/tui/bubbletea/sigmaos"
 )
 
 // Levels, work in progress, emptiness and outcomes (spec/terminal.md, Feedback).
@@ -45,8 +45,8 @@ func (m Meter) Size(*Theme) (int, int) {
 func (m Meter) Draw(t *Theme, area Rect, buf *Buffer) {
 	y := area.Y
 	if m.header() {
-		omarchy.TextFit(t, buf, area.X, y, m.label, area.W, t.Fg())
-		omarchy.TextRight(t, buf, area.Right(), y, m.valueText, t.Dim())
+		sigmaos.TextFit(t, buf, area.X, y, m.label, area.W, t.Fg())
+		sigmaos.TextRight(t, buf, area.Right(), y, m.valueText, t.Dim())
 		y++
 	}
 	w := area.W
@@ -54,17 +54,17 @@ func (m Meter) Draw(t *Theme, area Rect, buf *Buffer) {
 	if m.alarming {
 		k = t.Urgent()
 	}
-	omarchy.HLine(t, buf, area.X, y, w, "━", t.Track())
+	sigmaos.HLine(t, buf, area.X, y, w, "━", t.Track())
 	from, to := 0, int(roundf(m.value*float32(w)))
 	if m.segment != nil {
 		from, to = m.segment[0], m.segment[1]
 	}
 	for i := from; i < min(to, w); i++ {
-		omarchy.Put(t, buf, area.X+i, y, "━", k)
+		sigmaos.Put(t, buf, area.X+i, y, "━", k)
 	}
 	for _, f := range m.markers {
 		i := int(roundf(max(0, min(1, f)) * float32(sub(w, 1))))
-		omarchy.Put(t, buf, area.X+i, y, "╋", k)
+		sigmaos.Put(t, buf, area.X+i, y, "╋", k)
 	}
 }
 
@@ -88,7 +88,7 @@ func (p ProgressBar) Label(l string) ProgressBar     { p.meter = p.meter.Label(l
 func (p ProgressBar) ValueText(v string) ProgressBar { p.meter = p.meter.ValueText(v); return p }
 func (p ProgressBar) Width(w int) ProgressBar        { p.meter = p.meter.Width(w); return p }
 
-// Animating is true while it moves (ask for frames: omarchy.Animate).
+// Animating is true while it moves (ask for frames: sigmaos.Animate).
 func (p ProgressBar) Animating(t *Theme) bool { return p.indeterminate && !t.ReduceMotion() }
 
 func (p ProgressBar) Size(t *Theme) (int, int) { return p.meter.Size(t) }
@@ -105,7 +105,7 @@ func (p ProgressBar) Draw(t *Theme, area Rect, buf *Buffer) {
 		start = math.Round(3 * w / 8)
 	} else {
 		x := float64(t.Clock()%1400) / 1400
-		e := omarchy.CubicBezier([4]float64{0.42, 0, 0.58, 1}, x)
+		e := sigmaos.CubicBezier([4]float64{0.42, 0, 0.58, 1}, x)
 		start = math.Round(-seg + (w+seg)*e)
 	}
 	from := int(math.Max(start, 0))
@@ -148,7 +148,7 @@ func SpinnerOpacity(clock uint64) float64 {
 	if p > 1 {
 		x = 2 - p
 	}
-	return 0.5 + 0.5*omarchy.CubicBezier([4]float64{0.42, 0, 0.58, 1}, x)
+	return 0.5 + 0.5*sigmaos.CubicBezier([4]float64{0.42, 0, 0.58, 1}, x)
 }
 
 func (s Spinner) Size(*Theme) (int, int) { return 1, 1 }
@@ -164,13 +164,13 @@ func (s Spinner) Draw(t *Theme, area Rect, buf *Buffer) {
 		if !still {
 			o = SpinnerOpacity(t.Clock())
 		}
-		omarchy.Put(t, buf, area.X, area.Y, s.glyph, k.WithAlpha(o))
+		sigmaos.Put(t, buf, area.X, area.Y, s.glyph, k.WithAlpha(o))
 	} else {
 		f := 0
 		if !still {
 			f = SpinnerFrame(t.Clock())
 		}
-		omarchy.Put(t, buf, area.X, area.Y, SpinnerFrames[f], k)
+		sigmaos.Put(t, buf, area.X, area.Y, SpinnerFrames[f], k)
 	}
 }
 
@@ -199,9 +199,9 @@ func (e EmptyState) Width(w int) EmptyState     { e.width = w; return e }
 func (e EmptyState) lines() ([]string, []string) {
 	var hint []string
 	if e.hint != "" {
-		hint = omarchy.WrapText(e.hint, e.width)
+		hint = sigmaos.WrapText(e.hint, e.width)
 	}
-	return omarchy.WrapText(e.title, e.width), hint
+	return sigmaos.WrapText(e.title, e.width), hint
 }
 
 func (e EmptyState) Size(*Theme) (int, int) {
@@ -224,16 +224,16 @@ func (e EmptyState) Draw(t *Theme, area Rect, buf *Buffer) {
 	}
 	y := area.Y
 	if e.glyph != "" {
-		omarchy.TextCenter(t, buf, area.X, y, area.W, e.glyph, glyphInk)
+		sigmaos.TextCenter(t, buf, area.X, y, area.W, e.glyph, glyphInk)
 		y++
 	}
 	title, hint := e.lines()
 	for _, l := range title {
-		omarchy.TextCenter(t, buf, area.X, y, area.W, l, titleInk)
+		sigmaos.TextCenter(t, buf, area.X, y, area.W, l, titleInk)
 		y++
 	}
 	for _, l := range hint {
-		omarchy.TextCenter(t, buf, area.X, y, area.W, l, hintInk)
+		sigmaos.TextCenter(t, buf, area.X, y, area.W, l, hintInk)
 		y++
 	}
 	if e.action != "" {
@@ -289,11 +289,11 @@ func (b Banner) Draw(t *Theme, area Rect, buf *Buffer) {
 	}
 	k := tone.Color(t, t.Accent())
 	control(t, buf, area.X, area.Y, area.W, Look{Fill: t.Shown().Controls.Normal.Fill, Border: &k, Text: t.Fg()})
-	omarchy.Put(t, buf, area.X+2, area.Y, b.toneGlyph(), k)
+	sigmaos.Put(t, buf, area.X+2, area.Y, b.toneGlyph(), k)
 	right := sub(area.Right(), 2)
 	if b.dismissible {
 		right = sub(right, 1)
-		omarchy.Put(t, buf, right, area.Y, GlyphClose, t.Dim())
+		sigmaos.Put(t, buf, right, area.Y, GlyphClose, t.Dim())
 		t.Hit("banner-dismiss", rect(right, area.Y, 1, 1))
 		right = sub(right, 1)
 	}
@@ -304,7 +304,7 @@ func (b Banner) Draw(t *Theme, area Rect, buf *Buffer) {
 		btn.Draw(t, rect(right, area.Y, bw, 1), buf)
 		right = sub(right, 1)
 	}
-	omarchy.TextFit(t, buf, area.X+4, area.Y, b.text, sub(right, area.X+4), t.Fg())
+	sigmaos.TextFit(t, buf, area.X+4, area.Y, b.text, sub(right, area.X+4), t.Fg())
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -339,15 +339,15 @@ func (n Toast) Size(*Theme) (int, int) {
 }
 
 func (n Toast) Draw(t *Theme, area Rect, buf *Buffer) {
-	omarchy.Clear(buf, area)
+	sigmaos.Clear(buf, area)
 	s := &t.Shown().Surfaces.Notifications
-	inner := omarchy.Frame(t, buf, area, s.Border.Color, "", Ink{})
+	inner := sigmaos.Frame(t, buf, area, s.Border.Color, "", Ink{})
 	if n.cursor {
-		omarchy.Fill(t, buf, inner, t.Shown().Controls.Hover.Fill)
+		sigmaos.Fill(t, buf, inner, t.Shown().Controls.Hover.Fill)
 	}
 	x := inner.X + 1
 	if n.glyph != "" {
-		omarchy.Put(t, buf, x, inner.Y, n.glyph, s.Text)
+		sigmaos.Put(t, buf, x, inner.Y, n.glyph, s.Text)
 		x += 2
 	}
 	right := sub(inner.Right(), 1)
@@ -358,13 +358,13 @@ func (n Toast) Draw(t *Theme, area Rect, buf *Buffer) {
 		b.Draw(t, rect(right, inner.Y, bw, 1), buf)
 		right = sub(right, 1)
 	}
-	omarchy.TextFit(t, buf, x, inner.Y, n.title, sub(right, x), bold(s.Text, true))
+	sigmaos.TextFit(t, buf, x, inner.Y, n.title, sub(right, x), bold(s.Text, true))
 	if n.text != "" {
-		omarchy.TextFit(t, buf, x, inner.Y+1, n.text, sub(right, x), s.Text.Darker(1.15))
+		sigmaos.TextFit(t, buf, x, inner.Y+1, n.text, sub(right, x), s.Text.Darker(1.15))
 	}
 	if n.hasCountdown && n.countdown >= 0 {
 		w := sub(area.W, 2)
 		k := int(roundf(max(0, min(1, n.countdown)) * float32(w)))
-		omarchy.HLine(t, buf, area.X+1, area.Bottom()-1, k, "━", s.Countdown)
+		sigmaos.HLine(t, buf, area.X+1, area.Bottom()-1, k, "━", s.Countdown)
 	}
 }

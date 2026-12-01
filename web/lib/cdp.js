@@ -14,9 +14,9 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { REPO } from "./core.js";
 
-/** The Chromium to drive: $OMARCHY_WEB_CHROMIUM, else the system's. */
+/** The Chromium to drive: $SIGMAOS_WEB_CHROMIUM, else the system's. */
 export function findChromium(env = process.env) {
-  if (env.OMARCHY_WEB_CHROMIUM) return env.OMARCHY_WEB_CHROMIUM;
+  if (env.SIGMAOS_WEB_CHROMIUM) return env.SIGMAOS_WEB_CHROMIUM;
   for (const p of ["/usr/bin/chromium", "/usr/bin/chromium-browser", "/usr/bin/google-chrome-stable", "/usr/bin/google-chrome"]) {
     if (existsSync(p)) return p;
   }
@@ -26,7 +26,7 @@ export function findChromium(env = process.env) {
 /** Scratch space for browser profiles: the checkout's build/ when there is one (a small /tmp
  *  fills up), else the system temp dir. */
 export function scratchDir(prefix) {
-  const base = process.env.OMARCHY_WEB_TMP || (existsSync(join(REPO, "build")) ? join(REPO, "build/web/tmp") : tmpdir());
+  const base = process.env.SIGMAOS_WEB_TMP || (existsSync(join(REPO, "build")) ? join(REPO, "build/web/tmp") : tmpdir());
   mkdirSync(base, { recursive: true });
   return mkdtempSync(join(base, prefix));
 }
@@ -238,7 +238,7 @@ function withTimeout(promise, ms, what) {
  * Start headless Chromium. Never shows a window: --headless, and the pipe instead of a port.
  */
 export async function launch({ chromium = findChromium(), args = [], env = process.env } = {}) {
-  if (!chromium) throw new Error("no Chromium: install chromium or set OMARCHY_WEB_CHROMIUM");
+  if (!chromium) throw new Error("no Chromium: install chromium or set SIGMAOS_WEB_CHROMIUM");
   const profile = scratchDir("chromium-");
   const child = spawn(
     chromium,
@@ -302,13 +302,13 @@ export async function launch({ chromium = findChromium(), args = [], env = proce
 
 /**
  * Give a page the state of the core and icon lookups, as the Electron preload would: before any
- * script runs, `window.omarchyBridge` holds { initial, subscribe(cb), icons(size, names) }.
+ * script runs, `window.sigmaosBridge` holds { initial, subscribe(cb), icons(size, names) }.
  * Returns { push(state) } to deliver a change.
  */
 export async function bridgePage(page, initial, lookup) {
-  await page.send("Runtime.addBinding", { name: "__omarchyIconRequest" });
+  await page.send("Runtime.addBinding", { name: "__sigmaosIconRequest" });
   page.on("Runtime.bindingCalled", async (p) => {
-    if (p.name !== "__omarchyIconRequest") return;
+    if (p.name !== "__sigmaosIconRequest") return;
     const { id, size, names } = JSON.parse(p.payload);
     let found = {};
     try {
@@ -316,26 +316,26 @@ export async function bridgePage(page, initial, lookup) {
     } catch {
       found = {};
     }
-    await page.send("Runtime.evaluate", { expression: `window.__omarchyIconReply(${id}, ${JSON.stringify(found)})` }).catch(() => {});
+    await page.send("Runtime.evaluate", { expression: `window.__sigmaosIconReply(${id}, ${JSON.stringify(found)})` }).catch(() => {});
   });
   const source = `(() => {
     const waiting = new Map();
     let next = 1;
     let deliver = null;
-    window.__omarchyIconReply = (id, found) => { const r = waiting.get(id); waiting.delete(id); if (r) r(found); };
-    window.__omarchyDeliver = (state) => { if (deliver) deliver(state); };
-    window.omarchyBridge = {
+    window.__sigmaosIconReply = (id, found) => { const r = waiting.get(id); waiting.delete(id); if (r) r(found); };
+    window.__sigmaosDeliver = (state) => { if (deliver) deliver(state); };
+    window.sigmaosBridge = {
       initial: ${JSON.stringify(initial)},
       subscribe(cb) { deliver = cb; },
       icons(size, names) {
         const id = next++;
-        return new Promise((resolve) => { waiting.set(id, resolve); __omarchyIconRequest(JSON.stringify({ id, size, names })); });
+        return new Promise((resolve) => { waiting.set(id, resolve); __sigmaosIconRequest(JSON.stringify({ id, size, names })); });
       },
     };
   })();`;
   await page.send("Page.addScriptToEvaluateOnNewDocument", { source });
   return {
-    push: (state) => page.eval(`window.__omarchyDeliver(${JSON.stringify(state)})`),
+    push: (state) => page.eval(`window.__sigmaosDeliver(${JSON.stringify(state)})`),
   };
 }
 

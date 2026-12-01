@@ -1,14 +1,14 @@
-// The Qt gallery: every Omarchy UI component in the live theme, live-updating on theme switches.
+// The Qt gallery: every SigmaOS UI component in the live theme, live-updating on theme switches.
 //
-//   omarchy-qt-gallery                          a window, following the desktop theme
-//   omarchy-qt-gallery --section buttons        one section (spec/gallery.md)
-//   omarchy-qt-gallery --list-sections          the sections, in order (Sections.qml)
-//   omarchy-qt-gallery --snap out.png           render offscreen to a PNG and exit
-//   omarchy-qt-gallery --dump-tokens            print the canonical token JSON and exit
-//   omarchy-qt-gallery --qml view.qml --snap out.png   render any QML file with the kit (an Item or a Window)
-//   omarchy-qt-gallery --watch-tokens           print it on one line, then a line per change (Tokens.changed)
-//   omarchy-qt-gallery --icon firefox --icon-size 96   print the file an icon name resolves to
-//   OMARCHY_UI_THEME_DIR=fixtures/themes/nord omarchy-qt-gallery --snap nord.png
+//   sigmaos-qt-gallery                          a window, following the desktop theme
+//   sigmaos-qt-gallery --section buttons        one section (spec/gallery.md)
+//   sigmaos-qt-gallery --list-sections          the sections, in order (Sections.qml)
+//   sigmaos-qt-gallery --snap out.png           render offscreen to a PNG and exit
+//   sigmaos-qt-gallery --dump-tokens            print the canonical token JSON and exit
+//   sigmaos-qt-gallery --qml view.qml --snap out.png   render any QML file with the kit (an Item or a Window)
+//   sigmaos-qt-gallery --watch-tokens           print it on one line, then a line per change (Tokens.changed)
+//   sigmaos-qt-gallery --icon firefox --icon-size 96   print the file an icon name resolves to
+//   SIGMAOS_UI_THEME_DIR=fixtures/themes/nord sigmaos-qt-gallery --snap nord.png
 
 #include <QCommandLineParser>
 #include <QFile>
@@ -26,7 +26,7 @@
 #include <QTimer>
 #include <cstdio>
 
-#include "omarchyui.h"
+#include "sigmaosui.h"
 #include "themesource.h"
 #include "iconlookup.h"
 
@@ -62,8 +62,8 @@ int main(int argc, char **argv) {
   if (!qEnvironmentVariableIsSet("QT_FORCE_STDERR_LOGGING")) qputenv("QT_FORCE_STDERR_LOGGING", "1");
 
   QGuiApplication app(argc, argv);
-  app.setApplicationName("omarchy-qt-gallery");
-  app.setDesktopFileName("omarchy-qt-gallery");
+  app.setApplicationName("sigmaos-qt-gallery");
+  app.setDesktopFileName("sigmaos-qt-gallery");
 
   QCommandLineParser args;
   args.addHelpOption();
@@ -94,7 +94,7 @@ int main(int argc, char **argv) {
   gallery.section = args.value("section");
   gallery.width = args.value("width").toInt();
 
-  OmarchyUi::registerTypes();
+  SigmaOSUi::registerTypes();
   if (args.isSet("icon")) {
     printf("%s\n", qPrintable(IconLookup::instance()->path(args.value("icon"), args.value("icon-size").toInt())));
     return 0;
@@ -104,7 +104,7 @@ int main(int argc, char **argv) {
 
   if (args.isSet("dump-tokens") || args.isSet("watch-tokens")) {
     QQmlComponent dumper(&engine);
-    dumper.setData("import QtQuick\nimport Omarchy.Theme\nQtObject { function dump() { return JSON.stringify(Tokens.canonical()) } }", QUrl());
+    dumper.setData("import QtQuick\nimport SigmaOS.Theme\nQtObject { function dump() { return JSON.stringify(Tokens.canonical()) } }", QUrl());
     QObject *obj = dumper.create();
     if (!obj) {
       fprintf(stderr, "%s\n", qPrintable(dumper.errorString()));
@@ -117,11 +117,11 @@ int main(int argc, char **argv) {
       printf("%s", doc.toJson(QJsonDocument::Indented).constData());
       return 0;
     }
-    // As `omarchy-theme --watch` prints them: one compact line now, then one per change, from
+    // As `sigmaos-theme --watch` prints them: one compact line now, then one per change, from
     // the C++ changed hook (the same moment and tokens as QML's Tokens.changed).
     printf("%s\n", doc.toJson(QJsonDocument::Compact).constData());
     fflush(stdout);
-    QObject::connect(OmarchyUi::Theme::instance(), &OmarchyUi::Theme::changed, &app, [](const QJsonObject &tokens) {
+    QObject::connect(SigmaOSUi::Theme::instance(), &SigmaOSUi::Theme::changed, &app, [](const QJsonObject &tokens) {
       printf("%s\n", QJsonDocument(tokens).toJson(QJsonDocument::Compact).constData());
       fflush(stdout);
     });
@@ -146,7 +146,7 @@ int main(int argc, char **argv) {
       if (!item) return 1;
       window = new QQuickWindow();
       QQmlComponent bg(&engine);
-      bg.setData("import QtQuick\nimport Omarchy.Theme as T\nQtObject { property color c: T.Color.background }", QUrl());
+      bg.setData("import QtQuick\nimport SigmaOS.Theme as T\nQtObject { property color c: T.Color.background }", QUrl());
       QObject *b = bg.create();
       window->setColor(b ? b->property("c").value<QColor>() : Qt::black);
       item->setParentItem(window->contentItem());

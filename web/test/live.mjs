@@ -2,11 +2,11 @@
 // The web live-switch test (spec/following.md), in headless Chromium:
 //
 //   tools/live/run node web/test/live.mjs
-//   OMARCHY_UI_REDUCE_MOTION=1 tools/live/run node web/test/live.mjs
+//   SIGMAOS_UI_REDUCE_MOTION=1 tools/live/run node web/test/live.mjs
 //
-// The dev helper follows `omarchy-theme --watch --state` in the test HOME and serves it as events;
-// a page imports @omarchy/ui and records its changed hook and every frame's --omarchy-background.
-// Then the theme switches the way `omarchy theme set` does (tools/live/theme-set), and the checks
+// The dev helper follows `sigmaos-theme --watch --state` in the test HOME and serves it as events;
+// a page imports @sigmaos/ui and records its changed hook and every frame's --sigmaos-background.
+// Then the theme switches the way `sigmaos theme set` does (tools/live/theme-set), and the checks
 // of live-check.js run: one hook with the new tokens, revision 1, the variable changed, and a fade
 // (none under reduced motion).
 
@@ -18,13 +18,13 @@ import { serve } from "../dev/serve.js";
 import { check } from "./live-check.js";
 
 const web = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const home = process.env.OMARCHY_UI_LIVE_HOME;
-const switcher = process.env.OMARCHY_UI_LIVE_SWITCH;
+const home = process.env.SIGMAOS_UI_LIVE_HOME;
+const switcher = process.env.SIGMAOS_UI_LIVE_SWITCH;
 if (!home || !switcher) {
   console.error("run me under tools/live/run");
   process.exit(2);
 }
-const reduced = process.env.OMARCHY_UI_REDUCE_MOTION === "1";
+const reduced = process.env.SIGMAOS_UI_REDUCE_MOTION === "1";
 
 const server = await serve({ root: web, port: 0 });
 const browser = await launch();
@@ -39,7 +39,7 @@ try {
   await page.waitFor("window.__probe.calls.length > 0", { timeout: 5000 });
   // Another 600 ms for a second hook that mustn't come; the samples run 900 ms after the first.
   await sleep(1000);
-  const probe = await page.eval("({ ...window.__probe, revision: omarchy.revision })");
+  const probe = await page.eval("({ ...window.__probe, revision: sigmaos.revision })");
   if (page.errors.length) throw new Error(page.errors.join("\n"));
   const { fail, summary } = check(probe, { reduced });
   if (fail.length) {

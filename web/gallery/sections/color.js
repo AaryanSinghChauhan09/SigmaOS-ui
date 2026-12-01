@@ -2,5 +2,5 @@
 // content is the same in every theme (the chrome follows the theme).
 export default {
   title: "Color",
-  html: `<omarchy-color-picker style="width: 300px; height: 260px" color="#7aa2f7"></omarchy-color-picker>`,
+  html: `<sigmaos-color-picker style="width: 300px; height: 260px" color="#7aa2f7"></sigmaos-color-picker>`,
 };

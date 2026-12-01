@@ -1,9 +1,9 @@
-#include "Omarchy/Layout.h"
+#include "SigmaOS/Layout.h"
 
 #include <QWidget>
 #include <cmath>
 
-namespace Omarchy {
+namespace SigmaOS {
 
 void setFill(QWidget *w, bool horizontal, bool vertical) {
   QSizePolicy p = w->sizePolicy();
@@ -158,4 +158,4 @@ void BoxLayout::setGeometry(const QRect &rect) {
   }
 }
 
-}  // namespace Omarchy
+}  // namespace SigmaOS

@@ -15,7 +15,7 @@ step() {
   echo "build/$dir/$out"
 }
 
-step qt qt/gallery/gallery.pro omarchy-qt-gallery
-step qt-tests qt/tests/tests.pro omarchy-qt-tests
+step qt qt/gallery/gallery.pro sigmaos-qt-gallery
+step qt-tests qt/tests/tests.pro sigmaos-qt-tests
 # The installed-module route (qt/module): `make -C build/qt-module install INSTALL_ROOT=...`.
-step qt-module qt/module/module.pro libomarchyuiplugin.so
+step qt-module qt/module/module.pro libsigmaosuiplugin.so

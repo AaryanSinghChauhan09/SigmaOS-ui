@@ -1,6 +1,6 @@
 #include "gallery.h"
 
-using namespace Omarchy;
+using namespace SigmaOS;
 
 namespace {
 
@@ -32,7 +32,7 @@ void build(Column *body, QWidget *parent) {
   struct Spec {
     const char *tone, *text, *action;
   };
-  for (const Spec &s : {Spec{"info", "Omarchy 3.2 is available", "Update"}, Spec{"success", "Backup finished", ""},
+  for (const Spec &s : {Spec{"info", "SigmaOS 3.2 is available", "Update"}, Spec{"success", "Backup finished", ""},
                         Spec{"warning", "Battery is low (12%)", ""}, Spec{"error", "Could not reach the update server", ""}}) {
     auto *b = new Banner(QString::fromUtf8(s.text), parent);
     b->setTone(QLatin1String(s.tone));
@@ -45,7 +45,7 @@ void build(Column *body, QWidget *parent) {
   // A toast as it draws, held open (the app owns when it shows and the timer).
   auto *toast = new Toast(QStringLiteral("Export finished"), parent);
   toast->setGlyph(Gallery::glyph(0xF012C));
-  toast->setText(QStringLiteral("omarchy-demo.mp4 · 42 MB"));
+  toast->setText(QStringLiteral("sigmaos-demo.mp4 · 42 MB"));
   toast->setActionText(QStringLiteral("Open"));
   toast->setCountdown(0.6);
   body->addWidget(toast);

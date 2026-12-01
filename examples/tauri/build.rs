@@ -1,11 +1,11 @@
 fn main() {
-    // No Node step in this example: the page loads @omarchy/ui's ES modules as they are, from
-    // dist/omarchy-ui (git-ignored). With Vite or another bundler, `import "@omarchy/ui"` in the
+    // No Node step in this example: the page loads @sigmaos/ui's ES modules as they are, from
+    // dist/sigmaos-ui (git-ignored). With Vite or another bundler, `import "@sigmaos/ui"` in the
     // page and let the bundler put it in your frontendDist instead.
     let web = std::path::Path::new("../../web/src");
-    let dest = std::path::Path::new("dist/omarchy-ui");
+    let dest = std::path::Path::new("dist/sigmaos-ui");
     let _ = std::fs::remove_dir_all(dest);
-    copy(web, dest).expect("copy web/src into dist/omarchy-ui");
+    copy(web, dest).expect("copy web/src into dist/sigmaos-ui");
     println!("cargo:rerun-if-changed=../../web/src");
 
     // Lets `--snap` render at 2×: WebKitGTK takes its scale from this GTK function, which the

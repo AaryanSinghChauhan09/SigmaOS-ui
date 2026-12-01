@@ -1,8 +1,8 @@
 //! The `messages` section (spec/gallery.md).
 
-use omarchy_rune::Theme;
-use omarchy_rune::ui::feedback::Tone;
-use omarchy_rune::ui::{Banner, EmptyState, Toast};
+use sigmaos_rune::Theme;
+use sigmaos_rune::ui::feedback::Tone;
+use sigmaos_rune::ui::{Banner, EmptyState, Toast};
 use rune::{El, el, row};
 
 use crate::State;
@@ -28,7 +28,7 @@ pub fn build(_s: &State, t: &Theme, _layer: &mut Vec<El>) -> Vec<El> {
                     .overlay(true)
                     .build(t),
             )),
-        banner(Tone::Info, "Omarchy 3.2 is available")
+        banner(Tone::Info, "SigmaOS 3.2 is available")
             .action("Update")
             .build(t),
         banner(Tone::Success, "Backup finished").build(t),
@@ -37,7 +37,7 @@ pub fn build(_s: &State, t: &Theme, _layer: &mut Vec<El>) -> Vec<El> {
         // A toast as it draws, held open (the app owns when it shows and the timer).
         Toast::new("Export finished")
             .glyph("\u{f012c}")
-            .text("omarchy-demo.mp4 · 42 MB")
+            .text("sigmaos-demo.mp4 · 42 MB")
             .action("Open")
             .countdown(0.6)
             .build(t),

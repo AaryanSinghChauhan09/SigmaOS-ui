@@ -2,7 +2,7 @@
 
 The in-window surface and the title style that go with Card (`spec/components.md`): Pane, for an app's own panes, and Heading, for the titles of panes, toolbars, sections and pages. Both came out of the `composed` section ([`composed.md`](composed.md)), whose inspector had to borrow Card's popup chrome and an ad-hoc `Text`. Token names refer to `spec/tokens.md`; `space(n)` is `Style.space(n)` / `Theme::space(n)`.
 
-| Component | Qt (`import Omarchy.Ui`) | Rune (`omarchy_rune::ui`) | What it is |
+| Component | Qt (`import SigmaOS.Ui`) | Rune (`sigmaos_rune::ui`) | What it is |
 |---|---|---|---|
 | Pane | `Pane` | `Pane` | A flat surface inside an app window (inspector, side panel, settings group): padding, an optional Heading with actions, children in a column. No fill or border by default; a one-side rule or the controls' normal glass on request. |
 | Heading | `Heading` | `Heading`, `HeadingLevel` | A bold title at a font token's size, an optional `textDim` subtitle, an optional trailing slot, left-aligned or centered. |
@@ -20,7 +20,7 @@ Qt `Pane` (on `BorderSurface`) · Rune `Pane`
 1. **Header** (when `title` is set): a Heading at the `title` level with the `subtitle` and, as its trailing slot, the `actions` (IconButtons, a Button, a ToggleSwitch). It fills the content width, so the actions sit at the end.
 2. **Content**: the children in a column, `panelGap` apart, `panelGap` under the header.
 
-**Looks.** Three, from what the Omarchy apps need:
+**Looks.** Three, from what the SigmaOS apps need:
 
 | Look | Qt | Rune | Fill | Edge | Corners | For |
 |---|---|---|---|---|---|---|
@@ -51,7 +51,7 @@ Qt `Heading` · Rune `Heading`
 
 **Anatomy.** A column of the title (bold) over an optional subtitle (`textDim`, regular), `xxs` apart; then, when given, the trailing items, `controlGap` after the lines, `xxs` apart from each other and centered against the lines. Both lines are single lines that elide at the end.
 
-**Levels.** Each level maps to font tokens, so `omarchy display text size` scales them:
+**Levels.** Each level maps to font tokens, so `sigmaos display text size` scales them:
 
 | Level | Qt `level` | Rune | Title | Subtitle | For |
 |---|---|---|---|---|---|
@@ -91,5 +91,5 @@ Two more rows, `xxl` apart, each `huge` apart within and top-aligned:
    - A divided Pane 240 wide, `divider` left: title "Layers", subtitle "3 items", action an IconButton U+F067; content a column of MenuRows Background, Title (checked), Logo.
    - A bordered Pane 240 wide: title "Night light", subtitle "Sunset to sunrise", action a ToggleSwitch on; content a SettingRow "Strength" with a 100-wide Slider at 0.6.
 2. **Headings**, two columns 240 wide, the headings `huge` apart:
-   - "Settings" / "Omarchy" at display; "Appearance" / "Theme, font and rounding" at heading.
+   - "Settings" / "SigmaOS" at display; "Appearance" / "Theme, font and rounding" at heading.
    - "Frame" at title with a trailing IconButton U+F141; "notes.md" / "~/Documents" at title, centered.

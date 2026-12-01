@@ -1,5 +1,5 @@
 // Every element of the kit (spec/components.md and spec/components/*.md), under the spec's names
-// as <omarchy-kebab-name>. Each group lives in its own file and exports `elements`: { tag: class }.
+// as <sigmaos-kebab-name>. Each group lives in its own file and exports `elements`: { tag: class }.
 
 import * as controls from "./controls.js";
 import * as surfaces from "./surfaces.js";
@@ -14,7 +14,7 @@ import * as composed from "./composed.js";
 
 const groups = [controls, surfaces, forms, pickers, lists, feedback, navigation, data, editing, composed];
 
-/** Define every <omarchy-*> element (idempotent). `import "@omarchy/ui"` does this. */
+/** Define every <sigmaos-*> element (idempotent). `import "@sigmaos/ui"` does this. */
 export function defineElements() {
   for (const g of groups) {
     for (const [tag, cls] of Object.entries(g.elements)) cls.define(tag);
@@ -36,4 +36,4 @@ export * from "./navigation.js";
 export * from "./data.js";
 export * from "./editing.js";
 export * from "./composed.js";
-export { OmarchyElement } from "./base.js";
+export { SigmaOSElement } from "./base.js";

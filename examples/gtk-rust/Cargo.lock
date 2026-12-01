@@ -414,7 +414,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "omarchy-gtk"
+name = "sigmaos-gtk"
 version = "0.1.0"
 dependencies = [
  "glib",
@@ -423,10 +423,10 @@ dependencies = [
 ]
 
 [[package]]
-name = "omarchy-ui-example-gtk"
+name = "sigmaos-ui-example-gtk"
 version = "0.1.0"
 dependencies = [
- "omarchy-gtk",
+ "sigmaos-gtk",
 ]
 
 [[package]]

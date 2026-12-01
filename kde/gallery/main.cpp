@@ -1,12 +1,12 @@
-// The KDE / Qt Widgets gallery: every Omarchy UI component as a widget, in the live theme,
+// The KDE / Qt Widgets gallery: every SigmaOS UI component as a widget, in the live theme,
 // following it live (spec/gallery.md).
 //
-//   omarchy-widgets-gallery                                   a window, following the desktop
-//   omarchy-widgets-gallery --section buttons                 one section
-//   omarchy-widgets-gallery --list-sections                   the sections, in order
-//   omarchy-widgets-gallery --snap out.png --section buttons --size 760x400 --scale 2
+//   sigmaos-widgets-gallery                                   a window, following the desktop
+//   sigmaos-widgets-gallery --section buttons                 one section
+//   sigmaos-widgets-gallery --list-sections                   the sections, in order
+//   sigmaos-widgets-gallery --snap out.png --section buttons --size 760x400 --scale 2
 //                                                              render offscreen to a PNG and exit
-//   OMARCHY_UI_THEME_DIR=fixtures/themes/nord OMARCHY_UI_ROUNDING=8 omarchy-widgets-gallery ...
+//   SIGMAOS_UI_THEME_DIR=fixtures/themes/nord SIGMAOS_UI_ROUNDING=8 sigmaos-widgets-gallery ...
 
 #include <QApplication>
 #include <QCommandLineParser>
@@ -19,7 +19,7 @@
 
 #include "gallery.h"
 
-using namespace Omarchy;
+using namespace SigmaOS;
 
 namespace Gallery {
 
@@ -135,8 +135,8 @@ int main(int argc, char **argv) {
   if (!qEnvironmentVariableIsSet("QT_FORCE_STDERR_LOGGING")) qputenv("QT_FORCE_STDERR_LOGGING", "1");
 
   QApplication app(argc, argv);
-  app.setApplicationName(QStringLiteral("omarchy-widgets-gallery"));
-  app.setDesktopFileName(QStringLiteral("omarchy-widgets-gallery"));
+  app.setApplicationName(QStringLiteral("sigmaos-widgets-gallery"));
+  app.setDesktopFileName(QStringLiteral("sigmaos-widgets-gallery"));
 
   QCommandLineParser args;
   args.addHelpOption();
@@ -152,14 +152,14 @@ int main(int argc, char **argv) {
     return 0;
   }
 
-  Omarchy::Widgets::apply(app);
+  SigmaOS::Widgets::apply(app);
 
   const QString only = args.value(QStringLiteral("section"));
   auto *page = new Page(only);
   // Nothing has keyboard focus at first, as in the Qt Quick gallery: the page holds it.
   page->setFocusPolicy(Qt::StrongFocus);
   QScrollArea window;
-  window.setWindowTitle(QStringLiteral("Omarchy UI · KDE"));
+  window.setWindowTitle(QStringLiteral("SigmaOS UI · KDE"));
   window.setFrameShape(QFrame::NoFrame);
   window.setWidgetResizable(true);
   window.setWidget(page);

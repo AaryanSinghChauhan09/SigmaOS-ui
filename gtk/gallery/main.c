@@ -1,16 +1,16 @@
-/* The GTK gallery: every Omarchy UI component in the live theme, following theme switches.
+/* The GTK gallery: every SigmaOS UI component in the live theme, following theme switches.
  *
- *   omarchy-gtk-gallery                              a window, following the desktop theme
- *   omarchy-gtk-gallery --section buttons            one section (spec/gallery.md)
- *   omarchy-gtk-gallery --list-sections              the sections, in order
- *   omarchy-gtk-gallery --snap out.png --section buttons --size 760x220 --scale 2
+ *   sigmaos-gtk-gallery                              a window, following the desktop theme
+ *   sigmaos-gtk-gallery --section buttons            one section (spec/gallery.md)
+ *   sigmaos-gtk-gallery --list-sections              the sections, in order
+ *   sigmaos-gtk-gallery --snap out.png --section buttons --size 760x220 --scale 2
  *                                                    render offscreen to a PNG and exit
- *   omarchy-gtk-gallery --dump-tokens                the tokens it draws with, as canonical JSON
- *   omarchy-gtk-gallery --watch-tokens               one line now, then one per change (the hook)
- *   OMARCHY_UI_THEME_DIR=fixtures/themes/nord omarchy-gtk-gallery --snap nord.png
+ *   sigmaos-gtk-gallery --dump-tokens                the tokens it draws with, as canonical JSON
+ *   sigmaos-gtk-gallery --watch-tokens               one line now, then one per change (the hook)
+ *   SIGMAOS_UI_THEME_DIR=fixtures/themes/nord sigmaos-gtk-gallery --snap nord.png
  *
  * --snap renders on a private broadway display (gallery/headless.c): no window ever shows on
- * the desktop. The OMARCHY_UI_* overrides reach the tokens through libomarchy-theme. */
+ * the desktop. The SIGMAOS_UI_* overrides reach the tokens through libsigmaos-theme. */
 #include "gallery.h"
 #include "headless.h"
 
@@ -42,9 +42,9 @@ static const GOptionEntry entries[] = {
 static GtkWidget *
 build_page (const char *only)
 {
-  OmarchyTheme *theme = omarchy_theme_get_default ();
-  int pad = omarchy_theme_get_spacing (theme, "panelPadding");
-  GtkWidget *page = gtk_box_new (GTK_ORIENTATION_VERTICAL, omarchy_theme_get_spacing (theme, "huge") * 2);
+  SigmaOSTheme *theme = sigmaos_theme_get_default ();
+  int pad = sigmaos_theme_get_spacing (theme, "panelPadding");
+  GtkWidget *page = gtk_box_new (GTK_ORIENTATION_VERTICAL, sigmaos_theme_get_spacing (theme, "huge") * 2);
   gtk_widget_set_margin_start (page, pad);
   gtk_widget_set_margin_end (page, pad);
   gtk_widget_set_margin_top (page, pad);
@@ -57,9 +57,9 @@ build_page (const char *only)
 }
 
 static void
-on_changed (OmarchyTheme *theme, GVariant *tokens, gpointer data)
+on_changed (SigmaOSTheme *theme, GVariant *tokens, gpointer data)
 {
-  printf ("%s\n", omarchy_theme_get_tokens_json (theme));
+  printf ("%s\n", sigmaos_theme_get_tokens_json (theme));
   fflush (stdout);
 }
 
@@ -73,7 +73,7 @@ snap (void)
   }
   if (!headless_start ((int) (opt_scale + 0.5)))
     return 1;
-  omarchy_gtk_init ();
+  sigmaos_gtk_init ();
   GtkWidget *page = build_page (opt_section);
   if (h <= 0) {
     /* As tall as the page, as Qt's gallery window is (at least 200). */
@@ -86,7 +86,7 @@ snap (void)
   gtk_scrolled_window_set_policy (GTK_SCROLLED_WINDOW (scroller), GTK_POLICY_EXTERNAL, GTK_POLICY_EXTERNAL);
   gtk_scrolled_window_set_child (GTK_SCROLLED_WINDOW (scroller), page);
   gtk_window_set_child (GTK_WINDOW (window), scroller);
-  gtk_widget_add_css_class (window, "omarchy-snap");
+  gtk_widget_add_css_class (window, "sigmaos-snap");
   headless_present (GTK_WINDOW (window), w, h);
   /* A still shows nothing focused (no caret, no focus look), as Qt's offscreen window. */
   gtk_window_set_focus (GTK_WINDOW (window), NULL);
@@ -105,9 +105,9 @@ snap (void)
 static void
 activate (GtkApplication *app, gpointer data)
 {
-  omarchy_gtk_init ();
+  sigmaos_gtk_init ();
   GtkWidget *window = gtk_application_window_new (app);
-  gtk_window_set_title (GTK_WINDOW (window), "Omarchy UI · GTK");
+  gtk_window_set_title (GTK_WINDOW (window), "SigmaOS UI · GTK");
   gtk_window_set_default_size (GTK_WINDOW (window), opt_width, 900);
   GtkWidget *scroller = gtk_scrolled_window_new ();
   gtk_scrolled_window_set_policy (GTK_SCROLLED_WINDOW (scroller), GTK_POLICY_NEVER, GTK_POLICY_AUTOMATIC);
@@ -119,7 +119,7 @@ activate (GtkApplication *app, gpointer data)
 int
 main (int argc, char **argv)
 {
-  g_autoptr (GOptionContext) ctx = g_option_context_new ("- the Omarchy UI GTK gallery");
+  g_autoptr (GOptionContext) ctx = g_option_context_new ("- the SigmaOS UI GTK gallery");
   g_option_context_add_main_entries (ctx, entries, NULL);
   g_autoptr (GError) error = NULL;
   if (!g_option_context_parse (ctx, &argc, &argv, &error)) {
@@ -133,12 +133,12 @@ main (int argc, char **argv)
   }
   if (opt_dump || opt_watch) {
     /* No display needed: the theme object alone. */
-    OmarchyTheme *theme = omarchy_theme_get_default ();
+    SigmaOSTheme *theme = sigmaos_theme_get_default ();
     if (opt_dump) {
-      printf ("%s\n", omarchy_theme_get_tokens_json (theme));
+      printf ("%s\n", sigmaos_theme_get_tokens_json (theme));
       return 0;
     }
-    printf ("%s\n", omarchy_theme_get_tokens_json (theme));
+    printf ("%s\n", sigmaos_theme_get_tokens_json (theme));
     fflush (stdout);
     g_signal_connect (theme, "changed", G_CALLBACK (on_changed), NULL);
     GMainLoop *loop = g_main_loop_new (NULL, FALSE);
@@ -147,7 +147,7 @@ main (int argc, char **argv)
   }
   if (opt_snap)
     return snap ();
-  g_autoptr (GtkApplication) app = gtk_application_new ("org.omarchy.ui.GtkGallery", G_APPLICATION_NON_UNIQUE);
+  g_autoptr (GtkApplication) app = gtk_application_new ("org.sigmaos.ui.GtkGallery", G_APPLICATION_NON_UNIQUE);
   g_signal_connect (app, "activate", G_CALLBACK (activate), NULL);
   return g_application_run (G_APPLICATION (app), 1, argv);
 }

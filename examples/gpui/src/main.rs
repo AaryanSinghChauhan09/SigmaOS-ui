@@ -1,9 +1,9 @@
-//! A tiny "Network" panel: the Omarchy look and live theme-following in a GPUI app, with one
-//! call (`omarchy_gpui::init`).
+//! A tiny "Network" panel: the SigmaOS look and live theme-following in a GPUI app, with one
+//! call (`sigmaos_gpui::init`).
 
-use omarchy_gpui::gpui::{prelude::*, *};
-use omarchy_gpui::ui::{Button, Heading, HeadingLevel, ListRow, Pane, Toggle, Tone};
-use omarchy_gpui::{Paint, gpui_platform};
+use sigmaos_gpui::gpui::{prelude::*, *};
+use sigmaos_gpui::ui::{Button, Heading, HeadingLevel, ListRow, Pane, Toggle, Tone};
+use sigmaos_gpui::{Paint, gpui_platform};
 
 const WIDTH: f32 = 400.0;
 
@@ -41,12 +41,12 @@ impl Render for Network {
 
 fn main() {
     #[cfg(feature = "snap")]
-    if omarchy_gpui::snap::from_args((WIDTH, 283.0), |_, _| Network { wifi: true }) {
+    if sigmaos_gpui::snap::from_args((WIDTH, 283.0), |_, _| Network { wifi: true }) {
         return;
     }
     gpui_platform::application().run(|cx| {
         // The one call: the theme, following the desktop, the font and the color fade.
-        omarchy_gpui::init(cx);
+        sigmaos_gpui::init(cx);
         let bounds = Bounds::centered(None, size(px(WIDTH), px(283.0)), cx);
         cx.open_window(
             WindowOptions { window_bounds: Some(WindowBounds::Windowed(bounds)), app_id: Some("network".into()), ..Default::default() },

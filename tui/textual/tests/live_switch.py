@@ -1,8 +1,8 @@
-"""The live-switch test (spec/following.md), run under `tools/live/run`: an `OmarchyApp` runs
-headless and follows the theme, the theme is switched the way `omarchy theme set` does it, and the
-app must see catppuccin-latte through the public API, `OmarchyThemeChanged` once with the new
+"""The live-switch test (spec/following.md), run under `tools/live/run`: an `SigmaOSApp` runs
+headless and follows the theme, the theme is switched the way `sigmaos theme set` does it, and the
+app must see catppuccin-latte through the public API, `SigmaOSThemeChanged` once with the new
 tokens (after they are in effect, on the app's loop), revision 1, a fade that ran and landed
-exactly (the composed screen's painted cell too); under `OMARCHY_UI_REDUCE_MOTION=1`, no fade.
+exactly (the composed screen's painted cell too); under `SIGMAOS_UI_REDUCE_MOTION=1`, no fade.
 
     tools/live/run build/textual/venv/bin/python tui/textual/tests/live_switch.py
 """
@@ -16,9 +16,9 @@ import sys
 import threading
 import time
 
-from omarchy_textual import Depth, OmarchyApp, OmarchyThemeChanged, Theme
-from omarchy_textual.cells.paint import put
-from omarchy_textual.widgets import Canvas
+from sigmaos_textual import Depth, SigmaOSApp, SigmaOSThemeChanged, Theme
+from sigmaos_textual.cells.paint import put
+from sigmaos_textual.widgets import Canvas
 
 LATTE = "#eff1f5ff"
 
@@ -28,7 +28,7 @@ def fail(msg: str) -> None:
     sys.exit(1)
 
 
-class Live(OmarchyApp):
+class Live(SigmaOSApp):
     def __init__(self) -> None:
         theme = Theme.load()
         theme.depth = Depth.TRUE
@@ -57,7 +57,7 @@ class Live(OmarchyApp):
             t.tokens.palette.background.hex() == LATTE and shown != self.start_bg and shown != t.tokens.palette.background
         )
 
-    def on_omarchy_theme_changed(self, event: OmarchyThemeChanged) -> None:
+    def on_sigmaos_theme_changed(self, event: SigmaOSThemeChanged) -> None:
         # After the new tokens are in effect: the public API already reads them.
         if self.kit.theme.tokens.palette.background != event.tokens.palette.background:
             fail("the hook ran before the new tokens were in effect")
@@ -67,9 +67,9 @@ class Live(OmarchyApp):
 
 
 async def main() -> None:
-    home = os.environ.get("OMARCHY_UI_LIVE_HOME") or fail("run me under tools/live/run")
-    switch = os.environ.get("OMARCHY_UI_LIVE_SWITCH") or fail("no OMARCHY_UI_LIVE_SWITCH")
-    reduced = os.environ.get("OMARCHY_UI_REDUCE_MOTION") == "1"
+    home = os.environ.get("SIGMAOS_UI_LIVE_HOME") or fail("run me under tools/live/run")
+    switch = os.environ.get("SIGMAOS_UI_LIVE_SWITCH") or fail("no SIGMAOS_UI_LIVE_SWITCH")
+    reduced = os.environ.get("SIGMAOS_UI_REDUCE_MOTION") == "1"
     app = Live()
     async with app.run_test(size=(8, 2), notifications=False) as pilot:
         await asyncio.sleep(0.3)

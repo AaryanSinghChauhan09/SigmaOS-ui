@@ -115,7 +115,7 @@ export const tests = {
   },
 
   async menu_closes_on_a_press_outside(t) {
-    await t.mount(`<omarchy-button id="b" text="Open" bordered></omarchy-button>
+    await t.mount(`<sigmaos-button id="b" text="Open" bordered></sigmaos-button>
       <sigmaos-menu id="m" trigger="b"><sigmaos-menu-item text="One"></sigmaos-menu-item></sigmaos-menu>`);
     await t.eval(`document.getElementById("m").open()`);
     const m = await t.box("#m");
@@ -127,7 +127,7 @@ export const tests = {
 
   async menu_context_menu_opens_at_the_pointer(t) {
     await t.mount(`<div id="area" style="width: 400px; height: 300px"></div>
-      <omarchy-context-menu id="c" for="area"><sigmaos-menu-item text="Cut"></sigmaos-menu-item></omarchy-context-menu>`);
+      <sigmaos-context-menu id="c" for="area"><sigmaos-menu-item text="Cut"></sigmaos-menu-item></sigmaos-context-menu>`);
     await t.page.click(120, 90, { button: "right" });
     await t.frame();
     t.assert.equal(await t.eval(`document.getElementById("c").opened`), true);
@@ -135,12 +135,12 @@ export const tests = {
     t.assert.deepEqual([Math.round(c.x), Math.round(c.y)], [120, 90]);
     await t.key("j");
     await t.key("Enter");
-    t.assert.deepEqual((await t.events()).filter((e) => e[1] === "trigger" && e[0] === "omarchy-context-menu").map((e) => e[2].text), ["Cut"]);
+    t.assert.deepEqual((await t.events()).filter((e) => e[1] === "trigger" && e[0] === "sigmaos-context-menu").map((e) => e[2].text), ["Cut"]);
     t.assert.equal(await t.eval(`document.getElementById("c").opened`), false, "running a row closes it");
   },
 
   async tabs_choose_on_click_and_keys(t) {
-    await t.mount(`<omarchy-tabs id="tabs" current-index="1" model='["General","Display","Audio","Network"]'></omarchy-tabs>`);
+    await t.mount(`<sigmaos-tabs id="tabs" current-index="1" model='["General","Display","Audio","Network"]'></sigmaos-tabs>`);
     await t.click("#tabs >>> .tab[data-i='3']");
     t.assert.equal(await t.prop("#tabs", "currentIndex"), 3);
     t.assert.equal((await t.events()).filter((e) => e[1] === "activate").length, 1);
@@ -156,7 +156,7 @@ export const tests = {
 
   async rail_chooses_on_click_and_keys(t) {
     const model = JSON.stringify(["Files", "Search", "Source control", "Debug", "Settings"].map((label) => ({ icon: "\u{F07B}", label })));
-    await t.mount(`<omarchy-icon-rail id="rail" model='${model}'></omarchy-icon-rail>`);
+    await t.mount(`<sigmaos-icon-rail id="rail" model='${model}'></sigmaos-icon-rail>`);
     const r = await t.box("#rail");
     const size = await t.prop("#rail", "itemSize");
     await t.page.click(r.x + r.width / 2, r.y + r.height - size / 2 - 4);
@@ -170,7 +170,7 @@ export const tests = {
   },
 
   async toolbar_overflow_runs(t) {
-    await t.mount(`<omarchy-toolbar id="tb" style="width: 500px" overflow><omarchy-icon-button icon="\u{F032}"></omarchy-icon-button><omarchy-heading slot="center" text="notes.md"></omarchy-heading></omarchy-toolbar>`);
+    await t.mount(`<sigmaos-toolbar id="tb" style="width: 500px" overflow><sigmaos-icon-button icon="\u{F032}"></sigmaos-icon-button><sigmaos-heading slot="center" text="notes.md"></sigmaos-heading></sigmaos-toolbar>`);
     await t.eval(`window.overflows = 0; document.getElementById("tb").addEventListener("overflow", () => window.overflows++)`);
     await t.click("#tb >>> .more");
     t.assert.equal(await t.eval("window.overflows"), 1, "the overflow button emits overflow");
@@ -180,8 +180,8 @@ export const tests = {
   },
 
   async toolbar_keycaps_normalize_names(t) {
-    await t.mount(`<omarchy-key-combo id="k" keys="ctrl+shift++"></omarchy-key-combo>`);
-    const labels = await t.eval(`[...__q("#k").shadowRoot.querySelectorAll("omarchy-keycap")].map((c) => c.label)`);
+    await t.mount(`<sigmaos-key-combo id="k" keys="ctrl+shift++"></sigmaos-key-combo>`);
+    const labels = await t.eval(`[...__q("#k").shadowRoot.querySelectorAll("sigmaos-keycap")].map((c) => c.label)`);
     t.assert.deepEqual(labels, ["Ctrl", "⇧", "+"]);
   },
 };

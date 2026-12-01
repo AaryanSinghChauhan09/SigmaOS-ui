@@ -1,7 +1,7 @@
 // Table and Tree (spec/components/data.md), drawn as Table.qml and Tree.qml: one widget paints
 // the header and every row, so the cells land where the Qt Quick kit's Repeaters put them.
 
-#include "Omarchy/Data.h"
+#include "SigmaOS/Data.h"
 
 #include <QAbstractItemModel>
 #include <QKeyEvent>
@@ -11,9 +11,9 @@
 #include <functional>
 #include <cmath>
 
-#include "Omarchy/Paint.h"
+#include "SigmaOS/Paint.h"
 
-namespace Omarchy {
+namespace SigmaOS {
 
 namespace {
 
@@ -577,4 +577,4 @@ void Tree::paintEvent(QPaintEvent *) {
   }
 }
 
-}  // namespace Omarchy
+}  // namespace SigmaOS

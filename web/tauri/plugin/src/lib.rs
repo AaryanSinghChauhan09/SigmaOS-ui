@@ -1,39 +1,39 @@
-//! Omarchy's look and live theme following for Tauri v2 apps, with one call:
+//! SigmaOS's look and live theme following for Tauri v2 apps, with one call:
 //!
 //! ```ignore
 //! tauri::Builder::default()
-//!     .plugin(tauri_plugin_omarchy::init())
+//!     .plugin(tauri_plugin_sigmaos::init())
 //!     .run(tauri::generate_context!())
 //!     .expect("tauri");
 //! ```
 //!
-//! Every webview then gets the same `omarchy` global the Electron preload gives
-//! (`web/electron/preload.cjs`): `omarchy.tokens`, `omarchy.revision`, `omarchy.onChange(cb)`,
-//! `omarchy.string(key, …)`, `omarchy.colors`, `omarchy.icon(name, size)` and
-//! `omarchy.icons(size, names)`. `import "@omarchy/ui"` in the page finds it and applies it as CSS
+//! Every webview then gets the same `sigmaos` global the Electron preload gives
+//! (`web/electron/preload.cjs`): `sigmaos.tokens`, `sigmaos.revision`, `sigmaos.onChange(cb)`,
+//! `sigmaos.string(key, …)`, `sigmaos.colors`, `sigmaos.icon(name, size)` and
+//! `sigmaos.icons(size, names)`. `import "@sigmaos/ui"` in the page finds it and applies it as CSS
 //! custom properties, with no other code (docs/using-tauri.md).
 //!
 //! - **Before first paint**: an initialization script installs the state before the page's own
-//!   scripts run. It reads the state of the moment from the plugin's `omarchy:` protocol (a reload
+//!   scripts run. It reads the state of the moment from the plugin's `sigmaos:` protocol (a reload
 //!   after a switch gets the new theme), with the state as of the webview's creation baked in as a
 //!   fallback.
-//! - **Changes**: [`omarchy_theme::watch`] (the core, in process: no CLI to spawn) delivers each
-//!   real change once; the plugin evaluates it into every webview, where `createOmarchy` (the
+//! - **Changes**: [`sigmaos_theme::watch`] (the core, in process: no CLI to spawn) delivers each
+//!   real change once; the plugin evaluates it into every webview, where `createSigmaOS` (the
 //!   same source as `web/src/api.js`) applies it and runs the changed hook.
-//! - **Icons**: looked up by the core in the active icon theme and served by the `omarchy:`
+//! - **Icons**: looked up by the core in the active icon theme and served by the `sigmaos:`
 //!   protocol by name. Only names resolve; no path from the page ever reaches the filesystem.
 //! - **Windows** get the theme's background (no white flash before the page paints) and its
 //!   light or dark mode, and follow both.
 //!
 //! The protocol needs no capability: `.plugin(init())` is the whole Rust side. Rust code can follow
-//! too, through [`OmarchyExt`]: `app.omarchy().tokens()`, `.revision()`, `.on_change(f)`.
+//! too, through [`SigmaOSExt`]: `app.sigmaos().tokens()`, `.revision()`, `.on_change(f)`.
 
 use std::borrow::Cow;
 use std::collections::HashMap;
 use std::sync::{Arc, Mutex};
 
-use omarchy_theme::Tokens;
-use omarchy_theme::icons::{IconLookup, search_dirs};
+use sigmaos_theme::Tokens;
+use sigmaos_theme::icons::{IconLookup, search_dirs};
 use tauri::http::{Request, Response, StatusCode, header};
 use tauri::plugin::{Builder, Plugin, TauriPlugin};
 use tauri::{AppHandle, Manager, RunEvent, Runtime, Webview, Window};
@@ -44,22 +44,22 @@ pub mod snap;
 /// `web/src/api.js`: the renderer API, in the one source both Electron and Tauri carry.
 const API_JS: &str = include_str!("../../../src/api.js");
 
-/// The scheme of the plugin's protocol: `omarchy://localhost/state`, `/icons`, `/icon/…`.
-pub const SCHEME: &str = "omarchy";
+/// The scheme of the plugin's protocol: `sigmaos://localhost/state`, `/icons`, `/icon/…`.
+pub const SCHEME: &str = "sigmaos";
 
 /// The protocol's base URL as a page sees it (WebKitGTK and WKWebView use the scheme as is;
 /// WebView2 and Android map custom schemes onto `http://<scheme>.localhost`).
 #[cfg(any(windows, target_os = "android"))]
-const BASE: &str = "http://omarchy.localhost/";
+const BASE: &str = "http://sigmaos.localhost/";
 #[cfg(not(any(windows, target_os = "android")))]
-const BASE: &str = "omarchy://localhost/";
+const BASE: &str = "sigmaos://localhost/";
 
 type Listener = Box<dyn Fn(&Tokens) + Send + Sync>;
 
 struct Current {
     tokens: Tokens,
     revision: u64,
-    /// `tokens.to_state_json(revision)`: what the page's `omarchy.state` is.
+    /// `tokens.to_state_json(revision)`: what the page's `sigmaos.state` is.
     state: String,
 }
 
@@ -67,7 +67,7 @@ struct Shared {
     current: Mutex<Current>,
     icons: Mutex<Option<Arc<IconLookup>>>,
     listeners: Mutex<Vec<Listener>>,
-    watch: Mutex<Option<omarchy_theme::Watch>>,
+    watch: Mutex<Option<sigmaos_theme::Watch>>,
 }
 
 impl Shared {
@@ -88,11 +88,11 @@ impl Shared {
     }
 }
 
-/// The theme as Rust code in the app sees it: `app.omarchy()`.
+/// The theme as Rust code in the app sees it: `app.sigmaos()`.
 #[derive(Clone)]
-pub struct Omarchy(Arc<Shared>);
+pub struct SigmaOS(Arc<Shared>);
 
-impl Omarchy {
+impl SigmaOS {
     /// The tokens now (the canonical tokens of `spec/tokens.md`, typed).
     pub fn tokens(&self) -> Tokens {
         self.0.current.lock().unwrap().tokens.clone()
@@ -124,20 +124,20 @@ impl Omarchy {
     }
 }
 
-/// `app.omarchy()` on anything that reaches the app (`AppHandle`, `Window`, `Webview`).
-pub trait OmarchyExt<R: Runtime> {
-    fn omarchy(&self) -> Omarchy;
+/// `app.sigmaos()` on anything that reaches the app (`AppHandle`, `Window`, `Webview`).
+pub trait SigmaOSExt<R: Runtime> {
+    fn sigmaos(&self) -> SigmaOS;
 }
 
-impl<R: Runtime, T: Manager<R>> OmarchyExt<R> for T {
-    fn omarchy(&self) -> Omarchy {
-        self.state::<Omarchy>().inner().clone()
+impl<R: Runtime, T: Manager<R>> SigmaOSExt<R> for T {
+    fn sigmaos(&self) -> SigmaOS {
+        self.state::<SigmaOS>().inner().clone()
     }
 }
 
-/// The plugin. `tauri::Builder::default().plugin(tauri_plugin_omarchy::init())`.
-pub fn init<R: Runtime>() -> OmarchyPlugin<R> {
-    let tokens = omarchy_theme::load();
+/// The plugin. `tauri::Builder::default().plugin(tauri_plugin_sigmaos::init())`.
+pub fn init<R: Runtime>() -> SigmaOSPlugin<R> {
+    let tokens = sigmaos_theme::load();
     let state = tokens.to_state_json(0);
     let shared = Arc::new(Shared {
         current: Mutex::new(Current { tokens, revision: 0, state }),
@@ -148,26 +148,26 @@ pub fn init<R: Runtime>() -> OmarchyPlugin<R> {
 
     let for_protocol = shared.clone();
     let for_setup = shared.clone();
-    let inner = Builder::<R>::new("omarchy")
+    let inner = Builder::<R>::new("sigmaos")
         .register_asynchronous_uri_scheme_protocol(SCHEME, move |_ctx, request, responder| {
             let shared = for_protocol.clone();
             // Icon lookups read directories: off the main thread.
             std::thread::spawn(move || responder.respond(serve(&shared, &request)));
         })
         .setup(move |app, _api| {
-            app.manage(Omarchy(for_setup.clone()));
+            app.manage(SigmaOS(for_setup.clone()));
             follow(app.clone(), for_setup);
             Ok(())
         })
         .build();
-    OmarchyPlugin { inner, shared }
+    SigmaOSPlugin { inner, shared }
 }
 
 /// Start the core's watch: each change updates the state, every webview and every window.
 fn follow<R: Runtime>(app: AppHandle<R>, shared: Arc<Shared>) {
     let initial = shared.current.lock().unwrap().tokens.clone();
     let on = shared.clone();
-    let watch = omarchy_theme::watch(initial, move |tokens| {
+    let watch = sigmaos_theme::watch(initial, move |tokens| {
         let state = {
             let mut cur = on.current.lock().unwrap();
             cur.revision += 1;
@@ -195,7 +195,7 @@ fn follow<R: Runtime>(app: AppHandle<R>, shared: Arc<Shared>) {
 }
 
 fn push_script(state: &str) -> String {
-    format!("window.__omarchyTauri && window.__omarchyTauri.push({state});")
+    format!("window.__sigmaosTauri && window.__sigmaosTauri.push({state});")
 }
 
 fn background(tokens: &Tokens) -> tauri::window::Color {
@@ -212,13 +212,13 @@ fn dress_webview<R: Runtime>(webview: &Webview<R>, tokens: &Tokens) {
     let _ = webview.set_background_color(Some(background(tokens)));
 }
 
-/// What the page runs before its own scripts: `createOmarchy` (web/src/api.js), fed the state of
-/// the moment, with icons from the protocol, as `window.omarchy`.
+/// What the page runs before its own scripts: `createSigmaOS` (web/src/api.js), fed the state of
+/// the moment, with icons from the protocol, as `window.sigmaos`.
 fn init_script(state: &str) -> String {
-    let api = API_JS.replacen("export function createOmarchy", "function createOmarchy", 1);
+    let api = API_JS.replacen("export function createSigmaOS", "function createSigmaOS", 1);
     format!(
         r#"
-if (!window.omarchy) {{
+if (!window.sigmaos) {{
   const base = {base};
   let initial = {state};
   try {{
@@ -229,7 +229,7 @@ if (!window.omarchy) {{
     if (x.status === 200) initial = JSON.parse(x.responseText);
   }} catch (e) {{}}
 {api}
-  const api = createOmarchy();
+  const api = createSigmaOS();
   api._setIcons(async (size, names) => {{
     const u = new URL("icons", base);
     u.searchParams.set("size", String(size));
@@ -238,8 +238,8 @@ if (!window.omarchy) {{
     return r.ok ? r.json() : {{}};
   }});
   api._push(initial);
-  Object.defineProperty(window, "__omarchyTauri", {{ value: Object.freeze({{ push: (s) => api._push(s) }}) }});
-  Object.defineProperty(window, "omarchy", {{ value: api, configurable: true }});
+  Object.defineProperty(window, "__sigmaosTauri", {{ value: Object.freeze({{ push: (s) => api._push(s) }}) }});
+  Object.defineProperty(window, "sigmaos", {{ value: api, configurable: true }});
 }}
 "#,
         base = serde_json::to_string(BASE).unwrap(),
@@ -353,12 +353,12 @@ fn mime(path: &std::path::Path) -> Option<&'static str> {
 
 /// The plugin: Tauri's own (the protocol, the setup) plus a fresh initialization script for every
 /// webview (a builder's script is fixed when the app starts; the theme isn't).
-pub struct OmarchyPlugin<R: Runtime> {
+pub struct SigmaOSPlugin<R: Runtime> {
     inner: TauriPlugin<R>,
     shared: Arc<Shared>,
 }
 
-impl<R: Runtime> Plugin<R> for OmarchyPlugin<R> {
+impl<R: Runtime> Plugin<R> for SigmaOSPlugin<R> {
     fn name(&self) -> &'static str {
         self.inner.name()
     }
@@ -427,7 +427,7 @@ mod tests {
     #[test]
     fn the_script_carries_the_api() {
         let s = init_script(r#"{"tokens":{}}"#);
-        assert!(s.contains("function createOmarchy()"));
+        assert!(s.contains("function createSigmaOS()"));
         assert!(!s.contains("export function"));
         assert!(s.contains(BASE));
     }

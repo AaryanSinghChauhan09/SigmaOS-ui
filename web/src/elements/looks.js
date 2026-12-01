@@ -6,10 +6,10 @@
 
 const STATES = ["normal", "hover", "focus", "selected", "pressed"];
 const BORDERED = ["normal", "hover", "focus", "selected"];
-const v = (state, k) => `var(--omarchy-control-${state}-${k})`;
+const v = (state, k) => `var(--sigmaos-control-${state}-${k})`;
 
 /** `space(n)` of spec/tokens.md in CSS: max(1, round(n × scale)) px. */
-export const space = (n) => `max(1px, round(calc(${n}px * var(--omarchy-space-scale)), 1px))`;
+export const space = (n) => `max(1px, round(calc(${n}px * var(--sigmaos-space-scale)), 1px))`;
 
 /** Qt's QColor::darker(f × 100) of a CSS color: HSV value ÷ f, which is each channel ÷ f. */
 export const darker = (color, f) => `rgb(from ${color} calc(r / ${f}) calc(g / ${f}) calc(b / ${f}) / alpha)`;
@@ -31,8 +31,8 @@ export const LOOK_CSS = `
   border-color: var(--bc);
   border-width: var(--bt) var(--br) var(--bb) var(--bl);
   background-color: var(--fill);
-  border-radius: var(--omarchy-radius);
-  transition: background-color var(--omarchy-motion-fast), border-color var(--omarchy-motion-fast);
+  border-radius: var(--sigmaos-radius);
+  transition: background-color var(--sigmaos-motion-fast), border-color var(--sigmaos-motion-fast);
 }
 ${STATES.map((s) => `.box[data-fill="${s}"] { --fill: ${v(s, "fill")}; }`).join("\n")}
 .box[data-fill="none"] { --fill: transparent; }

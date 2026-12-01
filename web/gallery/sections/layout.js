@@ -18,13 +18,13 @@ export default {
   title: "Layout",
   html: `
 <div style="position: relative; width: 720px; height: 220px">
-  <omarchy-split-view style="position: absolute; inset: 0">
-    <omarchy-sidebar preferred-width="200" minimum-width="120" sections='${json(sections)}' selected-id="recent"></omarchy-sidebar>
+  <sigmaos-split-view style="position: absolute; inset: 0">
+    <sigmaos-sidebar preferred-width="200" minimum-width="120" sections='${json(sections)}' selected-id="recent"></sigmaos-sidebar>
     <div fill-width style="display: flex; align-items: center; justify-content: center">
-      <span class="text" style="color: var(--omarchy-text-faint)">No file selected</span>
+      <span class="text" style="color: var(--sigmaos-text-faint)">No file selected</span>
     </div>
-  </omarchy-split-view>
-  <div style="position: absolute; inset: 0; pointer-events: none; border: var(--omarchy-space-hairline) solid var(--omarchy-track); border-radius: var(--omarchy-radius)"></div>
+  </sigmaos-split-view>
+  <div style="position: absolute; inset: 0; pointer-events: none; border: var(--sigmaos-space-hairline) solid var(--sigmaos-track); border-radius: var(--sigmaos-radius)"></div>
 </div>
-<omarchy-calendar year="2026" month="11" today="2026-11-08" selected="2026-11-14"></omarchy-calendar>`,
+<sigmaos-calendar year="2026" month="11" today="2026-11-08" selected="2026-11-14"></sigmaos-calendar>`,
 };

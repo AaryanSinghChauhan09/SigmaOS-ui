@@ -2,7 +2,7 @@
 
 The pieces media and image editors need (roadmap Tier 3): a timeline, a transport scrubber, trim and crop handles, drag-to-reorder grips, and an HSV color picker. Sources: omareel (`Timeline.qml`, `ClipTrack.qml`, `ZoomTrack.qml`, `OmTrimHandle.qml`) and omasnap (`editor.cpp`'s crop and custom color panel), re-expressed in the kit's tokens.
 
-| Component | Qt (`import Omarchy.Ui`) | Rune (`omarchy_rune::ui`) |
+| Component | Qt (`import SigmaOS.Ui`) | Rune (`sigmaos_rune::ui`) |
 |---|---|---|
 | Timeline | `Timeline` | `Timeline`, `Clip`, `TimelineView` |
 | Scrubber | `Scrubber` | `Scrubber` |

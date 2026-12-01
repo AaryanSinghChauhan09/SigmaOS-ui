@@ -1,12 +1,12 @@
-#include "Omarchy/Forms.h"
+#include "SigmaOS/Forms.h"
 
 #include <QKeyEvent>
 #include <QPainter>
 #include <cmath>
 
-#include "Omarchy/Paint.h"
+#include "SigmaOS/Paint.h"
 
-namespace Omarchy {
+namespace SigmaOS {
 
 static int ceilPx(qreal v) { return int(std::ceil(v - 1e-6)); }
 
@@ -320,4 +320,4 @@ void RadioGroup::focusOutEvent(QFocusEvent *e) {
   sync();
 }
 
-}  // namespace Omarchy
+}  // namespace SigmaOS

@@ -6,11 +6,11 @@
 #include <QStandardItemModel>
 #include <QTest>
 
-#include <Omarchy/Widgets.h>
+#include <SigmaOS/Widgets.h>
 
 #include "harness.h"
 
-using namespace Omarchy;
+using namespace SigmaOS;
 
 namespace {
 
@@ -38,7 +38,7 @@ void fillTable(Table &table) {
 // The app owns `expanded` and `selectedId`, as the gallery's tree does.
 void fillTree(Tree &tree) {
   tree.setExpanded({G("root"), G("qt"), G("spec")});
-  tree.setNodes({TreeNode(G("root"), G("omarchy-ui"), G(),
+  tree.setNodes({TreeNode(G("root"), G("sigmaos-ui"), G(),
                           {TreeNode(G("qt"), G("qt"), G(), {TreeNode(G("qt/button"), G("Button.qml")), TreeNode(G("qt/table"), G("Table.qml"))}),
                            TreeNode(G("rune"), G("rune"), G(), {TreeNode(G("rune/lib"), G("lib.rs"))}),
                            TreeNode(G("spec"), G("spec"), G(), {TreeNode(G("spec/tokens"), G("tokens.md"))})})});
@@ -254,6 +254,6 @@ private Q_SLOTS:
   }
 };
 
-OMARCHY_TEST(Data)
+SIGMAOS_TEST(Data)
 
 #include "tst_data.moc"

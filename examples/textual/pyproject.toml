@@ -1,16 +1,16 @@
-# A Textual app using Omarchy UI from outside the kit's tree: a path dependency on omarchy-textual
+# A Textual app using SigmaOS UI from outside the kit's tree: a path dependency on sigmaos-textual
 # (a git or index dependency works the same), which brings the Textual and Rich it is pinned to.
 [project]
-name = "omarchy-ui-example-textual"
+name = "sigmaos-ui-example-textual"
 version = "0.1.0"
 requires-python = ">=3.11"
-dependencies = ["omarchy-textual"]
+dependencies = ["sigmaos-textual"]
 
 [project.scripts]
-omarchy-ui-example-textual = "wifi:main"
+sigmaos-ui-example-textual = "wifi:main"
 
 [tool.uv.sources]
-omarchy-textual = { path = "../../tui/textual", editable = true }
+sigmaos-textual = { path = "../../tui/textual", editable = true }
 
 [build-system]
 requires = ["hatchling"]

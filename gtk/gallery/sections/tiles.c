@@ -27,19 +27,19 @@ asset (const char *name)
 static GtkWidget *
 badge (const char *text, const char *tone, gboolean filled)
 {
-  GtkWidget *b = omarchy_badge_new (text);
-  omarchy_badge_set_tone (OMARCHY_BADGE (b), tone);
-  omarchy_badge_set_filled (OMARCHY_BADGE (b), filled);
+  GtkWidget *b = sigmaos_badge_new (text);
+  sigmaos_badge_set_tone (SIGMAOS_BADGE (b), tone);
+  sigmaos_badge_set_filled (SIGMAOS_BADGE (b), filled);
   return b;
 }
 
 static GtkWidget *
 avatar (const char *name, const char *size, gboolean round)
 {
-  GtkWidget *a = omarchy_avatar_new (name);
+  GtkWidget *a = sigmaos_avatar_new (name);
   if (size)
-    omarchy_avatar_set_size (OMARCHY_AVATAR (a), size);
-  omarchy_avatar_set_round (OMARCHY_AVATAR (a), round);
+    sigmaos_avatar_set_size (SIGMAOS_AVATAR (a), size);
+  sigmaos_avatar_set_round (SIGMAOS_AVATAR (a), round);
   return a;
 }
 
@@ -47,15 +47,15 @@ static GtkWidget *
 pictured (const char *name, const char *source, const char *size, gboolean round)
 {
   GtkWidget *a = avatar (name, size, round);
-  omarchy_avatar_set_source (OMARCHY_AVATAR (a), source);
+  sigmaos_avatar_set_source (SIGMAOS_AVATAR (a), source);
   return a;
 }
 
 static GtkWidget *
 docked (GtkWidget *a, const char *status)
 {
-  omarchy_avatar_set_status (OMARCHY_AVATAR (a), status);
-  omarchy_avatar_set_ground (OMARCHY_AVATAR (a), "background");
+  sigmaos_avatar_set_status (SIGMAOS_AVATAR (a), status);
+  sigmaos_avatar_set_ground (SIGMAOS_AVATAR (a), "background");
   return a;
 }
 
@@ -63,7 +63,7 @@ static GtkWidget *
 iconed (const char *name, const char *icon, const char *size)
 {
   GtkWidget *a = avatar (name, size, FALSE);
-  omarchy_avatar_set_icon_name (OMARCHY_AVATAR (a), icon);
+  sigmaos_avatar_set_icon_name (SIGMAOS_AVATAR (a), icon);
   return a;
 }
 
@@ -85,20 +85,20 @@ gallery_section_tiles (void)
   row = gallery_row ("xxl");
   const char *tones[] = { "success", "warning", "urgent", "muted", "accent" };
   for (int i = 0; i < 5; i++)
-    gallery_add (row, omarchy_status_dot_new (tones[i]));
+    gallery_add (row, sigmaos_status_dot_new (tones[i]));
   gallery_add (row, docked (avatar ("Ryan", NULL, TRUE), "success"));
   gallery_add (row, docked (pictured ("Photo", photo, NULL, FALSE), "warning"));
   GtkWidget *server = avatar ("Server", NULL, FALSE);
-  omarchy_avatar_set_glyph (OMARCHY_AVATAR (server), gallery_glyph (0xF048B));
+  sigmaos_avatar_set_glyph (SIGMAOS_AVATAR (server), gallery_glyph (0xF048B));
   gallery_add (row, docked (server, "urgent"));
   gallery_add (section, row);
 
   row = gallery_row ("xxl");
   gallery_add (row, avatar ("ada", "small", FALSE));
   gallery_add (row, avatar ("Basecamp", NULL, FALSE));
-  gallery_add (row, avatar ("Omarchy", "large", TRUE));
+  gallery_add (row, avatar ("SigmaOS", "large", TRUE));
   GtkWidget *robot = avatar ("Robot", NULL, FALSE);
-  omarchy_avatar_set_glyph (OMARCHY_AVATAR (robot), gallery_glyph (0xF06A9));
+  sigmaos_avatar_set_glyph (SIGMAOS_AVATAR (robot), gallery_glyph (0xF06A9));
   gallery_add (row, robot);
   gallery_add (row, pictured ("Photo", photo, "small", FALSE));
   gallery_add (row, pictured ("Photo", photo, NULL, TRUE));
@@ -115,22 +115,22 @@ gallery_section_tiles (void)
   gallery_add (row, iconed ("Steam", "steam", "large"));
   gallery_add (row, iconed ("Btop", "btop", "small"));
   GtkWidget *nothing = iconed ("Nothing", "no-such-app", NULL);
-  omarchy_avatar_set_glyph (OMARCHY_AVATAR (nothing), gallery_glyph (0xF120));
+  sigmaos_avatar_set_glyph (SIGMAOS_AVATAR (nothing), gallery_glyph (0xF120));
   gallery_add (row, nothing);
   gallery_add (section, row);
 
-  GtkWidget *grid = omarchy_tile_grid_new ();
-  OmarchyTileGrid *g = OMARCHY_TILE_GRID (grid);
-  omarchy_tile_grid_set_columns (g, 4);
-  omarchy_tile_grid_append (g, "Terminal", gallery_glyph (0xF120));
-  omarchy_tile_grid_append (g, "Files", gallery_glyph (0xF07B));
-  omarchy_tile_grid_append (g, "Browser", gallery_glyph (0xF0AC));
-  omarchy_tile_grid_append (g, "Music", gallery_glyph (0xF001));
-  omarchy_tile_grid_append (g, "Settings", gallery_glyph (0xF013));
-  omarchy_tile_grid_append (g, "Calendar", gallery_glyph (0xF073));
-  omarchy_tile_grid_append (g, "Screen Recorder", gallery_glyph (0xF03D));
-  omarchy_tile_grid_append_avatar (g, "Photos", "Photos", photo, NULL);
-  omarchy_tile_grid_set_cursor_index (g, 2);
+  GtkWidget *grid = sigmaos_tile_grid_new ();
+  SigmaOSTileGrid *g = SIGMAOS_TILE_GRID (grid);
+  sigmaos_tile_grid_set_columns (g, 4);
+  sigmaos_tile_grid_append (g, "Terminal", gallery_glyph (0xF120));
+  sigmaos_tile_grid_append (g, "Files", gallery_glyph (0xF07B));
+  sigmaos_tile_grid_append (g, "Browser", gallery_glyph (0xF0AC));
+  sigmaos_tile_grid_append (g, "Music", gallery_glyph (0xF001));
+  sigmaos_tile_grid_append (g, "Settings", gallery_glyph (0xF013));
+  sigmaos_tile_grid_append (g, "Calendar", gallery_glyph (0xF073));
+  sigmaos_tile_grid_append (g, "Screen Recorder", gallery_glyph (0xF03D));
+  sigmaos_tile_grid_append_avatar (g, "Photos", "Photos", photo, NULL);
+  sigmaos_tile_grid_set_cursor_index (g, 2);
   gallery_add (section, grid);
   return section;
 }

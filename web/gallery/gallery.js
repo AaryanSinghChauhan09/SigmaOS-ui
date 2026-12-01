@@ -1,7 +1,7 @@
 // The web gallery: every spec/gallery.md section with the kit's elements, in the live theme.
-// ?section=<name> shows one (bin/omarchy-web-gallery --snap renders it headless).
+// ?section=<name> shows one (bin/sigmaos-web-gallery --snap renders it headless).
 
-import { omarchy, connectOmarchy } from "../src/index.js";
+import { sigmaos, connectSigmaOS } from "../src/index.js";
 import { ORDER } from "./order.js";
 
 const params = new URLSearchParams(location.search);
@@ -9,13 +9,13 @@ const only = params.get("section") || "";
 const page = document.getElementById("page");
 
 // Served by the dev helper (no Electron, no harness): follow its event stream.
-if (!omarchy.state && location.protocol.startsWith("http")) connectOmarchy("/omarchy/events");
+if (!sigmaos.state && location.protocol.startsWith("http")) connectSigmaOS("/sigmaos/events");
 
 export function section(name, title, body) {
   const el = document.createElement("section");
   el.className = "section";
   el.dataset.section = name;
-  el.innerHTML = `<omarchy-section-header text="${title}"></omarchy-section-header><div class="body">${body}</div>`;
+  el.innerHTML = `<sigmaos-section-header text="${title}"></sigmaos-section-header><div class="body">${body}</div>`;
   return el;
 }
 
@@ -25,9 +25,9 @@ async function build() {
   for (const name of names) {
     const mod = await import(`./sections/${name}.js`);
     const s = mod.default;
-    const el = section(name, s.title, typeof s.html === "function" ? s.html(omarchy) : s.html);
+    const el = section(name, s.title, typeof s.html === "function" ? s.html(sigmaos) : s.html);
     page.append(el);
-    if (s.setup) await s.setup(el.querySelector(".body"), omarchy);
+    if (s.setup) await s.setup(el.querySelector(".body"), sigmaos);
   }
 }
 
@@ -35,10 +35,10 @@ const frame = () => new Promise((r) => requestAnimationFrame(() => r()));
 
 build()
   .then(async () => {
-    await customElements.whenDefined("omarchy-section-header");
+    await customElements.whenDefined("sigmaos-section-header");
     await document.fonts.ready;
-    // Elements that load something (icons) count themselves in window.__omarchyPending.
-    for (let i = 0; i < 200 && (window.__omarchyPending || 0) > 0; i++) await new Promise((r) => setTimeout(r, 10));
+    // Elements that load something (icons) count themselves in window.__sigmaosPending.
+    for (let i = 0; i < 200 && (window.__sigmaosPending || 0) > 0; i++) await new Promise((r) => setTimeout(r, 10));
     await document.fonts.ready;
     await frame();
     await frame();

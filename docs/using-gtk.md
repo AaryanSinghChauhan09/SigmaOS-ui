@@ -1,27 +1,27 @@
-# Using Omarchy UI from GTK 4
+# Using SigmaOS UI from GTK 4
 
 > Paths such as `examples/...` and `gtk/...` are relative to a checkout.
 
-The GTK binding is one C library, **libomarchy-gtk-1** (namespace `Omarchy`, prefix `omarchy_`, `pkg-config omarchy-gtk-1`, `#include <omarchy-gtk.h>`), built on libomarchy-theme ([using-c.md](using-c.md)), so its tokens are exactly the ones the Qt and Rune kits use. It gives any GTK 4 app, in any language:
+The GTK binding is one C library, **libsigmaos-gtk-1** (namespace `SigmaOS`, prefix `sigmaos_`, `pkg-config sigmaos-gtk-1`, `#include <sigmaos-gtk.h>`), built on libsigmaos-theme ([using-c.md](using-c.md)), so its tokens are exactly the ones the Qt and Rune kits use. It gives any GTK 4 app, in any language:
 
 | | What |
 |---|---|
-| The one call | `omarchy_gtk_init()` (`Omarchy.init()` through GObject Introspection): stock GTK and libadwaita widgets restyled the Omarchy way, following the theme live |
-| `OmarchyTheme` | The live theme as a GObject: the `changed` hook, a `revision`, token accessors, icons by name, the kit's strings |
-| The kit | The components of [`spec/components.md`](../spec/components.md) as GObject widgets under the spec's names: `OmarchyButton`, `OmarchyToggle`, `OmarchyListRow`, ... |
-| Introspection | `Omarchy-1.gir` / `Omarchy-1.typelib` for Python (PyGObject), GJS and Vala (built when `g-ir-scanner` is installed) |
-| Rust | the `omarchy-gtk` crate (`gtk/rust/omarchy-gtk`) for gtk4-rs apps, binding the same library |
+| The one call | `sigmaos_gtk_init()` (`SigmaOS.init()` through GObject Introspection): stock GTK and libadwaita widgets restyled the SigmaOS way, following the theme live |
+| `SigmaOSTheme` | The live theme as a GObject: the `changed` hook, a `revision`, token accessors, icons by name, the kit's strings |
+| The kit | The components of [`spec/components.md`](../spec/components.md) as GObject widgets under the spec's names: `SigmaOSButton`, `SigmaOSToggle`, `SigmaOSListRow`, ... |
+| Introspection | `SigmaOS-1.gir` / `SigmaOS-1.typelib` for Python (PyGObject), GJS and Vala (built when `g-ir-scanner` is installed) |
+| Rust | the `sigmaos-gtk` crate (`gtk/rust/sigmaos-gtk`) for gtk4-rs apps, binding the same library |
 
 ## Install
 
 From a checkout:
 
 ```sh
-cd packaging/arch/omarchy-ui && makepkg -fsi        # libomarchy-theme (the resolver)
-cd ../omarchy-ui-gtk && makepkg -fsi                # libomarchy-gtk-1, Omarchy-1.typelib, the gallery
+cd packaging/arch/sigmaos-ui && makepkg -fsi        # libsigmaos-theme (the resolver)
+cd ../sigmaos-ui-gtk && makepkg -fsi                # libsigmaos-gtk-1, SigmaOS-1.typelib, the gallery
 ```
 
-Add `omarchy-ui-gtk` to your package's `depends`. Without installing, from a checkout:
+Add `sigmaos-ui-gtk` to your package's `depends`. Without installing, from a checkout:
 
 ```sh
 bin/build core && bin/build gtk                     # build/ffi and build/gtk
@@ -39,17 +39,17 @@ Every example below is the same tiny "Network" panel (`examples/gtk-*`), built a
 ### C
 
 ```c
-#include <omarchy-gtk.h>
+#include <sigmaos-gtk.h>
 
 static void
 activate (GtkApplication *app, gpointer data)
 {
-  OmarchyTheme *theme = omarchy_gtk_init ();          /* the one call */
+  SigmaOSTheme *theme = sigmaos_gtk_init ();          /* the one call */
 
-  GtkWidget *pane = omarchy_pane_new (NULL);
-  omarchy_pane_set_bordered (OMARCHY_PANE (pane), TRUE);
-  omarchy_pane_append (OMARCHY_PANE (pane), omarchy_toggle_new ("Wi-Fi", "On"));
-  omarchy_pane_append (OMARCHY_PANE (pane), omarchy_button_new ("Forget network"));
+  GtkWidget *pane = sigmaos_pane_new (NULL);
+  sigmaos_pane_set_bordered (SIGMAOS_PANE (pane), TRUE);
+  sigmaos_pane_append (SIGMAOS_PANE (pane), sigmaos_toggle_new ("Wi-Fi", "On"));
+  sigmaos_pane_append (SIGMAOS_PANE (pane), sigmaos_button_new ("Forget network"));
 
   GtkWidget *window = gtk_application_window_new (app);
   gtk_window_set_child (GTK_WINDOW (window), pane);
@@ -58,24 +58,24 @@ activate (GtkApplication *app, gpointer data)
 ```
 
 ```sh
-cc app.c $(pkg-config --cflags --libs omarchy-gtk-1)
+cc app.c $(pkg-config --cflags --libs sigmaos-gtk-1)
 ```
 
-Meson: `dependency('omarchy-gtk-1')`. CMake: `pkg_check_modules(OMARCHY_GTK REQUIRED IMPORTED_TARGET omarchy-gtk-1)`. The whole example is `examples/gtk-c/main.c`.
+Meson: `dependency('sigmaos-gtk-1')`. CMake: `pkg_check_modules(SIGMAOS_GTK REQUIRED IMPORTED_TARGET sigmaos-gtk-1)`. The whole example is `examples/gtk-c/main.c`.
 
 ### Python (PyGObject)
 
 ```python
 import gi
 gi.require_version("Gtk", "4.0")
-gi.require_version("Omarchy", "1")
-from gi.repository import Gtk, Omarchy
+gi.require_version("SigmaOS", "1")
+from gi.repository import Gtk, SigmaOS
 
 def activate(app):
-    theme = Omarchy.init()                            # the one call
-    pane = Omarchy.Pane(bordered=True)
-    pane.append(Omarchy.Toggle(label="Wi-Fi", description="On", checked=True))
-    pane.append(Omarchy.Button(label="Forget network", bordered=True))
+    theme = SigmaOS.init()                            # the one call
+    pane = SigmaOS.Pane(bordered=True)
+    pane.append(SigmaOS.Toggle(label="Wi-Fi", description="On", checked=True))
+    pane.append(SigmaOS.Button(label="Forget network", bordered=True))
     Gtk.ApplicationWindow(application=app, child=pane).present()
 
 app = Gtk.Application(application_id="org.example.Network")
@@ -89,13 +89,13 @@ app.run([])
 
 ```js
 import Gtk from "gi://Gtk?version=4.0";
-import Omarchy from "gi://Omarchy?version=1";
+import SigmaOS from "gi://SigmaOS?version=1";
 
 const app = new Gtk.Application({ application_id: "org.example.Network" });
 app.connect("activate", () => {
-  const theme = Omarchy.init();                       // the one call
-  const pane = new Omarchy.Pane({ bordered: true });
-  pane.append(new Omarchy.Toggle({ label: "Wi-Fi", description: "On", checked: true }));
+  const theme = SigmaOS.init();                       // the one call
+  const pane = new SigmaOS.Pane({ bordered: true });
+  pane.append(new SigmaOS.Toggle({ label: "Wi-Fi", description: "On", checked: true }));
   new Gtk.ApplicationWindow({ application: app, child: pane }).present();
 });
 app.run([]);
@@ -106,29 +106,29 @@ app.run([]);
 ### Vala
 
 ```vala
-var theme = Omarchy.init ();                          // the one call
-var pane = new Omarchy.Pane (null);
+var theme = SigmaOS.init ();                          // the one call
+var pane = new SigmaOS.Pane (null);
 pane.bordered = true;
-pane.append (new Omarchy.Toggle ("Wi-Fi", "On"));
+pane.append (new SigmaOS.Toggle ("Wi-Fi", "On"));
 ```
 
-`valac --pkg gtk4 --pkg omarchy-gtk-1 network.vala`. The `omarchy-gtk-1.vapi` is generated from the gir by `vapigen` at build time. `examples/gtk-vala/network.vala`.
+`valac --pkg gtk4 --pkg sigmaos-gtk-1 network.vala`. The `sigmaos-gtk-1.vapi` is generated from the gir by `vapigen` at build time. `examples/gtk-vala/network.vala`.
 
 ### Rust (gtk4-rs)
 
 ```toml
 [dependencies]
-omarchy-gtk = { git = "https://github.com/omacom/omarchy-ui" }          # or a path to gtk/rust/omarchy-gtk
+sigmaos-gtk = { git = "https://github.com/omacom/sigmaos-ui" }          # or a path to gtk/rust/sigmaos-gtk
 ```
 
 ```rust
-use omarchy_gtk::gtk::{self, prelude::*};
+use sigmaos_gtk::gtk::{self, prelude::*};
 
 fn build(app: &gtk::Application) {
-    let theme = omarchy_gtk::init();                  // the one call
-    let pane = omarchy_gtk::Pane::new("");
+    let theme = sigmaos_gtk::init();                  // the one call
+    let pane = sigmaos_gtk::Pane::new("");
     pane.set_property("bordered", true);
-    pane.append(&omarchy_gtk::Toggle::new("Wi-Fi", "On"));
+    pane.append(&sigmaos_gtk::Toggle::new("Wi-Fi", "On"));
     theme.connect_changed(|theme, tokens| eprintln!("revision {}: {}", theme.revision(), tokens.palette_background()));
     gtk::ApplicationWindow::builder().application(app).child(&pane).build().present();
 }
@@ -138,21 +138,21 @@ The crate re-exports `gtk` (gtk4 0.11) and binds the C library through pkg-confi
 
 ## What the one call does
 
-`omarchy_gtk_init()` (idempotent; call it in `activate`, or after `gtk_init()`, before the first window shows):
+`sigmaos_gtk_init()` (idempotent; call it in `activate`, or after `gtk_init()`, before the first window shows):
 
-1. **Initializes libadwaita** and sets `AdwStyleManager`'s color scheme from the theme's `mode` (forced dark or light: the Omarchy theme decides, not the GNOME setting).
+1. **Initializes libadwaita** and sets `AdwStyleManager`'s color scheme from the theme's `mode` (forced dark or light: the SigmaOS theme decides, not the GNOME setting).
 2. **Installs two CSS providers** on the default display at `GTK_STYLE_PROVIDER_PRIORITY_SETTINGS` (above Adwaita, below your app's CSS and the user's `gtk.css`):
    - *colors*: `:root { --om-*: …; --window-bg-color: …; --accent-bg-color: …; … }`, the palette, the roles, every control state and surface, and libadwaita's own color variables (window, view, headerbar, sidebar, card, dialog, popover, accent, destructive, success, warning, error), so everything libadwaita derives from them follows too;
    - *structure*: the stock widgets restyled from the tokens, referring to colors only through `var()`. Foreground glass for buttons and entries (the normal fill and border, the hover-cursor fill and border under the pointer and on keyboard focus, the selected fill and bold selected text for checked toggles), Hyprland's rounding (`radius`; `min(4, radius)` for small parts; switches are pills only when rounded), the fontconfig `monospace` font at the token sizes (`.title-1` … `.caption`), flat (no shadows, no gradients except a theme's border gradient), focus drawn like hover (no outline), and the accent only for what's chosen (checks, radios, the selected tab's underline, progress, links).
-3. **Follows the desktop** through libomarchy-theme's main-loop watch (`omarchy_theme_watch_fd()` added with `g_unix_fd_add()`): theme switches, `omarchy font set`, `omarchy display text size`, Hyprland reloads, `omarchy language`.
-4. **Fades colors** on a change, per [`spec/following.md`](../spec/following.md): the colors provider is rewritten on every frame of a 280 ms `ease` fade (`motion.theme`, `motion.ease`), and the kit's widgets redraw from the same interpolated colors; rounding, sizes and fonts switch at once. No fade under reduced motion (Hyprland's animations off, `OMARCHY_UI_REDUCE_MOTION=1`) or on first paint; a second change mid-fade starts from the colors on screen; the fade lands exactly on the tokens.
-5. **Registers the kit's types**, so GtkBuilder `.ui` files can name `OmarchyButton` and the rest.
+3. **Follows the desktop** through libsigmaos-theme's main-loop watch (`sigmaos_theme_watch_fd()` added with `g_unix_fd_add()`): theme switches, `sigmaos font set`, `sigmaos display text size`, Hyprland reloads, `sigmaos language`.
+4. **Fades colors** on a change, per [`spec/following.md`](../spec/following.md): the colors provider is rewritten on every frame of a 280 ms `ease` fade (`motion.theme`, `motion.ease`), and the kit's widgets redraw from the same interpolated colors; rounding, sizes and fonts switch at once. No fade under reduced motion (Hyprland's animations off, `SIGMAOS_UI_REDUCE_MOTION=1`) or on first paint; a second change mid-fade starts from the colors on screen; the fade lands exactly on the tokens.
+5. **Registers the kit's types**, so GtkBuilder `.ui` files can name `SigmaOSButton` and the rest.
 
 Nothing else is needed: no loop, timer or file watch in the app.
 
 ## The changed hook
 
-`OmarchyTheme` is a singleton (`omarchy_theme_get_default()`, also returned by the one call):
+`SigmaOSTheme` is a singleton (`sigmaos_theme_get_default()`, also returned by the one call):
 
 | | |
 |---|---|
@@ -165,33 +165,33 @@ Nothing else is needed: no loop, timer or file watch in the app.
 | `get_paint_color (path)` | The color on screen (mid-fade, a frame between) |
 | `get_number (path)`, `get_spacing (token)`, `get_font_size (token)`, `space (px)`, `get_font (token, bold)` | Numbers and fonts |
 | `get_tokens_json ()`, `get_tokens ()` | Everything |
-| `lookup_icon (name, size)`, `lookup_icon_file` | The file an icon name resolves to in the theme's icon theme (Omarchy's launcher lookup; honors `OMARCHY_UI_ICON_DIRS`, `OMARCHY_UI_ICON_THEME`) |
+| `lookup_icon (name, size)`, `lookup_icon_file` | The file an icon name resolves to in the theme's icon theme (SigmaOS's launcher lookup; honors `SIGMAOS_UI_ICON_DIRS`, `SIGMAOS_UI_ICON_THEME`) |
 | `translate (key, fallback)`, `format (key, fallback, arg)` | The kit's strings in the display language (`common.cancel`), as Qt's `I18n.t` |
 
 ```c
 static void
-on_changed (OmarchyTheme *theme, GVariant *tokens, gpointer data)
+on_changed (SigmaOSTheme *theme, GVariant *tokens, gpointer data)
 {
-  g_autoptr (GdkRGBA) bg = omarchy_theme_get_color (theme, "palette.background");
-  my_renderer_rebuild (bg, omarchy_theme_get_revision (theme));
+  g_autoptr (GdkRGBA) bg = sigmaos_theme_get_color (theme, "palette.background");
+  my_renderer_rebuild (bg, sigmaos_theme_get_revision (theme));
 }
-g_signal_connect (omarchy_gtk_init (), "changed", G_CALLBACK (on_changed), NULL);
+g_signal_connect (sigmaos_gtk_init (), "changed", G_CALLBACK (on_changed), NULL);
 ```
 
 Re-read the icon theme and strings in the hook too: a change can be to those alone.
 
 ## Restyled stock widgets versus kit widgets
 
-| | Stock GTK / libadwaita, restyled | Kit widgets (`Omarchy*`) |
+| | Stock GTK / libadwaita, restyled | Kit widgets (`SigmaOS*`) |
 |---|---|---|
 | How | CSS from the tokens; nothing to change in the app | GObject widgets drawn as the Qt kit draws them |
 | Look | Close: the right colors, fonts, rounding, states and flatness, within what CSS reaches in Adwaita's layout | Exact: the spec's metrics, `bin/review` diffs them against Qt |
 | Behavior | GTK's | The kit's (the same keys as Qt and Rune: j/k, h/l, Return, Space, Escape, Home/End) |
-| For | Existing apps, dialogs, file choosers, preferences windows | New apps and anything that must match Omarchy's own UIs |
+| For | Existing apps, dialogs, file choosers, preferences windows | New apps and anything that must match SigmaOS's own UIs |
 
-Mix freely: they share one theme and fade together. `omarchy-gtk-gallery --section stock` shows the restyled stock widgets beside the kit's sections.
+Mix freely: they share one theme and fade together. `sigmaos-gtk-gallery --section stock` shows the restyled stock widgets beside the kit's sections.
 
-Kit widgets update their own state on a click or key and then emit (GTK's way): `OmarchyToggle` flips `checked` and emits `::toggled`, `OmarchyDropdown` sets `value` and emits `::changed`. Qt's components instead leave that to the caller; read the new state in the handler or bind `notify::`. Containers (`OmarchyCard`, `OmarchyPane`, `OmarchyHeading`, `OmarchySettingRow`, `OmarchySurface`) take children with `append`/`add_*` and from `<child>` in `.ui` files.
+Kit widgets update their own state on a click or key and then emit (GTK's way): `SigmaOSToggle` flips `checked` and emits `::toggled`, `SigmaOSDropdown` sets `value` and emits `::changed`. Qt's components instead leave that to the caller; read the new state in the handler or bind `notify::`. Containers (`SigmaOSCard`, `SigmaOSPane`, `SigmaOSHeading`, `SigmaOSSettingRow`, `SigmaOSSurface`) take children with `append`/`add_*` and from `<child>` in `.ui` files.
 
 ## The kit
 
@@ -199,55 +199,55 @@ The components of [`spec/components.md`](../spec/components.md) and `spec/compon
 
 | Group | Types | Gallery |
 |---|---|---|
-| Core ([`components.md`](../spec/components.md)) | `OmarchyButton`, `OmarchyIconButton`, `OmarchyButtonGroup`, `OmarchyToggleSwitch`, `OmarchyToggle`, `OmarchyTextField`, `OmarchyNumberField`, `OmarchyDropdown`, `OmarchySlider`, `OmarchyCard`, `OmarchySectionHeader`, `OmarchySeparator`, `OmarchyMenuRow`, `OmarchyTooltip`, `OmarchyConfirmDialog` | `buttons`, `toggles`, `inputs`, `slider`, `surfaces`, `tokens` |
-| Surfaces | `OmarchyPane`, `OmarchyHeading` | `surfaces` |
-| Lists | `OmarchyListRow`, `OmarchyCursorModel` (a GObject), `OmarchyScrollArea`, `OmarchyKeyValue`, `OmarchyHero`, `OmarchyBadge`, `OmarchyStatusDot`, `OmarchyAvatar`, `OmarchyTileGrid` | `lists`, `tiles` |
-| Feedback | `OmarchyMeter`, `OmarchyProgressBar`, `OmarchySpinner`, `OmarchyEmptyState`, `OmarchyBanner`, `OmarchyToast` | `progress`, `messages` |
-| Navigation | `OmarchyMenu`, `OmarchyMenuItem`, `OmarchyMenuSection`, `OmarchyMenuSeparator`, `OmarchyContextMenu`, `OmarchyKeycap`, `OmarchyKeyCombo`, `OmarchyShortcutSheet`, `OmarchyToolbar`, `OmarchyToolbarSeparator`, `OmarchyTabs`, `OmarchyIconRail` (and `OmarchyTooltip:shortcut`) | `menus`, `navigation` |
-| Forms | `OmarchySettingRow`, `OmarchyCheckbox`, `OmarchyRadio`, `OmarchyRadioGroup`, `OmarchyPasswordField`, `OmarchyTextArea`, `OmarchyMultiSelect`, `OmarchyColorWell`, `OmarchySwatchStrip`, `OmarchyDialog` | `forms`, `pickers` |
-| Data and layout | `OmarchyTable`, `OmarchyTree`, `OmarchySplitView`, `OmarchySidebar`, `OmarchyCalendar` | `data`, `layout` |
-| Editing | `OmarchyTimeline`, `OmarchyScrubber`, `OmarchyTrimHandle`, `OmarchyCropFrame`, `OmarchyDragHandle`, `OmarchyDropIndicator`, `OmarchyColorPicker` | `timeline`, `color` |
-| Composed | `OmarchySearchList` | `composed` |
+| Core ([`components.md`](../spec/components.md)) | `SigmaOSButton`, `SigmaOSIconButton`, `SigmaOSButtonGroup`, `SigmaOSToggleSwitch`, `SigmaOSToggle`, `SigmaOSTextField`, `SigmaOSNumberField`, `SigmaOSDropdown`, `SigmaOSSlider`, `SigmaOSCard`, `SigmaOSSectionHeader`, `SigmaOSSeparator`, `SigmaOSMenuRow`, `SigmaOSTooltip`, `SigmaOSConfirmDialog` | `buttons`, `toggles`, `inputs`, `slider`, `surfaces`, `tokens` |
+| Surfaces | `SigmaOSPane`, `SigmaOSHeading` | `surfaces` |
+| Lists | `SigmaOSListRow`, `SigmaOSCursorModel` (a GObject), `SigmaOSScrollArea`, `SigmaOSKeyValue`, `SigmaOSHero`, `SigmaOSBadge`, `SigmaOSStatusDot`, `SigmaOSAvatar`, `SigmaOSTileGrid` | `lists`, `tiles` |
+| Feedback | `SigmaOSMeter`, `SigmaOSProgressBar`, `SigmaOSSpinner`, `SigmaOSEmptyState`, `SigmaOSBanner`, `SigmaOSToast` | `progress`, `messages` |
+| Navigation | `SigmaOSMenu`, `SigmaOSMenuItem`, `SigmaOSMenuSection`, `SigmaOSMenuSeparator`, `SigmaOSContextMenu`, `SigmaOSKeycap`, `SigmaOSKeyCombo`, `SigmaOSShortcutSheet`, `SigmaOSToolbar`, `SigmaOSToolbarSeparator`, `SigmaOSTabs`, `SigmaOSIconRail` (and `SigmaOSTooltip:shortcut`) | `menus`, `navigation` |
+| Forms | `SigmaOSSettingRow`, `SigmaOSCheckbox`, `SigmaOSRadio`, `SigmaOSRadioGroup`, `SigmaOSPasswordField`, `SigmaOSTextArea`, `SigmaOSMultiSelect`, `SigmaOSColorWell`, `SigmaOSSwatchStrip`, `SigmaOSDialog` | `forms`, `pickers` |
+| Data and layout | `SigmaOSTable`, `SigmaOSTree`, `SigmaOSSplitView`, `SigmaOSSidebar`, `SigmaOSCalendar` | `data`, `layout` |
+| Editing | `SigmaOSTimeline`, `SigmaOSScrubber`, `SigmaOSTrimHandle`, `SigmaOSCropFrame`, `SigmaOSDragHandle`, `SigmaOSDropIndicator`, `SigmaOSColorPicker` | `timeline`, `color` |
+| Composed | `SigmaOSSearchList` | `composed` |
 
-Each type's properties, signals and keys are in its gtk-doc comment (and so in `Omarchy-1.gir`); its metrics and states are the spec's. `omarchy-gtk-gallery` shows them all in the live theme; `--section NAME` one group.
+Each type's properties, signals and keys are in its gtk-doc comment (and so in `SigmaOS-1.gir`); its metrics and states are the spec's. `sigmaos-gtk-gallery` shows them all in the live theme; `--section NAME` one group.
 
-Plus `OmarchyLabel` (text in a token size and palette role) and `OmarchySurface` (Qt's BorderSurface: a fill and a border spec by token path, for an app's own chips and panels).
+Plus `SigmaOSLabel` (text in a token size and palette role) and `SigmaOSSurface` (Qt's BorderSurface: a fill and a border spec by token path, for an app's own chips and panels).
 
 ## Preview other themes, roundings and icon themes
 
-Everything reads the tokens through libomarchy-theme, so the `OMARCHY_UI_*` overrides ([`spec/tokens.md`](../spec/tokens.md)) apply to any app:
+Everything reads the tokens through libsigmaos-theme, so the `SIGMAOS_UI_*` overrides ([`spec/tokens.md`](../spec/tokens.md)) apply to any app:
 
 ```sh
-OMARCHY_UI_THEME_DIR=fixtures/themes/catppuccin-latte OMARCHY_UI_ROUNDING=8 ./my-app
+SIGMAOS_UI_THEME_DIR=fixtures/themes/catppuccin-latte SIGMAOS_UI_ROUNDING=8 ./my-app
 ```
 
 ## Render snapshots
 
-Any app that made the one call renders its first window to a PNG and exits when `OMARCHY_GTK_SNAP` is set; `omarchy-gtk-headless` gives it a private broadway display nobody sees (GTK 4 has no offscreen backend), so nothing shows on the desktop:
+Any app that made the one call renders its first window to a PNG and exits when `SIGMAOS_GTK_SNAP` is set; `sigmaos-gtk-headless` gives it a private broadway display nobody sees (GTK 4 has no offscreen backend), so nothing shows on the desktop:
 
 ```sh
-OMARCHY_GTK_SNAP=out.png OMARCHY_GTK_SNAP_SCALE=2 omarchy-gtk-headless ./my-app
-OMARCHY_GTK_SNAP=out.png omarchy-gtk-headless python3 my-app.py
-omarchy-gtk-gallery --snap out.png --section buttons --size 760x220 --scale 2
+SIGMAOS_GTK_SNAP=out.png SIGMAOS_GTK_SNAP_SCALE=2 sigmaos-gtk-headless ./my-app
+SIGMAOS_GTK_SNAP=out.png sigmaos-gtk-headless python3 my-app.py
+sigmaos-gtk-gallery --snap out.png --section buttons --size 760x220 --scale 2
 ```
 
 ## Limits
 
-- **Stock widgets are close, not exact.** CSS reaches colors, borders, rounding, padding, fonts and states, not every metric Adwaita lays out in code (header bar heights, row layouts of `AdwActionRow`). Where a view must match Omarchy exactly, use the kit widget.
+- **Stock widgets are close, not exact.** CSS reaches colors, borders, rounding, padding, fonts and states, not every metric Adwaita lays out in code (header bar heights, row layouts of `AdwActionRow`). Where a view must match SigmaOS exactly, use the kit widget.
 - **`gtk.css` and app CSS win.** The providers sit below `GTK_STYLE_PROVIDER_PRIORITY_APPLICATION` and the user's `~/.config/gtk-4.0/gtk.css`, by design.
-- **libadwaita is initialized by the one call**, so a plain GTK app gets Adwaita's stylesheet as the base the Omarchy CSS restyles. The color scheme is forced from the Omarchy theme.
-- **Introspection needs `g-ir-scanner` at build time.** Without it (the `gobject-introspection` package), the library, the C and Rust routes and the gallery build; `Omarchy-1.gir`/`.typelib` and the vapi don't, and the Python, GJS and Vala examples report themselves skipped.
+- **libadwaita is initialized by the one call**, so a plain GTK app gets Adwaita's stylesheet as the base the SigmaOS CSS restyles. The color scheme is forced from the SigmaOS theme.
+- **Introspection needs `g-ir-scanner` at build time.** Without it (the `gobject-introspection` package), the library, the C and Rust routes and the gallery build; `SigmaOS-1.gir`/`.typelib` and the vapi don't, and the Python, GJS and Vala examples report themselves skipped.
 - **Window decorations** are the app's (GTK's client-side header bar, restyled). Hyprland draws the border.
 - **The fade redraws stock widgets through CSS**, a restyle per frame for 280 ms: cheap for normal windows, measurable for very large widget trees. Reduced motion turns it off.
 
 ## Where things are documented
 
 - [`spec/tokens.md`](../spec/tokens.md), [`spec/following.md`](../spec/following.md), [`spec/components.md`](../spec/components.md): the contracts.
-- The C API: gtk-doc comments in `gtk/src/omarchy-*.c`, the same text in `Omarchy-1.gir`.
-- [using-c.md](using-c.md): libomarchy-theme underneath, for anything this binding doesn't cover.
+- The C API: gtk-doc comments in `gtk/src/sigmaos-*.c`, the same text in `SigmaOS-1.gir`.
+- [using-c.md](using-c.md): libsigmaos-theme underneath, for anything this binding doesn't cover.
 
 ## Troubleshooting
 
-- **`Package omarchy-gtk-1 was not found`**: install `omarchy-ui-gtk`, or point `PKG_CONFIG_PATH` at `build/gtk/meson-uninstalled` and `build/ffi/lib/pkgconfig`.
-- **`Namespace Omarchy not available`** (Python, GJS): the typelib isn't installed or on `GI_TYPELIB_PATH`; it's built only when `g-ir-scanner` was present.
+- **`Package sigmaos-gtk-1 was not found`**: install `sigmaos-ui-gtk`, or point `PKG_CONFIG_PATH` at `build/gtk/meson-uninstalled` and `build/ffi/lib/pkgconfig`.
+- **`Namespace SigmaOS not available`** (Python, GJS): the typelib isn't installed or on `GI_TYPELIB_PATH`; it's built only when `g-ir-scanner` was present.
 - **Stock widgets don't change**: the one call ran before a display existed (`gdk_display_get_default()` was NULL): call it in `activate`.

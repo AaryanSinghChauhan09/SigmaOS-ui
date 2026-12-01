@@ -1,6 +1,6 @@
 # Feedback components
 
-Meter, ProgressBar, Spinner, EmptyState, Banner and Toast: what a view shows about levels, work in progress, emptiness and outcomes. Roadmap Tier 1 #4, #5, #6 and Tier 2 #21. Qt files are `qt/qml/Omarchy/Ui/<Name>.qml`; Rune builders are in `rune/omarchy-rune/src/ui/feedback.rs` (re-exported from `omarchy_rune::ui`, with `Tone` at `omarchy_rune::ui::feedback::Tone`).
+Meter, ProgressBar, Spinner, EmptyState, Banner and Toast: what a view shows about levels, work in progress, emptiness and outcomes. Roadmap Tier 1 #4, #5, #6 and Tier 2 #21. Qt files are `qt/qml/SigmaOS/Ui/<Name>.qml`; Rune builders are in `rune/sigmaos-rune/src/ui/feedback.rs` (re-exported from `sigmaos_rune::ui`, with `Tone` at `sigmaos_rune::ui::feedback::Tone`).
 
 ## Tone
 
@@ -152,7 +152,7 @@ Tone glyphs: info `󰋽` (U+F02FD), success `󰄬` (U+F012C), warning `󰀪` (U+
 
 ## Toast
 
-Qt `Toast`, Rune `Toast`. A transient message inside the app, drawn on the `notifications` surface the shell's own toasts use. It draws one state: the app owns when it shows, where it stacks and the timer behind `countdown`. Messages for the desktop, not the app, go through `omarchy-notification-send` instead.
+Qt `Toast`, Rune `Toast`. A transient message inside the app, drawn on the `notifications` surface the shell's own toasts use. It draws one state: the app owns when it shows, where it stacks and the timer behind `countdown`. Messages for the desktop, not the app, go through `sigmaos-notification-send` instead.
 
 **Anatomy.** The surface (background, border spec, Hyprland radius); a row of optional glyph, a column of bold title and text, and an optional action Button (bordered); a countdown line along the bottom inside the border.
 
@@ -190,4 +190,4 @@ Two sections, after `surfaces`.
 | Section | Specimens |
 |---|---|
 | `progress` | A row `huge` apart of three Meters 220 wide, markers at 0.5 and 0.8: 0.2; 0.65; 0.92 alarming. Meter 0.65 labeled "Battery" / "65%", 360 wide. A row `huge` apart of two ProgressBars 340 wide: determinate 0.4; indeterminate (still, mid-track). A row `huge` apart of four Spinners: glyph at `icon`; glyph at `iconLarge`; pulse at `icon`; pulse at `iconLarge`. |
-| `messages` | A row `huge` apart of two 350 × 150 boxes, each with an EmptyState centered at the box's width: panel, `󰖪` "No networks found" / "Turn on Wi-Fi to scan", action "Scan"; overlay, `󰅌` "Clipboard is empty" / "Copy something to see it here". Four dismissible Banners at full width: info "Omarchy 3.2 is available" with action "Update"; success "Backup finished"; warning "Battery is low (12%)"; error "Could not reach the update server". A Toast held open, 360 wide: `󰄬` "Export finished" / "omarchy-demo.mp4 · 42 MB", action "Open", countdown 0.6. |
+| `messages` | A row `huge` apart of two 350 × 150 boxes, each with an EmptyState centered at the box's width: panel, `󰖪` "No networks found" / "Turn on Wi-Fi to scan", action "Scan"; overlay, `󰅌` "Clipboard is empty" / "Copy something to see it here". Four dismissible Banners at full width: info "SigmaOS 3.2 is available" with action "Update"; success "Backup finished"; warning "Battery is low (12%)"; error "Could not reach the update server". A Toast held open, 360 wide: `󰄬` "Export finished" / "sigmaos-demo.mp4 · 42 MB", action "Open", countdown 0.6. |

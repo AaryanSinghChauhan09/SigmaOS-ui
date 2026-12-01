@@ -1,7 +1,7 @@
 // What every element shares: a shadow root with the kit's base sheet, attributes reflected as
 // properties, events, the kit's strings, and a re-render when the theme's language changes.
 
-import { omarchyApi } from "../runtime.js";
+import { sigmaosApi } from "../runtime.js";
 
 const sheets = new Map();
 
@@ -16,19 +16,19 @@ export function sheet(css) {
   return s;
 }
 
-/** CSS shared by every element's shadow root. Fills and borders read the --omarchy-* tokens
+/** CSS shared by every element's shadow root. Fills and borders read the --sigmaos-* tokens
  *  (src/tokens.js); nothing is hard-coded that a token covers. */
 export const BASE_CSS = `
 :host {
   box-sizing: border-box;
-  font-family: var(--omarchy-font-family);
-  font-size: var(--omarchy-font-body); line-height: var(--omarchy-line-body, normal);
-  color: var(--omarchy-foreground);
+  font-family: var(--sigmaos-font-family);
+  font-size: var(--sigmaos-font-body); line-height: var(--sigmaos-line-body, normal);
+  color: var(--sigmaos-foreground);
   -webkit-tap-highlight-color: transparent;
 }
 :host([hidden]) { display: none !important; }
 *, *::before, *::after { box-sizing: border-box; }
-.glyph { font-family: var(--omarchy-font-family); white-space: pre; }
+.glyph { font-family: var(--sigmaos-font-family); white-space: pre; }
 .label { white-space: pre; overflow: hidden; text-overflow: ellipsis; }
 /* A border drawn from a border token (color + 4 widths); a gradient border (surfaces only) draws as
    an overlay masked to the border ring, so corners round with it. */
@@ -43,7 +43,7 @@ export const BASE_CSS = `
 /** Declarations that draw `surface`'s border token (popups, tooltip, menu, notifications, polkit):
  *  a solid border, or a gradient ring when the theme gives one. Pair with a .gradient-ring child. */
 export function surfaceBorder(surface, key = "border") {
-  const v = `--omarchy-${surface}-${key}`;
+  const v = `--sigmaos-${surface}-${key}`;
   return `border-style: solid;
   border-width: var(${v}-width);
   border-color: var(${v}-solid);
@@ -61,7 +61,7 @@ const camel = (s) => s.replace(/-([a-z])/g, (_, c) => c.toUpperCase());
  *   setup()                                  build the shadow DOM once
  *   update()                                 sync it with the properties (any change, and a theme change)
  */
-export class OmarchyElement extends HTMLElement {
+export class SigmaOSElement extends HTMLElement {
   static css = "";
   static props = {};
   static focusable = false;
@@ -134,7 +134,7 @@ export class OmarchyElement extends HTMLElement {
       if (this.constructor.focusable && !this.hasAttribute("tabindex")) this.tabIndex = 0;
       this.setup();
     }
-    this._unfollow = omarchyApi()._onBeforeChange(() => queueMicrotask(() => this._changed()));
+    this._unfollow = sigmaosApi()._onBeforeChange(() => queueMicrotask(() => this._changed()));
     this.update();
   }
 
@@ -166,7 +166,7 @@ export class OmarchyElement extends HTMLElement {
 
   /** One of the kit's strings (common.cancel, …) in the display language. */
   t(key, fallback, ...args) {
-    return omarchyApi().string(key, fallback, ...args);
+    return sigmaosApi().string(key, fallback, ...args);
   }
 }
 

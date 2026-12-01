@@ -8,11 +8,11 @@
 #include <QWheelEvent>
 #include <cmath>
 
-#include "Omarchy/Forms.h"
-#include "Omarchy/Inputs.h"
-#include "Omarchy/Paint.h"
+#include "SigmaOS/Forms.h"
+#include "SigmaOS/Inputs.h"
+#include "SigmaOS/Paint.h"
 
-namespace Omarchy {
+namespace SigmaOS {
 
 static QString glyph(char32_t cp) { return QString::fromUcs4(&cp, 1); }
 
@@ -533,4 +533,4 @@ void MultiSelect::activate(Qt::MouseButton b) {
 
 bool MultiSelect::eventFilter(QObject *o, QEvent *e) { return Control::eventFilter(o, e); }
 
-}  // namespace Omarchy
+}  // namespace SigmaOS

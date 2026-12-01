@@ -1,6 +1,6 @@
 #include "gallery.h"
 
-using namespace Omarchy;
+using namespace SigmaOS;
 
 namespace {
 
@@ -30,7 +30,7 @@ void build(Column *body, QWidget *parent) {
 
   auto *tree = new Tree;
   const G file = g(0xF0219), open = g(0xF0770), folder = g(0xF024B);
-  tree->setNodes({TreeNode(G("root"), G("omarchy-ui"), open,
+  tree->setNodes({TreeNode(G("root"), G("sigmaos-ui"), open,
                            {TreeNode(G("qt"), G("qt"), open,
                                      {TreeNode(G("qt/button"), G("Button.qml"), file), TreeNode(G("qt/table"), G("Table.qml"), file)}),
                             TreeNode(G("rune"), G("rune"), folder, {TreeNode(G("rune/lib"), G("lib.rs"), file)}),

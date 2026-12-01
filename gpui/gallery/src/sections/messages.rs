@@ -1,8 +1,8 @@
 //! The `messages` section (spec/gallery.md).
 
-use omarchy_gpui::Paint;
-use omarchy_gpui::gpui::{prelude::*, *};
-use omarchy_gpui::ui::{Banner, EmptyState, FeedbackTone, Toast};
+use sigmaos_gpui::Paint;
+use sigmaos_gpui::gpui::{prelude::*, *};
+use sigmaos_gpui::ui::{Banner, EmptyState, FeedbackTone, Toast};
 
 use crate::Gallery;
 
@@ -39,7 +39,7 @@ pub fn build(g: &mut Gallery, _window: &mut Window, cx: &mut Context<Gallery>) -
             .into_any_element(),
     ];
     let banners = [
-        (FeedbackTone::Info, "Omarchy 3.2 is available", Some("Update")),
+        (FeedbackTone::Info, "SigmaOS 3.2 is available", Some("Update")),
         (FeedbackTone::Success, "Backup finished", None),
         (FeedbackTone::Warning, "Battery is low (12%)", None),
         (FeedbackTone::Error, "Could not reach the update server", None),
@@ -58,6 +58,6 @@ pub fn build(g: &mut Gallery, _window: &mut Window, cx: &mut Context<Gallery>) -
         out.push(b.into_any_element());
     }
     // A toast as it draws, held open (the app owns when it shows and the timer).
-    out.push(Toast::new("Export finished").glyph("\u{f012c}").text("omarchy-demo.mp4 · 42 MB").action("Open").countdown(0.6).into_any_element());
+    out.push(Toast::new("Export finished").glyph("\u{f012c}").text("sigmaos-demo.mp4 · 42 MB").action("Open").countdown(0.6).into_any_element());
     out
 }
