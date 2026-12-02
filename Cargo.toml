@@ -12,7 +12,7 @@ exclude = ["examples/rune"]
 
 [workspace.package]
 edition = "2024"
-license = "MIT"
+license = "GPL-3.0-or-later"
 
 [workspace.dependencies]
 # Rune is pre-release and asks apps to pin a rev of `dev`, which is never rewritten.
