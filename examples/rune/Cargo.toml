@@ -4,7 +4,7 @@
 #
 # From another repository, as a git dependency instead (see docs/using-rust.md):
 #
-#   sigmaos-rune = { git = "https://github.com/omacom/omarchy-ui", rev = "<commit>" }
+#   sigmaos-rune = { git = "https://github.com/AaryanSinghChauhan09/sigmaos-ui", rev = "<commit>" }
 
 [package]
 name = "sigmaos-ui-example-rune"
