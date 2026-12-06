@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out component
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           path: ${{ github.event.repository.name }}
       - name: Install system dependencies
@@ -22,7 +22,7 @@ jobs:
           sudo apt-get update && sudo apt-get install -y libxkbcommon-dev fontconfig
           mkdir -p ~/.fonts && curl -fsSL -o /tmp/nerd.zip https://github.com/ryanoasis/nerd-fonts/releases/latest/download/JetBrainsMono.zip && unzip -o -q /tmp/nerd.zip -d ~/.fonts && fc-cache -f
       - name: Install Rust toolchain
-        uses: dtolnay/rust-toolchain@stable
+        uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
         with:
           components: rustfmt, clippy
       - name: Check out transitive sibling path dependencies
