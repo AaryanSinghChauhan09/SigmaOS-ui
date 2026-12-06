@@ -9,7 +9,7 @@
 ```toml
 [dependencies]
 sigmaos-ratatui = { path = "../sigmaos-ui/tui/ratatui/sigmaos-ratatui" }            # or
-sigmaos-ratatui = { git = "https://github.com/omacom/omarchy-ui", rev = "<commit>" }
+sigmaos-ratatui = { git = "https://github.com/AaryanSinghChauhan09/SigmaOS-ui", rev = "<commit>" }
 ```
 
 Use Ratatui and Crossterm through the re-exports (`sigmaos_ratatui::ratatui`, `sigmaos_ratatui::crossterm`): they are exactly the versions the kit is built against (`ratatui = "=0.30.2"`, `crossterm = "=0.29.0"`, pinned in `tui/ratatui/Cargo.toml`; move them together). `sigmaos-ratatui` lives in its own Cargo workspace; a crate inside another workspace's directory without being a member gives itself a `[workspace]`, as [`examples/ratatui`](../examples/ratatui) does.

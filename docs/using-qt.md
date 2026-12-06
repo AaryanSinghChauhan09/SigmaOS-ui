@@ -28,7 +28,7 @@ If an app vendors the kit and the package is also installed, the vendored copy w
 
 ### Install
 
-From a checkout of [omacom/omarchy-ui](https://github.com/omacom/omarchy-ui):
+From a checkout of [AaryanSinghChauhan09/SigmaOS-ui](https://github.com/AaryanSinghChauhan09/SigmaOS-ui):
 
 ```sh
 cd packaging/arch/sigmaos-ui && makepkg -fsi       # the Arch package: modules + sigmaos-theme CLI
@@ -128,7 +128,7 @@ The same file works from any other QML host on the system's Qt:
 Put the repository inside yours, pinned to a commit:
 
 ```sh
-git submodule add https://github.com/omacom/omarchy-ui third_party/sigmaos-ui
+git submodule add https://github.com/AaryanSinghChauhan09/SigmaOS-ui third_party/sigmaos-ui
 ```
 
 (or any checkout; a path is all qmake needs). Then ([`examples/qt-vendored`](../examples/qt-vendored)):

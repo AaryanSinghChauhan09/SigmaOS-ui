@@ -14,7 +14,7 @@ dependencies = ["sigmaos-textual"]
 
 [tool.uv.sources]
 sigmaos-textual = { path = "../sigmaos-ui/tui/textual", editable = true }   # or
-sigmaos-textual = { git = "https://github.com/omacom/omarchy-ui", subdirectory = "tui/textual", rev = "<commit>" }
+sigmaos-textual = { git = "https://github.com/AaryanSinghChauhan09/SigmaOS-ui", subdirectory = "tui/textual", rev = "<commit>" }
 ```
 
 `sigmaos-textual` pins what it is built against exactly (`textual==8.2.8`, `rich==15.0.0`, `wcwidth==0.9.4`, in `tui/textual/pyproject.toml` and its `uv.lock`; move them together); don't pin Textual or Rich in the app as well. The tokens come from the core's `sigmaos-theme` CLI: `$SIGMAOS_THEME_BIN`, else `sigmaos-theme` on `PATH` (the `sigmaos-ui` package installs it), else this checkout's `target/release/sigmaos-theme` (`bin/build core`).
