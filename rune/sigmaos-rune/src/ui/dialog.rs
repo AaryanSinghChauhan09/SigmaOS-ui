@@ -2,8 +2,8 @@
 //! binding's `Dialog.qml`. [`super::ConfirmDialog`] is its preset with no title and a
 //! destructive Confirm.
 
-use sigmaos_theme::{BorderSpec, Rgba};
 use rune::{El, col, row, text};
+use sigmaos_theme::{BorderSpec, Rgba};
 
 use super::Attach;
 use crate::{Theme, border, color};

@@ -1,8 +1,8 @@
 //! Menu, ContextMenu and MenuItem: the kit's own `Menu.qml`, `ContextMenu.qml`, `MenuItem.qml`,
 //! `MenuSeparator.qml` and `MenuSection.qml`, drawn on the [menu] surface.
 
-use sigmaos_theme::BorderSpec;
 use rune::{Align, El, Key, KeyEvent, Side, Tx, col, el, row, text};
+use sigmaos_theme::BorderSpec;
 
 use super::navigation::optical;
 use super::{Attach, Look, chrome, section_header};

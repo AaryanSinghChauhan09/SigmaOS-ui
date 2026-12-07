@@ -1,8 +1,8 @@
 //! The `slider` section (spec/gallery.md).
 
+use rune::El;
 use sigmaos_rune::Theme;
 use sigmaos_rune::ui::Slider;
-use rune::El;
 
 use crate::State;
 

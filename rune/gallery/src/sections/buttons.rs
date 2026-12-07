@@ -1,8 +1,8 @@
 //! The `buttons` section (spec/gallery.md).
 
+use rune::{El, row};
 use sigmaos_rune::Theme;
 use sigmaos_rune::ui::{Button, ButtonGroup, IconButton};
-use rune::{El, row};
 
 use crate::State;
 

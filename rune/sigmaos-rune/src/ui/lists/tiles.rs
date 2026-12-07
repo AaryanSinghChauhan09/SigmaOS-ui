@@ -1,8 +1,8 @@
 //! Badge, StatusDot, Avatar and TileGrid: the Qt binding's `Badge.qml`, `StatusDot.qml`,
 //! `Avatar.qml` and `TileGrid.qml`.
 
-use sigmaos_theme::{BorderSpec, Rgba};
 use rune::{Align, El, Image, SurfaceFit, col, el, row, text};
+use sigmaos_theme::{BorderSpec, Rgba};
 
 use super::Tone;
 use crate::ui::{Attach, glyph};

@@ -41,10 +41,10 @@ use std::collections::HashMap;
 use std::sync::atomic::{AtomicU32, Ordering};
 use std::sync::{Arc, Mutex, OnceLock};
 
-use sigmaos_theme::icons::{IconLookup, search_dirs};
-use sigmaos_theme::{BorderSpec, Rgba, Tokens};
 use rune::{Color, Cx, El, Family, Image, ImageCache, TextStyle, Waker};
 use rune_kit::{Kit, PaletteSeed};
+use sigmaos_theme::icons::{IconLookup, search_dirs};
+use sigmaos_theme::{BorderSpec, Rgba, Tokens};
 
 mod follow;
 pub use follow::{THEME_SPRING, Themed, app, run};

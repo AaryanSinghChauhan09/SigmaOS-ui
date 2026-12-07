@@ -1,11 +1,11 @@
 //! The `lists` section (spec/gallery.md).
 
+use rune::{El, col};
 use sigmaos_rune::Theme;
 use sigmaos_rune::ui::{
     Avatar, AvatarSize, Badge, CursorKey, CursorModel, Hero, KeyValue, ListRow, ScrollArea,
     ToggleSwitch, Tone,
 };
-use rune::{El, col};
 
 use crate::State;
 

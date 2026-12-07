@@ -1,8 +1,8 @@
 //! The `data` section (spec/gallery.md): a Table and a Tree side by side.
 
+use rune::{El, row};
 use sigmaos_rune::Theme;
 use sigmaos_rune::ui::{Column, Table, Tree, TreeNode};
-use rune::{El, row};
 
 use crate::State;
 

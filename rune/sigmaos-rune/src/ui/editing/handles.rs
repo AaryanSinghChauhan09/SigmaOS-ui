@@ -3,8 +3,8 @@
 
 use std::rc::Rc;
 
-use sigmaos_theme::Rgba;
 use rune::{Cursor, Drag, El, Key, Tx, el};
+use sigmaos_theme::Rgba;
 
 use crate::{Theme, color};
 

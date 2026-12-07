@@ -1,11 +1,11 @@
 //! The `surfaces` section (spec/gallery.md).
 
+use rune::{El, Side, col, el, row};
 use sigmaos_rune::Theme;
 use sigmaos_rune::ui::{
     Card, ConfirmDialog, Heading, HeadingLevel, IconButton, MenuRow, Pane, SettingRow, Slider,
     Toggle, ToggleSwitch, Tooltip, separator,
 };
-use rune::{El, Side, col, el, row};
 
 use crate::State;
 

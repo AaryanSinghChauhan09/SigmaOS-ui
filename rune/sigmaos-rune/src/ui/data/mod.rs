@@ -14,8 +14,8 @@ pub use split::{SplitPane, SplitView};
 pub use table::{Column, Table};
 pub use tree::{Tree, TreeNode};
 
-use sigmaos_theme::{BorderSpec, Rgba};
 use rune::{El, el, row};
+use sigmaos_theme::{BorderSpec, Rgba};
 
 use super::{Look, chrome};
 use crate::Theme;

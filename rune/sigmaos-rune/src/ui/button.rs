@@ -1,8 +1,8 @@
 //! Button, IconButton and ButtonGroup: the shell's `Button.qml`, `PanelActionButton.qml` and
 //! `ButtonGroup.qml`.
 
-use sigmaos_theme::{BorderSpec, Rgba};
 use rune::{El, row, text};
+use sigmaos_theme::{BorderSpec, Rgba};
 
 use super::{Attach, Look, chrome, glyph, reserve};
 use crate::{Theme, color};

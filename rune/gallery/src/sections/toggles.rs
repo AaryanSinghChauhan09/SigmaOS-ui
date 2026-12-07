@@ -1,8 +1,8 @@
 //! The `toggles` section (spec/gallery.md).
 
+use rune::{El, row};
 use sigmaos_rune::Theme;
 use sigmaos_rune::ui::{Toggle, ToggleSwitch};
-use rune::{El, row};
 
 use crate::State;
 

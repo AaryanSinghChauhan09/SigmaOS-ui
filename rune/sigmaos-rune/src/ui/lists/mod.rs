@@ -11,8 +11,8 @@ pub use tiles::{Avatar, AvatarSize, Badge, StatusDot, Tile, TileGrid};
 use std::cell::Cell;
 use std::rc::Rc;
 
-use sigmaos_theme::{BorderSpec, Rgba};
 use rune::{El, Live, Phase, ScrollPos, ScrollSpec, col, el, row, text};
+use sigmaos_theme::{BorderSpec, Rgba};
 
 use super::{Attach, glyph};
 use crate::{Theme, border, color};

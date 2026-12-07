@@ -2,8 +2,8 @@
 //! drawn as the Qt binding's `SettingRow.qml`, `Checkbox.qml`, `RadioGroup.qml`,
 //! `PasswordField.qml` and `TextArea.qml` draw them.
 
-use sigmaos_theme::BorderSpec;
 use rune::{El, Key, Live, Spring, TextEdit, col, el, row, text};
+use sigmaos_theme::BorderSpec;
 
 use super::navigation::{Axis, ends};
 use super::{Attach, Look, glyph};

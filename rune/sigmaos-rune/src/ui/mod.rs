@@ -51,8 +51,8 @@ pub use surface::{Card, ConfirmDialog, MenuRow, Tooltip, section_header, separat
 pub use surface::{Heading, HeadingLevel, Pane};
 pub use toggle::{Toggle, ToggleSwitch};
 
-use sigmaos_theme::{BorderSpec, Rgba};
 use rune::{El, el, text};
+use sigmaos_theme::{BorderSpec, Rgba};
 
 use crate::{Theme, border, color};
 

@@ -2,9 +2,9 @@
 
 use std::sync::Arc;
 
+use rune::{El, Image, ImageCache, row};
 use sigmaos_rune::Theme;
 use sigmaos_rune::ui::{Avatar, AvatarSize, Badge, CursorModel, StatusDot, Tile, TileGrid, Tone};
-use rune::{El, Image, ImageCache, row};
 
 use crate::State;
 

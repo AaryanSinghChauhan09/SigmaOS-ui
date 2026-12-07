@@ -1,8 +1,8 @@
 //! The `timeline` section (spec/gallery.md).
 
+use rune::{El, col, el, row, text};
 use sigmaos_rune::Theme;
 use sigmaos_rune::ui::{Clip, CropFrame, DragHandle, DropIndicator, Edge, Scrubber, Timeline};
-use rune::{El, col, el, row, text};
 
 use crate::State;
 

@@ -1,10 +1,10 @@
 //! The `forms` section (spec/components/forms.md).
 
+use rune::{El, TextEdit, col, row};
 use sigmaos_rune::Theme;
 use sigmaos_rune::ui::{
     Checkbox, Dropdown, NumberField, PasswordField, RadioGroup, SettingRow, TextArea, ToggleSwitch,
 };
-use rune::{El, TextEdit, col, row};
 
 use crate::State;
 

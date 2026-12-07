@@ -1,7 +1,7 @@
 //! The `tokens` section (spec/gallery.md).
 
-use sigmaos_rune::{Theme, border, color};
 use rune::{El, col, el, row, text};
+use sigmaos_rune::{Theme, border, color};
 
 use crate::State;
 

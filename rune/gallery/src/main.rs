@@ -12,9 +12,9 @@
 //! module, list it in `gallery!` below (same name as the Qt gallery's `sections/<name>.qml`), and
 //! keep any state it needs in its own struct, as a field of `State`.
 
+use rune::{AppSpec, Cx, El, TextEdit, col};
 use sigmaos_rune::ui::section_header;
 use sigmaos_rune::{Theme, Themed};
-use rune::{AppSpec, Cx, El, TextEdit, col};
 
 mod sections;
 

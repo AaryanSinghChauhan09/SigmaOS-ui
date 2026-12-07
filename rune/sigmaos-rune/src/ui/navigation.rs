@@ -2,8 +2,8 @@
 //! `Keycap.qml`, `KeyCombo.qml`, `ShortcutSheet.qml`, `Toolbar.qml`, `Tabs.qml`, `IconRail.qml`).
 //! Menus are in `menu.rs`.
 
-use sigmaos_theme::BorderSpec;
 use rune::{El, Key, TextStyle, col, el, row, text};
+use sigmaos_theme::BorderSpec;
 
 use super::{Attach, Look, chrome, section_header};
 use crate::{Theme, border, color};

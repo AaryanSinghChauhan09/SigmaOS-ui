@@ -1,8 +1,8 @@
 //! The `menus` section (spec/gallery.md).
 
+use rune::{El, row};
 use sigmaos_rune::Theme;
 use sigmaos_rune::ui::{ContextMenu, KeyCombo, Keycap, Menu, MenuItem, ShortcutSheet, Tooltip};
-use rune::{El, row};
 
 use crate::State;
 

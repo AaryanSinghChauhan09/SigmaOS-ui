@@ -4,9 +4,9 @@
 use std::f32::consts::PI;
 use std::rc::Rc;
 
-use sigmaos_theme::{BorderSpec, Rgba};
 use rune::{Cursor, Drag, El, Key, TextEdit, Tx, col, el, row};
 use rune_kit::TextInput;
+use sigmaos_theme::{BorderSpec, Rgba};
 
 use crate::ui::{Look, chrome};
 use crate::{Theme, color};

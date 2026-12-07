@@ -9,8 +9,8 @@
 use std::any::{Any, TypeId};
 use std::sync::Mutex;
 
-use sigmaos_theme::Tokens;
 use rune::{AppSpec, Cx, El, Spring, Tx, Waker};
+use sigmaos_theme::Tokens;
 
 use crate::Theme;
 

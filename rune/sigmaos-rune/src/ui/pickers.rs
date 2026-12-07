@@ -4,8 +4,8 @@
 use std::any::Any;
 use std::rc::Rc;
 
-use sigmaos_theme::Rgba;
 use rune::{Align, Color, El, Key, KeyEvent, Side, TextEdit, Tx, col, el, row, text};
+use sigmaos_theme::Rgba;
 
 use super::forms::{bare_input, bold_mark, input_looks, layer, state_layers};
 use super::{Attach, Look, glyph};

@@ -1,8 +1,8 @@
 //! Surfaces: Card (the shell's panels and popups), Pane (an app's in-window panels), Heading,
 //! section headers, separators, menu rows, tooltips and the confirm dialog.
 
-use sigmaos_theme::Rgba;
 use rune::{Align, El, Side, col, el, row, text};
+use sigmaos_theme::Rgba;
 
 use super::Attach;
 use crate::{Theme, border, color};

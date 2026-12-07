@@ -1,8 +1,8 @@
 //! The `inputs` section (spec/gallery.md).
 
+use rune::{El, row};
 use sigmaos_rune::Theme;
 use sigmaos_rune::ui::{Dropdown, NumberField, TextField};
-use rune::{El, row};
 
 use crate::State;
 

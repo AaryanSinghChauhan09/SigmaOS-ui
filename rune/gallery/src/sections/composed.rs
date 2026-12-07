@@ -1,13 +1,13 @@
 //! The `composed` section (spec/components/composed.md): real UIs built only from kit components
 //! and tokens, the test that the kit is complete. No element of its own but layout.
 
+use rune::{El, Side, TextEdit, col, row};
 use sigmaos_rune::Theme;
 use sigmaos_rune::ui::{
     Button, Card, ColorWell, CursorModel, Dropdown, Hero, IconButton, KeyValue, ListRow,
     NumberField, Pane, PasswordField, ScrollArea, SearchItem, SearchList, SettingRow, Slider, Tabs,
     ToggleSwitch, Tone, section_header, separator,
 };
-use rune::{El, Side, TextEdit, col, row};
 
 use crate::State;
 

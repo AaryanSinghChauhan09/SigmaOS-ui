@@ -11,8 +11,8 @@ use std::sync::Arc;
 use std::sync::mpsc;
 use std::time::Duration;
 
-use sigmaos_rune::sigmaos_theme::Tokens;
 use sigmaos_rune::rune::{AppSpec, Cx, El, Env, Runtime, Tx, Waker, el};
+use sigmaos_rune::sigmaos_theme::Tokens;
 use sigmaos_rune::{Theme, Themed};
 
 struct App {

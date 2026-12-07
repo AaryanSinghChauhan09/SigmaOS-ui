@@ -1,8 +1,8 @@
 //! The `progress` section (spec/gallery.md).
 
+use rune::{El, row};
 use sigmaos_rune::Theme;
 use sigmaos_rune::ui::{Meter, ProgressBar, Spinner};
-use rune::{El, row};
 
 use crate::State;
 

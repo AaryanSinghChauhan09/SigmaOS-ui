@@ -2,8 +2,8 @@
 //! IconButtons, a dim caption row of weekdays, then six weeks from Monday; today ringed in the
 //! accent, the selected day in the selected fill, other months' days faint, weekends dimmer.
 
-use sigmaos_theme::{BorderSpec, Rgba};
 use rune::{Align, El, col, el, row, text};
+use sigmaos_theme::{BorderSpec, Rgba};
 
 use crate::ui::{IconButton, Look, chrome};
 use crate::{Theme, color};

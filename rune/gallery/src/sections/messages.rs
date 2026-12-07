@@ -1,9 +1,9 @@
 //! The `messages` section (spec/gallery.md).
 
+use rune::{El, el, row};
 use sigmaos_rune::Theme;
 use sigmaos_rune::ui::feedback::Tone;
 use sigmaos_rune::ui::{Banner, EmptyState, Toast};
-use rune::{El, el, row};
 
 use crate::State;
 

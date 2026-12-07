@@ -1,7 +1,7 @@
 //! ToggleSwitch and Toggle: the shell's `ToggleSwitch.qml` and `Toggle.qml`.
 
-use sigmaos_theme::Rgba;
 use rune::{El, col, el, row, text};
+use sigmaos_theme::Rgba;
 
 use super::{Attach, Look, chrome};
 use crate::{Theme, border, color};

@@ -2,8 +2,8 @@
 
 use std::rc::Rc;
 
-use sigmaos_theme::BorderSpec;
 use rune::{Cursor, Drag, El, Key, Phase, Tx, el, text};
+use sigmaos_theme::BorderSpec;
 
 use super::handles::{Edge, TrimHandle, hot_accent};
 use crate::ui::{Look, chrome};

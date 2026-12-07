@@ -1,10 +1,10 @@
 //! The `layout` section (spec/gallery.md): a SplitView with a Sidebar, and a Calendar.
 
+use rune::{El, el, row, text};
 use sigmaos_rune::Theme;
 use sigmaos_rune::ui::{
     Calendar, Date, Sidebar, SidebarItem, SidebarSection, SplitPane, SplitView,
 };
-use rune::{El, el, row, text};
 
 use crate::State;
 
