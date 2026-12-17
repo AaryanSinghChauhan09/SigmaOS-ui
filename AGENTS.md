@@ -118,3 +118,7 @@ A binding (GTK, Qt Widgets, GPUI, Electron, ...) is a directory of its own plus 
 **A terminal binding** (`"family": "terminal"`) follows [`spec/terminal.md`](spec/terminal.md). Its `gallery.snap` writes `{section}` as an ANSI snapshot (`.ans`: UTF-8, truecolor SGR, exactly `{width}` columns × `{height}` rows; `--size COLSxROWS`, rows 0 = the section's natural height). The reference (Ratatui) gets 96 columns and 0 rows; the rest get its size. `bin/review` renders every terminal snapshot through one rasterizer (`target/release/sigmaos-ansi png`, the core's font and colors), diffs each against Ratatui by cells (`sigmaos-ansi diff`) and pixels, and shows Qt beside them to eyeball. `gallery.window` opens it in a terminal: `tools/terminal-window <gallery>`.
 
 Placeholders are shell-quoted when filled in. `tools/bindings.d/qt.json` and `rune.json` are working entries. `tools/bindings.py list` shows what's available here; `tools/bindings.py test gtk` runs one binding's tests.
+
+## Repository Skill
+
+- Read `.agents/skills/sigmaos-ui-maintenance/SKILL.md` before changing code, tests, manifests, or documentation.
