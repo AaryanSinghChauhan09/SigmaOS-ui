@@ -1,6 +1,6 @@
 ---
 name: sigmaos-ui-maintenance
-description: Maintain SigmaOS-ui (sigmaos): Maintain SigmaOS-ui implementation, tests, security, and SigmaOS fleet parity.
+description: "Maintain SigmaOS-ui (sigmaos): Maintain SigmaOS-ui implementation, tests, security, and SigmaOS fleet parity."
 ---
 
 # SigmaOS-ui Maintenance & Parity Skill
