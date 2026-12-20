@@ -1,6 +1,6 @@
 # SigmaOS-ui
 
-SigmaOS -ui component.
+> Forked from AaryanSinghChauhan09/SigmaOS-ui (MIT). See `SIGMAOS_FORK.md`.
 
 ## Overview
 
