@@ -7,12 +7,12 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 ## Current working status
 
 - **Component:** SigmaOS-ui
-- **Description:** SigmaOS component (fork of omacom upstream)
+- **Description:** Cross-framework UI kit for SigmaOS apps — shared design tokens resolved live from the active theme
 - **Implementation:** Rust — 175 source file(s), ~46437 LOC + 1 shell script(s), ~79 LOC
 - **Language:** rust · **Maturity:** implemented
 - **Tests:** no `tests/` dir · **CI workflows:** 1
-- **Last commit:** docs: refresh STATUS.md what's-next + skill maturity + generated snapshots (2026-12-21)
-- **Working tree:** 1 uncommitted change(s)
+- **Last commit:** docs: normalize fork attribution + refresh README/wiki identity (2026-12-21)
+- **Working tree:** clean
 
 ## Connection status
 

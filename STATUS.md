@@ -4,7 +4,7 @@
 
 ## 1. Current Working Status
 
-- **Description:** SigmaOS -ui component
+- **Description:** Cross-framework UI kit for SigmaOS apps — shared design tokens resolved live from the active theme
 - **Working State:** **Implemented & Tested**
 - **Component Metadata:** Name `ui` · Version `0.1.0` · Kind `component` · Category `sigmaos`
 - **Declared Maturity:** `Unspecified` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** No
