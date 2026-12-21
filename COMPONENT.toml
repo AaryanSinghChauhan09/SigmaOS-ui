@@ -1,6 +1,6 @@
 [component]
 name = "ui"
-description = "> Forked from AaryanSinghChauhan09/SigmaOS-ui (MIT). See `SIGMAOS_FORK.md`"
+description = "SigmaOS component (fork of omacom upstream)"
 id = "sigmaos-ui"
 kind = "component"
 license = "GPL-3.0-or-later"
