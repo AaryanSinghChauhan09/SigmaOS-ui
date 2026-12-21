@@ -1,6 +1,6 @@
 # SigmaOS-ui Component Wiki
 
-SigmaOS SigmaOS-ui component
+Cross-framework UI kit for SigmaOS apps — shared design tokens resolved live from the active theme
 
 ## Overview
 
