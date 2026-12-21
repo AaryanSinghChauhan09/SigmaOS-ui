@@ -1,6 +1,6 @@
 [component]
 name = "ui"
-description = "SigmaOS component (fork of omacom upstream)"
+description = "Cross-framework UI kit for SigmaOS apps — shared design tokens resolved live from the active theme"
 id = "sigmaos-ui"
 kind = "component"
 license = "GPL-3.0-or-later"

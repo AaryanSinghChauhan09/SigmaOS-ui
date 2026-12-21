@@ -1,7 +1,5 @@
 # SigmaOS-ui
 
-> Forked from AaryanSinghChauhan09/SigmaOS-ui (MIT). See `SIGMAOS_FORK.md`.
-
 ## Overview
 
 `SigmaOS-ui` is a SigmaOS component repository. It follows the fleet-wide

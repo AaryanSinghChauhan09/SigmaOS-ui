@@ -1,7 +1,5 @@
 # SigmaOS ui
 
-> Forked from AaryanSinghChauhan09/SigmaOS-ui (MIT). See `SIGMAOS_FORK.md`.
-
 A cross-framework UI kit for apps that look and feel like SigmaOS, in any toolkit. It has three parts:
 
 - **One token contract** ([`spec/tokens.md`](spec/tokens.md)): colors, interactive states, borders, rounding, spacing, type and motion, resolved from the live SigmaOS theme (`colors.toml`, `shell.toml`, the user's overrides, Hyprland's rounding and gaps, fontconfig's `monospace`) and followed live through theme switches.
