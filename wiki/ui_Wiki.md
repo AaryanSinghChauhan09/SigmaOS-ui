@@ -6,7 +6,7 @@ Cross-framework UI kit for SigmaOS apps — shared design tokens resolved live f
 
 SigmaOS-ui is a SigmaOS component. **Kind:** component · **Category:** sigmaos
 
-**Provides:** (none declared)
+**Provides:** `sigmaos-ui`
 
 **Depends on:** (none)
 
