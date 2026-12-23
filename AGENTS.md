@@ -124,3 +124,4 @@ Placeholders are shell-quoted when filled in. `tools/bindings.d/qt.json` and `ru
 - Read `.agents/skills/sigmaos-ui-maintenance/SKILL.md` before changing code, tests, manifests, or documentation.
 - Also load `~/.agents/skills/sigmaos-universal-component-maintenance/SKILL.md` (universal rules for all SigmaOS repos).
 - Also load `~/.agents/skills/sigmaos-engineering-principles-extended/SKILL.md` (domain-specific rules).
+- Also load `.agents/skills/sigmaos-debian-mint-parity/SKILL.md`, `.agents/skills/sigmaos-testing-and-verification/SKILL.md`, and `.agents/skills/sigmaos-docs-wiki-and-security/SKILL.md`.
