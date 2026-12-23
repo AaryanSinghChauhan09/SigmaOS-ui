@@ -1,5 +1,5 @@
 [component]
-name = "ui"
+name = "SigmaOS-ui"
 description = "Cross-framework UI kit for SigmaOS apps — shared design tokens resolved live from the active theme"
 id = "sigmaos-ui"
 kind = "component"
